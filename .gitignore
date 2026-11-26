@@ -11,3 +11,7 @@ dataset/processed/*
 !dataset/processed/*_sample.parquet
 !dataset/processed/feature_dictionary*.csv
 !dataset/processed/station_day_features.parquet
+
+# local-only notes (kept off GitHub)
+PROJECT_FLOW.txt
+DATASET_CREATION.md
