@@ -1,0 +1,113 @@
+feature,group,description,use_in_forecast,pct_missing
+pm25_valid_hours_24h,missingness,number of valid PM2.5 hours in the 24 h ending at t,True,0.0
+hours_since_pm25,missingness,"hours since the last valid PM2.5 reading (capped at 720 = 30 days, also used if none yet)",True,0.0
+is_missing_pm25_t0,missingness,1 if PM2.5 was missing at t (before imputation),True,0.0
+is_missing_pm10_t0,missingness,1 if PM10 was missing at t (before imputation),True,0.0
+is_missing_no_t0,missingness,1 if NO was missing at t (before imputation),True,0.0
+is_missing_no2_t0,missingness,1 if NO2 was missing at t (before imputation),True,0.0
+is_missing_nox_t0,missingness,1 if NOx was missing at t (before imputation),True,0.0
+is_missing_nh3_t0,missingness,1 if NH3 was missing at t (before imputation),True,0.0
+is_missing_co_t0,missingness,1 if CO was missing at t (before imputation),True,0.0
+is_missing_so2_t0,missingness,1 if SO2 was missing at t (before imputation),True,0.0
+is_missing_o3_t0,missingness,1 if O3 was missing at t (before imputation),True,0.0
+is_missing_benzene_t0,missingness,1 if Benzene was missing at t (before imputation),True,0.0
+is_missing_toluene_t0,missingness,1 if Toluene was missing at t (before imputation),True,0.0
+pm25_t0,pollutant_now,PM2.5 at issue time t (= 24 h before the target hour),True,5.2
+pm10_t0,pollutant_now,PM10 at issue time t (= 24 h before the target hour),True,32.1
+no_t0,pollutant_now,NO at issue time t (= 24 h before the target hour),True,7.7
+no2_t0,pollutant_now,NO2 at issue time t (= 24 h before the target hour),True,6.5
+nox_t0,pollutant_now,NOx at issue time t (= 24 h before the target hour),True,11.0
+nh3_t0,pollutant_now,NH3 at issue time t (= 24 h before the target hour),True,36.2
+co_t0,pollutant_now,CO at issue time t (= 24 h before the target hour),True,14.2
+so2_t0,pollutant_now,SO2 at issue time t (= 24 h before the target hour),True,16.3
+o3_t0,pollutant_now,O3 at issue time t (= 24 h before the target hour),True,14.9
+benzene_t0,pollutant_now,Benzene at issue time t (= 24 h before the target hour),True,38.9
+toluene_t0,pollutant_now,Toluene at issue time t (= 24 h before the target hour),True,42.9
+pm25_lag1h,lagged_pollutant,PM25 at t-1 h,True,5.3
+pm25_lag2h,lagged_pollutant,PM25 at t-2 h,True,5.4
+pm25_lag3h,lagged_pollutant,PM25 at t-3 h,True,5.4
+pm25_lag6h,lagged_pollutant,PM25 at t-6 h,True,5.7
+pm25_lag12h,lagged_pollutant,PM25 at t-12 h,True,6.0
+pm25_lag24h,lagged_pollutant,PM25 at t-24 h,True,6.2
+pm25_lag144h,lagged_pollutant,"PM25 at t-144 h (same hour-of-day, one week before the target)",True,8.0
+pm10_lag1h,lagged_pollutant,PM10 at t-1 h,True,32.2
+pm10_lag24h,lagged_pollutant,PM10 at t-24 h,True,32.7
+pm10_lag144h,lagged_pollutant,"PM10 at t-144 h (same hour-of-day, one week before the target)",True,33.6
+no2_lag1h,lagged_pollutant,NO2 at t-1 h,True,6.6
+no2_lag24h,lagged_pollutant,NO2 at t-24 h,True,7.3
+co_lag1h,lagged_pollutant,CO at t-1 h,True,14.2
+co_lag24h,lagged_pollutant,CO at t-24 h,True,14.8
+o3_lag1h,lagged_pollutant,O3 at t-1 h,True,14.9
+o3_lag24h,lagged_pollutant,O3 at t-24 h,True,15.5
+pm25_delta_1h,lagged_pollutant,PM2.5 change from t-1 to t,True,6.2
+pm25_roll6h_mean,rolling_pollutant,mean of PM25 over the 6 h ending at t (inclusive),True,4.2
+pm25_roll6h_max,rolling_pollutant,max of PM25 over the 6 h ending at t (inclusive),True,4.2
+pm25_roll6h_std,rolling_pollutant,std of PM25 over the 6 h ending at t (inclusive),True,4.2
+pm25_roll24h_mean,rolling_pollutant,mean of PM25 over the 24 h ending at t (inclusive),True,4.0
+pm25_roll24h_max,rolling_pollutant,max of PM25 over the 24 h ending at t (inclusive),True,4.0
+pm25_roll24h_std,rolling_pollutant,std of PM25 over the 24 h ending at t (inclusive),True,4.0
+pm25_roll72h_mean,rolling_pollutant,mean of PM25 over the 72 h ending at t (inclusive),True,3.3
+pm25_roll72h_max,rolling_pollutant,max of PM25 over the 72 h ending at t (inclusive),True,3.3
+pm25_roll72h_std,rolling_pollutant,std of PM25 over the 72 h ending at t (inclusive),True,3.3
+pm10_roll6h_mean,rolling_pollutant,mean of PM10 over the 6 h ending at t (inclusive),True,31.4
+pm10_roll6h_max,rolling_pollutant,max of PM10 over the 6 h ending at t (inclusive),True,31.4
+pm10_roll6h_std,rolling_pollutant,std of PM10 over the 6 h ending at t (inclusive),True,31.4
+pm10_roll24h_mean,rolling_pollutant,mean of PM10 over the 24 h ending at t (inclusive),True,31.1
+pm10_roll24h_max,rolling_pollutant,max of PM10 over the 24 h ending at t (inclusive),True,31.1
+pm10_roll24h_std,rolling_pollutant,std of PM10 over the 24 h ending at t (inclusive),True,31.1
+pm10_roll72h_mean,rolling_pollutant,mean of PM10 over the 72 h ending at t (inclusive),True,30.6
+pm10_roll72h_max,rolling_pollutant,max of PM10 over the 72 h ending at t (inclusive),True,30.6
+pm10_roll72h_std,rolling_pollutant,std of PM10 over the 72 h ending at t (inclusive),True,30.6
+pm25_roll168h_mean,rolling_pollutant,mean PM2.5 over the 168 h (7 days) ending at t,True,2.9
+no2_roll24h_mean,rolling_pollutant,mean NO2 over the 24 h ending at t,True,5.4
+co_roll24h_mean,rolling_pollutant,mean CO over the 24 h ending at t,True,13.0
+met_t2m,meteorology_era5,2 m air temperature (degC) at t,True,0.0
+met_d2m,meteorology_era5,2 m dewpoint (degC) at t,True,0.0
+met_rh,meteorology_era5,"relative humidity from T and Td, Magnus (%) at t",True,0.0
+met_sp,meteorology_era5,surface pressure (hPa) at t,True,0.0
+met_precip,meteorology_era5,precipitation in the preceding hour (mm) at t,True,0.0
+met_ws,meteorology_era5,10 m wind speed (m/s) at t,True,0.0
+met_u,meteorology_era5,10 m zonal wind u (m/s) at t,True,0.0
+met_v,meteorology_era5,10 m meridional wind v (m/s) at t,True,0.0
+met_blh,meteorology_era5,boundary layer height (m) at t,True,0.0
+met_vent,meteorology_era5,ventilation index = BLH x wind speed (m2/s) at t,True,0.0
+met_cloud,meteorology_era5,total cloud cover (%) at t,True,0.0
+met_ssrd,meteorology_era5,surface shortwave radiation (W/m2) at t,True,0.0
+met_blh_24h_mean,meteorology_era5,mean boundary layer height over the 24 h ending at t,True,0.0
+met_blh_24h_min,meteorology_era5,minimum boundary layer height (night inversion) over the 24 h ending at t,True,0.0
+met_vent_24h_mean,meteorology_era5,mean ventilation index over the 24 h ending at t,True,0.0
+met_ws_24h_mean,meteorology_era5,mean wind speed over the 24 h ending at t,True,0.0
+met_precip_24h_sum,meteorology_era5,total precipitation over the 24 h ending at t,True,0.0
+met_rh_24h_mean,meteorology_era5,mean relative humidity over the 24 h ending at t,True,0.0
+abl_tgt_t2m,ablation_nowcast,2 m air temperature (degC) at the TARGET hour t+24 (perfect-forecast upper bound),False,0.0
+abl_tgt_rh,ablation_nowcast,"relative humidity from T and Td, Magnus (%) at the TARGET hour t+24 (perfect-forecast upper bound)",False,0.0
+abl_tgt_ws,ablation_nowcast,10 m wind speed (m/s) at the TARGET hour t+24 (perfect-forecast upper bound),False,0.0
+abl_tgt_blh,ablation_nowcast,boundary layer height (m) at the TARGET hour t+24 (perfect-forecast upper bound),False,0.0
+abl_tgt_vent,ablation_nowcast,ventilation index = BLH x wind speed (m2/s) at the TARGET hour t+24 (perfect-forecast upper bound),False,0.0
+abl_tgt_precip,ablation_nowcast,precipitation in the preceding hour (mm) at the TARGET hour t+24 (perfect-forecast upper bound),False,0.0
+fire_count_100km_24h,fire_firms,"vegetation-fire detections within 100 km, 24 h ending at t",True,0.0
+fire_count_300km_24h,fire_firms,"vegetation-fire detections within 300 km, 24 h ending at t",True,0.0
+fire_frp_300km_24h,fire_firms,"summed fire radiative power within 300 km, 24 h ending at t (MW)",True,0.0
+fire_upwind_300km_24h,fire_firms,"fires within 300 km weighted by max(0, cos(bearing - wind-from direction at detection hour)), 24 h ending at t",True,0.0
+fire_count_300km_72h,fire_firms,"vegetation-fire detections within 300 km, 72 h ending at t",True,0.0
+hour_sin,calendar_time,"hour of the target hour, sine",True,0.0
+hour_cos,calendar_time,"hour of the target hour, cosine",True,0.0
+dow_sin,calendar_time,"dow of the target hour, sine",True,0.0
+dow_cos,calendar_time,"dow of the target hour, cosine",True,0.0
+month_sin,calendar_time,"month of the target hour, sine",True,0.0
+month_cos,calendar_time,"month of the target hour, cosine",True,0.0
+doy_sin,calendar_time,"doy of the target hour, sine",True,0.0
+doy_cos,calendar_time,"doy of the target hour, cosine",True,0.0
+is_weekend,calendar_time,target hour falls on Saturday/Sunday,True,0.0
+season,calendar_time,"IMD season of target: 0 winter, 1 pre-monsoon, 2 monsoon, 3 post-monsoon",True,0.0
+is_public_holiday,calendar_time,Indian public holiday - target day,True,0.0
+is_diwali,calendar_time,Diwali (Lakshmi Puja) day - target day,True,0.0
+diwali_window,calendar_time,within +-3 days of Diwali - target day,True,0.0
+days_from_diwali,calendar_time,days since (+)/until (-) Diwali - target day,True,0.0
+is_lockdown,calendar_time,COVID-19 national lockdown phase 1-4 - target day,True,0.0
+covid_phase_code,calendar_time,"COVID phase (pre / janata curfew / lockdown 1-4 / unlock), coded - target day",True,0.0
+latitude,station,station latitude,True,0.0
+longitude,station,station longitude,True,0.0
+stationid_code,station,"StationId, label-encoded",True,0.0
+city_code,station,"City, label-encoded",True,0.0
+state_code,station,"State, label-encoded",True,0.0

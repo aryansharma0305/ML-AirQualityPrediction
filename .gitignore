@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.part
+
+# Data that is in git: dataset/raw (gzipped), dataset/metadata, the 250k samples,
+# the feature dictionaries and the daily parquet. Every file is under GitHub's 100 MB limit.
+# The full tables below are attached to the GitHub Release "data-v1" instead:
+#   .venv/bin/python scripts/data/fetch_release_data.py
+dataset/interim/
+dataset/processed/*
+!dataset/processed/*_sample.parquet
+!dataset/processed/feature_dictionary*.csv
+!dataset/processed/station_day_features.parquet

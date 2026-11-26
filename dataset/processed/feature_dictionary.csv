@@ -1,0 +1,97 @@
+feature,group,description,use_in_forecast,pct_missing
+pm25_roll6h_mean,rolling_pollutant,mean of hourly PM2.5 over the 6 h ending 23:00 of day D,True,0.9
+pm25_roll6h_max,rolling_pollutant,max of hourly PM2.5 over the 6 h ending 23:00 of day D,True,0.9
+pm25_roll6h_std,rolling_pollutant,std of hourly PM2.5 over the 6 h ending 23:00 of day D,True,0.9
+pm25_roll24h_mean,rolling_pollutant,mean of hourly PM2.5 over the 24 h ending 23:00 of day D,True,2.1
+pm25_roll24h_max,rolling_pollutant,max of hourly PM2.5 over the 24 h ending 23:00 of day D,True,2.1
+pm25_roll24h_std,rolling_pollutant,std of hourly PM2.5 over the 24 h ending 23:00 of day D,True,2.1
+pm25_roll72h_mean,rolling_pollutant,mean of hourly PM2.5 over the 72 h ending 23:00 of day D,True,2.4
+pm25_roll72h_max,rolling_pollutant,max of hourly PM2.5 over the 72 h ending 23:00 of day D,True,2.4
+pm25_roll72h_std,rolling_pollutant,std of hourly PM2.5 over the 72 h ending 23:00 of day D,True,2.4
+pm10_roll6h_mean,rolling_pollutant,mean of hourly PM10 over the 6 h ending 23:00 of day D,True,29.5
+pm10_roll6h_max,rolling_pollutant,max of hourly PM10 over the 6 h ending 23:00 of day D,True,29.5
+pm10_roll6h_std,rolling_pollutant,std of hourly PM10 over the 6 h ending 23:00 of day D,True,29.5
+pm10_roll24h_mean,rolling_pollutant,mean of hourly PM10 over the 24 h ending 23:00 of day D,True,29.9
+pm10_roll24h_max,rolling_pollutant,max of hourly PM10 over the 24 h ending 23:00 of day D,True,29.9
+pm10_roll24h_std,rolling_pollutant,std of hourly PM10 over the 24 h ending 23:00 of day D,True,29.9
+pm10_roll72h_mean,rolling_pollutant,mean of hourly PM10 over the 72 h ending 23:00 of day D,True,30.0
+pm10_roll72h_max,rolling_pollutant,max of hourly PM10 over the 72 h ending 23:00 of day D,True,30.0
+pm10_roll72h_std,rolling_pollutant,std of hourly PM10 over the 72 h ending 23:00 of day D,True,30.0
+pm25_last_hour,lagged_pollutant,hourly PM25 at 23:00 of day D (1 h before target day),True,1.6
+pm10_last_hour,lagged_pollutant,hourly PM10 at 23:00 of day D (1 h before target day),True,30.2
+no2_last_hour,lagged_pollutant,hourly NO2 at 23:00 of day D (1 h before target day),True,3.9
+co_last_hour,lagged_pollutant,hourly CO at 23:00 of day D (1 h before target day),True,11.0
+o3_last_hour,lagged_pollutant,hourly O3 at 23:00 of day D (1 h before target day),True,12.5
+pm25_mean_d0,pollutant_today,daily mean PM2.5 on day D,True,0.1
+pm10_mean_d0,pollutant_today,daily mean PM10 on day D,True,28.5
+no_mean_d0,pollutant_today,daily mean NO on day D,True,2.4
+no2_mean_d0,pollutant_today,daily mean NO2 on day D,True,1.6
+nox_mean_d0,pollutant_today,daily mean NOx on day D,True,6.1
+nh3_mean_d0,pollutant_today,daily mean NH3 on day D,True,32.5
+co_mean_d0,pollutant_today,daily mean CO on day D,True,6.2
+so2_mean_d0,pollutant_today,daily mean SO2 on day D,True,11.0
+o3_mean_d0,pollutant_today,daily mean O3 on day D,True,10.5
+benzene_mean_d0,pollutant_today,daily mean Benzene on day D,True,28.6
+toluene_mean_d0,pollutant_today,daily mean Toluene on day D,True,34.5
+pm25_mean_lag1d,lagged_pollutant,daily mean PM25 on day D-1,True,1.2
+pm25_mean_lag2d,lagged_pollutant,daily mean PM25 on day D-2,True,1.8
+pm25_mean_lag6d,lagged_pollutant,"daily mean PM25 on day D-6 (same weekday as target, = lag 168 h)",True,3.1
+pm10_mean_lag1d,lagged_pollutant,daily mean PM10 on day D-1,True,29.0
+pm10_mean_lag6d,lagged_pollutant,"daily mean PM10 on day D-6 (same weekday as target, = lag 168 h)",True,30.2
+no2_mean_lag1d,lagged_pollutant,daily mean NO2 on day D-1,True,2.4
+co_mean_lag1d,lagged_pollutant,daily mean CO on day D-1,True,6.9
+pm25_roll7d_mean,rolling_pollutant,mean of daily PM2.5 over days D-6..D,True,1.2
+pm25_delta_1d,lagged_pollutant,change in daily PM2.5 from D-1 to D,True,1.2
+pm25_hours_d0,missingness,number of valid hourly PM2.5 values on day D (0-24),True,0.0
+is_missing_pm25_d0,missingness,1 if no PM25 measured at all on day D,True,0.0
+is_missing_pm10_d0,missingness,1 if no PM10 measured at all on day D,True,0.0
+is_missing_no2_d0,missingness,1 if no NO2 measured at all on day D,True,0.0
+is_missing_o3_d0,missingness,1 if no O3 measured at all on day D,True,0.0
+is_missing_co_d0,missingness,1 if no CO measured at all on day D,True,0.0
+is_missing_so2_d0,missingness,1 if no SO2 measured at all on day D,True,0.0
+met_t2m_mean,meteorology_era5,"2 m air temperature, daily mean (degC), day D",True,0.0
+met_t2m_max,meteorology_era5,"2 m air temperature, daily max (degC), day D",True,0.0
+met_t2m_min,meteorology_era5,"2 m air temperature, daily min (degC), day D",True,0.0
+met_d2m_mean,meteorology_era5,"2 m dewpoint, daily mean (degC), day D",True,0.0
+met_rh_mean,meteorology_era5,"relative humidity from T and Td (Magnus), daily mean (%), day D",True,0.0
+met_sp_mean,meteorology_era5,"surface pressure, daily mean (hPa), day D",True,0.0
+met_precip_sum,meteorology_era5,"total precipitation, daily sum (mm), day D",True,0.0
+met_ws_mean,meteorology_era5,"10 m wind speed, daily mean (m/s), day D",True,0.0
+met_u_mean,meteorology_era5,"10 m zonal wind u (from speed/direction), daily mean (m/s), day D",True,0.0
+met_v_mean,meteorology_era5,"10 m meridional wind v, daily mean (m/s), day D",True,0.0
+met_blh_mean,meteorology_era5,"boundary layer height, daily mean (m), day D",True,0.0
+met_blh_min,meteorology_era5,"boundary layer height, daily min - night inversion (m), day D",True,0.0
+met_blh_max,meteorology_era5,"boundary layer height, daily max (m), day D",True,0.0
+met_vent_mean,meteorology_era5,"ventilation index = BLH x wind speed, daily mean (m2/s), day D",True,0.0
+met_cloud_mean,meteorology_era5,"total cloud cover, daily mean (%), day D",True,0.0
+met_ssrd_mean,meteorology_era5,"surface shortwave radiation, daily mean (W/m2), day D",True,0.0
+abl_tgtday_t2m_mean,ablation_nowcast,"2 m air temperature, daily mean (degC), TARGET day D+1 (perfect-forecast upper bound)",False,0.0
+abl_tgtday_rh_mean,ablation_nowcast,"relative humidity from T and Td (Magnus), daily mean (%), TARGET day D+1 (perfect-forecast upper bound)",False,0.0
+abl_tgtday_ws_mean,ablation_nowcast,"10 m wind speed, daily mean (m/s), TARGET day D+1 (perfect-forecast upper bound)",False,0.0
+abl_tgtday_blh_mean,ablation_nowcast,"boundary layer height, daily mean (m), TARGET day D+1 (perfect-forecast upper bound)",False,0.0
+abl_tgtday_vent_mean,ablation_nowcast,"ventilation index = BLH x wind speed, daily mean (m2/s), TARGET day D+1 (perfect-forecast upper bound)",False,0.0
+abl_tgtday_precip_sum,ablation_nowcast,"total precipitation, daily sum (mm), TARGET day D+1 (perfect-forecast upper bound)",False,0.0
+fire_count_100km,fire_firms,"vegetation-fire detections within 100 km, day D",True,0.0
+fire_count_300km,fire_firms,"vegetation-fire detections within 300 km, day D",True,0.0
+fire_frp_sum_300km,fire_firms,"summed fire radiative power within 300 km, day D (MW)",True,0.0
+fire_upwind_300km,fire_firms,"fires within 300 km weighted by max(0, cos(bearing - wind-from dir)), day D",True,0.0
+fire_count_300km_3d,fire_firms,fire detections within 300 km summed over D-2..D,True,0.0
+dow_sin,calendar_time,"day of week, sine - target day D+1",True,0.0
+dow_cos,calendar_time,"day of week, cosine - target day D+1",True,0.0
+month_sin,calendar_time,"month, sine - target day D+1",True,0.0
+month_cos,calendar_time,"month, cosine - target day D+1",True,0.0
+doy_sin,calendar_time,"day of year, sine - target day D+1",True,0.0
+doy_cos,calendar_time,"day of year, cosine - target day D+1",True,0.0
+is_weekend,calendar_time,Saturday/Sunday - target day D+1,True,0.0
+season,calendar_time,"IMD season: 0 winter, 1 pre-monsoon, 2 monsoon, 3 post-monsoon - target day D+1",True,0.0
+is_public_holiday,calendar_time,Indian public holiday (holidays package) - target day D+1,True,0.0
+is_diwali,calendar_time,Diwali (Lakshmi Puja) day - target day D+1,True,0.0
+diwali_window,calendar_time,within +-3 days of Diwali - target day D+1,True,0.0
+days_from_diwali,calendar_time,days since (+) / until (-) that year's Diwali - target day D+1,True,0.0
+is_lockdown,calendar_time,COVID-19 national lockdown phase 1-4 - target day D+1,True,0.0
+covid_phase_code,calendar_time,"COVID phase (pre / janata curfew / lockdown 1-4 / unlock), coded - target day D+1",True,0.0
+latitude,station,station latitude,True,0.0
+longitude,station,station longitude,True,0.0
+stationid_code,station,"station, label-encoded",True,0.0
+city_code,station,"city, label-encoded",True,0.0
+state_code,station,"state, label-encoded",True,0.0

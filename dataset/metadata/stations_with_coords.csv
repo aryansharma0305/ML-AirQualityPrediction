@@ -1,0 +1,111 @@
+StationId,StationName,City,State,Status,matched_name,latitude,longitude,match_method
+AP001,"Secretariat, Amaravati - APPCB",Amaravati,Andhra Pradesh,Active,,16.513824,80.5142766,manual
+AP005,"GVM Corporation, Visakhapatnam - APPCB",Visakhapatnam,Andhra Pradesh,Active,"GVM Corporation, Visakhapatnam - APPCB",17.72,83.3,exact
+AS001,"Railway Colony, Guwahati - APCB",Guwahati,Assam,Active,"Railway Colony, Guwahati - PCBA",26.181742,91.78063,exact
+BR005,"DRM Office Danapur, Patna - BSPCB",Patna,Bihar,Active,"DRM Office Danapur, Patna - BSPCB",25.586562,85.043586,exact
+BR006,"Govt. High School Shikarpur, Patna - BSPCB",Patna,Bihar,Active,"Govt. High School Shikarpur, Patna - BSPCB",25.592539,85.227158,exact
+BR007,"IGSC Planetarium Complex, Patna - BSPCB",Patna,Bihar,Active,,25.610382,85.1321156,manual
+BR008,"Muradpur, Patna - BSPCB",Patna,Bihar,Active,"Muradpur, Patna - BSPCB",25.619651,85.147382,exact
+BR009,"Rajbansi Nagar, Patna - BSPCB",Patna,Bihar,Active,"Rajbansi Nagar, Patna - BSPCB",25.599486,85.113666,exact
+BR010,"Samanpura, Patna - BSPCB",Patna,Bihar,Active,"Samanpura, Patna - BSPCB",25.596727,85.085624,exact
+CH001,"Sector-25, Chandigarh - CPCC",Chandigarh,Chandigarh,Active,"Sector-25, Chandigarh - CPCC",30.751462,76.762879,exact
+DL001,"Alipur, Delhi - DPCC",Delhi,Delhi,Active,"Alipur, Delhi - DPCC",28.815329,77.15301,exact
+DL002,"Anand Vihar, Delhi - DPCC",Delhi,Delhi,Active,"Anand Vihar, Delhi - DPCC",28.647622,77.315809,exact
+DL003,"Ashok Vihar, Delhi - DPCC",Delhi,Delhi,Active,"Ashok Vihar, Delhi - DPCC",28.695381,77.181665,exact
+DL004,"Aya Nagar, Delhi - IMD",Delhi,Delhi,Active,"Aya Nagar, Delhi - IITM",28.4706914,77.1099364,exact
+DL005,"Bawana, Delhi - DPCC",Delhi,Delhi,Active,"Bawana, Delhi - DPCC",28.7762,77.051074,exact
+DL006,"Burari Crossing, Delhi - IMD",Delhi,Delhi,Inactive,"Burari Crossing, Delhi - IITM",28.7256504,77.2011573,exact
+DL007,"CRRI Mathura Road, Delhi - IMD",Delhi,Delhi,Active,"CRRI Mathura Road, Delhi - IITM",28.5512005,77.2735737,exact
+DL008,"DTU, Delhi - CPCB",Delhi,Delhi,Active,"DTU, Delhi - CPCB",28.7500499,77.1112615,exact
+DL009,"Dr. Karni Singh Shooting Range, Delhi - DPCC",Delhi,Delhi,Active,"Dr. Karni Singh Shooting Range, Delhi - DPCC",28.498571,77.26484,exact
+DL010,"Dwarka-Sector 8, Delhi - DPCC",Delhi,Delhi,Active,"Dwarka-Sector 8, Delhi - DPCC ",28.5710274,77.0719006,exact
+DL011,"East Arjun Nagar, Delhi - CPCB",Delhi,Delhi,Active,,28.6569534,77.2947178,manual
+DL012,"IGI Airport (T3), Delhi - IMD",Delhi,Delhi,Active,"IGI Airport (T3), Delhi - IITM",28.5627763,77.1180053,exact
+DL013,"IHBAS, Dilshad Garden, Delhi - CPCB",Delhi,Delhi,Active,"IHBAS, Dilshad Garden, Delhi - CPCB",28.6811736,77.3025234,exact
+DL014,"ITO, Delhi - CPCB",Delhi,Delhi,Active,"ITO, Delhi - CPCB",28.628624,77.24106,exact
+DL015,"Jahangirpuri, Delhi - DPCC",Delhi,Delhi,Active,"Jahangirpuri, Delhi - DPCC",28.73282,77.170633,exact
+DL016,"Jawaharlal Nehru Stadium, Delhi - DPCC",Delhi,Delhi,Active,"Jawaharlal Nehru Stadium, Delhi - DPCC",28.58028,77.233829,exact
+DL017,"Lodhi Road, Delhi - IMD",Delhi,Delhi,Active,"Lodhi Road, Delhi - IITM",28.588333,77.221667,exact
+DL018,"Major Dhyan Chand National Stadium, Delhi - DPCC",Delhi,Delhi,Active,"Major Dhyan Chand National Stadium, Delhi - DPCC",28.611281,77.237738,exact
+DL019,"Mandir Marg, Delhi - DPCC",Delhi,Delhi,Active,"Mandir Marg, Delhi - DPCC",28.636429,77.201067,exact
+DL020,"Mundka, Delhi - DPCC",Delhi,Delhi,Active,"Mundka, Delhi - DPCC",28.684678,77.076574,exact
+DL021,"NSIT Dwarka, Delhi - CPCB",Delhi,Delhi,Active,"NSIT Dwarka, Delhi - CPCB",28.60909,77.0325413,exact
+DL022,"Najafgarh, Delhi - DPCC",Delhi,Delhi,Active,"Najafgarh, Delhi - DPCC",28.570173,76.933762,exact
+DL023,"Narela, Delhi - DPCC",Delhi,Delhi,Active,"Narela, Delhi - DPCC",28.822836,77.101981,exact
+DL024,"Nehru Nagar, Delhi - DPCC",Delhi,Delhi,Active,"Nehru Nagar, Delhi - DPCC",28.56789,77.250515,exact
+DL025,"North Campus, DU, Delhi - IMD",Delhi,Delhi,Active,"North Campus, DU, Delhi - IITM",28.689924,77.214261,exact
+DL026,"Okhla Phase-2, Delhi - DPCC",Delhi,Delhi,Active,"Okhla Phase-2, Delhi - DPCC",28.530785,77.271255,exact
+DL027,"Patparganj, Delhi - DPCC",Delhi,Delhi,Active,"Patparganj, Delhi - DPCC",28.623763,77.287209,exact
+DL028,"Punjabi Bagh, Delhi - DPCC",Delhi,Delhi,Active,"Punjabi Bagh, Delhi - DPCC",28.674045,77.131023,exact
+DL029,"Pusa, Delhi - DPCC",Delhi,Delhi,Active,"Pusa, Delhi - IITM",28.63611,77.173332,exact
+DL030,"Pusa, Delhi - IMD",Delhi,Delhi,Active,"Pusa, Delhi - IITM",28.63611,77.173332,exact
+DL031,"R K Puram, Delhi - DPCC",Delhi,Delhi,Active,"R K Puram, Delhi - DPCC",28.563262,77.186937,exact
+DL032,"Rohini, Delhi - DPCC",Delhi,Delhi,Active,"Rohini, Delhi - DPCC",28.732528,77.11992,exact
+DL033,"Shadipur, Delhi - CPCB",Delhi,Delhi,Active,"Shadipur, Delhi - CPCB",28.6514781,77.1473105,exact
+DL034,"Sirifort, Delhi - CPCB",Delhi,Delhi,Active,"Sirifort, Delhi - CPCB",28.5504249,77.2159377,exact
+DL035,"Sonia Vihar, Delhi - DPCC",Delhi,Delhi,Active,"Sonia Vihar, Delhi - DPCC",28.710508,77.249485,exact
+DL036,"Sri Aurobindo Marg, Delhi - DPCC",Delhi,Delhi,Active,"Sri Aurobindo Marg, Delhi - DPCC",28.531346,77.190156,exact
+DL037,"Vivek Vihar, Delhi - DPCC",Delhi,Delhi,Active,"Vivek Vihar, Delhi - DPCC",28.672342,77.31526,exact
+DL038,"Wazirpur, Delhi - DPCC",Delhi,Delhi,Active,"Wazirpur, Delhi - DPCC",28.699793,77.165453,exact
+GJ001,"Maninagar, Ahmedabad - GPCB",Ahmedabad,Gujarat,Active,"Maninagar, Ahmedabad - GPCB",23.002657,72.591912,exact
+HR011,"NISE Gwal Pahari, Gurugram - IMD",Gurugram,Haryana,Active,"NISE Gwal Pahari, Gurugram - IITM",28.426243,77.160376,exact
+HR012,"Sector-51, Gurugram - HSPCB",Gurugram,Haryana,Active,"Sector-51, Gurugram - HSPCB",28.4227,77.0667,exact
+HR013,"Teri Gram, Gurugram - HSPCB",Gurugram,Haryana,Active,"Teri Gram, Gurugram - HSPCB",28.4275,77.1465,exact
+HR014,"Vikas Sadan, Gurugram - HSPCB",Gurugram,Haryana,Active,"Vikas Sadan, Gurugram - HSPCB",28.4501238,77.0263051,exact
+JH001,"Tata Stadium, Jorapokhar - JSPCB",Jorapokhar,Jharkhand,Active,"Tata Stadium, Jorapokhar - JSPCB",23.707909,86.41467,exact
+KA002,"BTM Layout, Bengaluru - CPCB",Bengaluru,Karnataka,Active,"BTM Layout, Bengaluru - CPCB",12.9135218,77.5950804,exact
+KA003,"BWSSB Kadabesanahalli, Bengaluru - CPCB",Bengaluru,Karnataka,Active,,12.9474233,77.6973079,manual
+KA004,"Bapuji Nagar, Bengaluru - KSPCB",Bengaluru,Karnataka,Active,"Bapuji Nagar, Bengaluru - KSPCB",12.951913,77.539784,exact
+KA005,"City Railway Station, Bengaluru - KSPCB",Bengaluru,Karnataka,Active,"City Railway Station, Bengaluru - KSPCB",12.9756843,77.5660749,exact
+KA006,"Hebbal, Bengaluru - KSPCB",Bengaluru,Karnataka,Active,"Hebbal, Bengaluru - KSPCB",13.029152,77.585901,exact
+KA007,"Hombegowda Nagar, Bengaluru - KSPCB",Bengaluru,Karnataka,Active,"Hombegowda Nagar, Bengaluru - KSPCB",12.938539,77.5901,exact
+KA008,"Jayanagar 5th Block, Bengaluru - KSPCB",Bengaluru,Karnataka,Active,"Jayanagar 5th Block, Bengaluru - KSPCB",12.920984,77.584908,exact
+KA009,"Peenya, Bengaluru - CPCB",Bengaluru,Karnataka,Active,"Peenya, Bengaluru - CPCB",13.0270199,77.494094,exact
+KA010,"Sanegurava Halli, Bengaluru - KSPCB",Bengaluru,Karnataka,Active,"Sanegurava Halli, Bengaluru - KSPCB",12.990328,77.5431385,exact
+KA011,"Silk Board, Bengaluru - KSPCB",Bengaluru,Karnataka,Active,,12.9159792,77.623947,manual
+KL002,"Kacheripady, Ernakulam - Kerala PCB",Ernakulam,Kerala,,,9.9859094,76.2834722,manual
+KL004,"Vyttila, Kochi - Kerala PCB",Kochi,Kerala,,,9.9636706,76.3181282,manual
+KL007,"Kariavattom, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala,Active,"Kariavattom, Thiruvananthapuram - Kerala PCB",8.5637,76.8865,exact
+KL008,"Plammoodu, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala,Active,"Plammoodu, Thiruvananthapuram - Kerala PCB",8.5149093,76.9435879,exact
+MP001,"T T Nagar, Bhopal - MPPCB",Bhopal,Madhya Pradesh,Active,"T T Nagar, Bhopal - MPPCB",23.233584,77.400574,exact
+MH005,"Bandra, Mumbai - MPCB",Mumbai,Maharashtra,Active,,19.0583358,72.8302669,manual
+MH006,"Borivali East, Mumbai - MPCB",Mumbai,Maharashtra,Active,"Borivali East, Mumbai - MPCB",19.2243333,72.8658113,exact
+MH007,"Chhatrapati Shivaji Intl. Airport (T2), Mumbai - MPCB",Mumbai,Maharashtra,Active,,19.1029283,72.8665816,manual
+MH008,"Colaba, Mumbai - MPCB",Mumbai,Maharashtra,Active,"Colaba, Mumbai - MPCB",18.91,72.82,exact
+MH009,"Kurla, Mumbai - MPCB",Mumbai,Maharashtra,Active,"Kurla, Mumbai - MPCB",19.0863,72.8888,exact
+MH010,"Powai, Mumbai - MPCB",Mumbai,Maharashtra,Active,"Powai, Mumbai - MPCB",19.1375,72.915056,exact
+MH011,"Sion, Mumbai - MPCB",Mumbai,Maharashtra,Active,"Sion, Mumbai - MPCB",19.047,72.8746,exact
+MH012,"Vasai West, Mumbai - MPCB",Mumbai,Maharashtra,Active,,19.385748,72.829894,manual
+MH013,"Vile Parle West, Mumbai - MPCB",Mumbai,Maharashtra,Active,,19.103908,72.840301,manual
+MH014,"Worli, Mumbai - MPCB",Mumbai,Maharashtra,Active,"Worli, Mumbai - MPCB",18.9936162,72.8128113,exact
+ML001,"Lumpyngngad, Shillong - Meghalaya PCB",Shillong,Meghalaya,Active,"Lumpyngngad, Shillong - Meghalaya PCB",25.5586,91.8985,exact
+MZ001,"Sikulpuikawn, Aizawl - Mizoram PCB",Aizawl,Mizoram,Active,"Sikulpuikawn, Aizawl - Mizoram PCB",23.7176342,92.7192841,exact
+OD001,"GM Office, Brajrajnagar - OSPCB",Brajrajnagar,Odisha,Active,"GM Office, Brajrajnagar - OSPCB",21.8004996,83.8396977,exact
+OD002,"Talcher Coalfields,Talcher - OSPCB",Talcher,Odisha,Active,"Talcher Coalfields,Talcher - OSPCB",20.9360711,85.1707021,exact
+PB001,"Golden Temple, Amritsar - PPCB",Amritsar,Punjab,Active,"Golden Temple, Amritsar - PPCB",31.62,74.876512,exact
+RJ004,"Adarsh Nagar, Jaipur - RSPCB",Jaipur,Rajasthan,Active,"Adarsh Nagar, Jaipur - RSPCB",26.902909,75.836858,exact
+RJ005,"Police Commissionerate, Jaipur - RSPCB",Jaipur,Rajasthan,Active,"Police Commissionerate, Jaipur - RSPCB",26.9164092,75.7994901,exact
+RJ006,"Shastri Nagar, Jaipur - RSPCB",Jaipur,Rajasthan,Active,"Shastri Nagar, Jaipur - RSPCB",26.9502929,75.730943,exact
+TN001,"Alandur Bus Depot, Chennai - CPCB",Chennai,Tamil Nadu,Active,,13.0042558,80.2014525,manual
+TN002,"Manali Village, Chennai - TNPCB",Chennai,Tamil Nadu,Active,"Manali Village, Chennai - TNPCB",13.1662,80.2584,exact
+TN003,"Manali, Chennai - CPCB",Chennai,Tamil Nadu,Active,"Manali, Chennai - CPCB",13.164544,80.26285,exact
+TN004,"Velachery Res. Area, Chennai - CPCB",Chennai,Tamil Nadu,Active,"Velachery Res. Area, Chennai - CPCB",13.0052189,80.2398125,exact
+TN005,"SIDCO Kurichi, Coimbatore - TNPCB",Coimbatore,Tamil Nadu,Active,"SIDCO Kurichi, Coimbatore - TNPCB",10.942451,76.978996,exact
+TG001,"Bollaram Industrial Area, Hyderabad - TSPCB",Hyderabad,Telangana,Active,"Bollaram Industrial Area, Hyderabad - TSPCB",17.518,78.383,exact
+TG002,"Central University, Hyderabad - TSPCB",Hyderabad,Telangana,Active,"Central University, Hyderabad - TSPCB",17.460103,78.334361,exact
+TG003,"ICRISAT Patancheru, Hyderabad - TSPCB",Hyderabad,Telangana,Active,,17.496315,78.2677697,manual
+TG004,"IDA Pashamylaram, Hyderabad - TSPCB",Hyderabad,Telangana,Active,"IDA Pashamylaram, Hyderabad - TSPCB",17.5316895,78.218939,exact
+TG005,"Sanathnagar, Hyderabad - TSPCB",Hyderabad,Telangana,Active,"Sanathnagar, Hyderabad - TSPCB",17.4559458,78.4332152,exact
+TG006,"Zoo Park, Hyderabad - TSPCB",Hyderabad,Telangana,Active,"Zoo Park, Hyderabad - TSPCB",17.349694,78.451437,exact
+UP012,"Central School, Lucknow - CPCB",Lucknow,Uttar Pradesh,Active,,26.90515,80.9479913,manual
+UP013,"Gomti Nagar, Lucknow - UPPCB",Lucknow,Uttar Pradesh,Active,"Gomti Nagar, Lucknow - UPPCB",26.86812,81.005119,exact
+UP014,"Lalbagh, Lucknow - CPCB",Lucknow,Uttar Pradesh,Active,"Lalbagh, Lucknow - CPCB",26.8458805,80.9365541,exact
+UP015,"Nishant Ganj, Lucknow - UPPCB",Lucknow,Uttar Pradesh,Inactive,,26.8633086,80.962631,manual
+UP016,"Talkatora District Industries Center, Lucknow - CPCB",Lucknow,Uttar Pradesh,Active,"Talkatora District Industries Center, Lucknow - CPCB",26.83399722,80.8917361,exact
+WB007,"Ballygunge, Kolkata - WBPCB",Kolkata,West Bengal,Active,"Ballygunge, Kolkata - WBPCB",22.5367507,88.3638022,exact
+WB008,"Bidhannagar, Kolkata - WBPCB",Kolkata,West Bengal,Active,"Bidhannagar, Kolkata - WBPCB",22.58157048,88.41002457,exact
+WB009,"Fort William, Kolkata - WBPCB",Kolkata,West Bengal,Active,"Fort William, Kolkata - WBPCB",22.55664,88.342674,exact
+WB010,"Jadavpur, Kolkata - WBPCB",Kolkata,West Bengal,Active,"Jadavpur, Kolkata - WBPCB",22.49929,88.36917,exact
+WB011,"Rabindra Bharati University, Kolkata - WBPCB",Kolkata,West Bengal,Active,"Rabindra Bharati University, Kolkata - WBPCB",22.627847,88.380669,exact
+WB012,"Rabindra Sarobar, Kolkata - WBPCB",Kolkata,West Bengal,Active,"Rabindra Sarobar, Kolkata - WBPCB",22.51106,88.35142,exact
+WB013,"Victoria, Kolkata - WBPCB",Kolkata,West Bengal,Active,"Victoria, Kolkata - WBPCB",22.5448082,88.3403691,exact
