@@ -14,7 +14,7 @@ dataset/processed/*
 
 # local-only notes (kept off GitHub)
 PROJECT_FLOW.txt
-DATASET_CREATION.md
+
 
 # editor settings (local only)
 .vscode/
