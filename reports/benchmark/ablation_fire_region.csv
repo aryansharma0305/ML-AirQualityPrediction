@@ -1,0 +1,11 @@
+fold,model,variant,n,MAE_fire_region_OctNov
+roll2018,decisionTree,full,7066,65.13313805012487
+roll2018,decisionTree,-fire_firms,7066,60.35615198345322
+roll2018,randomForest,full,7066,56.92828346014135
+roll2018,randomForest,-fire_firms,7066,55.269789393147164
+roll2018,xgBoost,full,7066,58.553348541259766
+roll2018,xgBoost,-fire_firms,7066,57.06846237182617
+roll2018,lightGbm,full,7066,58.00312491171196
+roll2018,lightGbm,-fire_firms,7066,57.506835911014804
+roll2018,catBoost,full,7066,55.80519271425438
+roll2018,catBoost,-fire_firms,7066,56.353221443263486
