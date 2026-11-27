@@ -1,0 +1,4 @@
+{
+ "max_features": 0.33,
+ "min_samples_leaf": 30
+}

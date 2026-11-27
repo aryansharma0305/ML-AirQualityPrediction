@@ -18,3 +18,6 @@ PROJECT_FLOW.txt
 
 # editor settings (local only)
 .vscode/
+
+# trained models + predictions (large; rebuild with the notebooks)
+models/
