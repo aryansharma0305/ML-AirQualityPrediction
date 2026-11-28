@@ -1,0 +1,52 @@
+feature,group,description
+is_missing_pm10_t0,missingness,1 if PM10 was missing at t (before imputation)
+is_missing_nh3_t0,missingness,1 if NH3 was missing at t (before imputation)
+is_missing_so2_t0,missingness,1 if SO2 was missing at t (before imputation)
+is_missing_benzene_t0,missingness,1 if Benzene was missing at t (before imputation)
+is_missing_toluene_t0,missingness,1 if Toluene was missing at t (before imputation)
+pm25_t0,pollutant_now,PM2.5 at issue time t (= 24 h before the target hour)
+pm10_t0,pollutant_now,PM10 at issue time t (= 24 h before the target hour)
+pm25_lag1h,lagged_pollutant,PM25 at t-1 h
+pm25_lag2h,lagged_pollutant,PM25 at t-2 h
+pm25_lag3h,lagged_pollutant,PM25 at t-3 h
+pm25_lag6h,lagged_pollutant,PM25 at t-6 h
+pm25_lag12h,lagged_pollutant,PM25 at t-12 h
+pm25_lag24h,lagged_pollutant,PM25 at t-24 h
+pm25_lag144h,lagged_pollutant,"PM25 at t-144 h (same hour-of-day, one week before the target)"
+pm10_lag1h,lagged_pollutant,PM10 at t-1 h
+pm10_lag24h,lagged_pollutant,PM10 at t-24 h
+pm10_lag144h,lagged_pollutant,"PM10 at t-144 h (same hour-of-day, one week before the target)"
+pm25_roll6h_mean,rolling_pollutant,mean of PM25 over the 6 h ending at t (inclusive)
+pm25_roll6h_max,rolling_pollutant,max of PM25 over the 6 h ending at t (inclusive)
+pm25_roll6h_std,rolling_pollutant,std of PM25 over the 6 h ending at t (inclusive)
+pm25_roll24h_mean,rolling_pollutant,mean of PM25 over the 24 h ending at t (inclusive)
+pm25_roll24h_max,rolling_pollutant,max of PM25 over the 24 h ending at t (inclusive)
+pm25_roll24h_std,rolling_pollutant,std of PM25 over the 24 h ending at t (inclusive)
+pm25_roll72h_mean,rolling_pollutant,mean of PM25 over the 72 h ending at t (inclusive)
+pm25_roll72h_max,rolling_pollutant,max of PM25 over the 72 h ending at t (inclusive)
+pm25_roll72h_std,rolling_pollutant,std of PM25 over the 72 h ending at t (inclusive)
+pm10_roll6h_mean,rolling_pollutant,mean of PM10 over the 6 h ending at t (inclusive)
+pm10_roll6h_max,rolling_pollutant,max of PM10 over the 6 h ending at t (inclusive)
+pm10_roll6h_std,rolling_pollutant,std of PM10 over the 6 h ending at t (inclusive)
+pm10_roll24h_mean,rolling_pollutant,mean of PM10 over the 24 h ending at t (inclusive)
+pm10_roll24h_max,rolling_pollutant,max of PM10 over the 24 h ending at t (inclusive)
+pm10_roll24h_std,rolling_pollutant,std of PM10 over the 24 h ending at t (inclusive)
+pm10_roll72h_mean,rolling_pollutant,mean of PM10 over the 72 h ending at t (inclusive)
+pm10_roll72h_max,rolling_pollutant,max of PM10 over the 72 h ending at t (inclusive)
+pm10_roll72h_std,rolling_pollutant,std of PM10 over the 72 h ending at t (inclusive)
+pm25_roll168h_mean,rolling_pollutant,mean PM2.5 over the 168 h (7 days) ending at t
+met_t2m,meteorology_era5,2 m air temperature (degC) at t
+met_d2m,meteorology_era5,2 m dewpoint (degC) at t
+met_sp,meteorology_era5,surface pressure (hPa) at t
+met_precip,meteorology_era5,precipitation in the preceding hour (mm) at t
+met_blh,meteorology_era5,boundary layer height (m) at t
+met_vent,meteorology_era5,ventilation index = BLH x wind speed (m2/s) at t
+met_cloud,meteorology_era5,total cloud cover (%) at t
+met_blh_24h_min,meteorology_era5,minimum boundary layer height (night inversion) over the 24 h ending at t
+met_precip_24h_sum,meteorology_era5,total precipitation over the 24 h ending at t
+fire_count_100km_24h,fire_firms,"vegetation-fire detections within 100 km, 24 h ending at t"
+fire_count_300km_24h,fire_firms,"vegetation-fire detections within 300 km, 24 h ending at t"
+fire_frp_300km_24h,fire_firms,"summed fire radiative power within 300 km, 24 h ending at t (MW)"
+fire_upwind_300km_24h,fire_firms,"fires within 300 km weighted by max(0, cos(bearing - wind-from direction at detection hour)), 24 h ending at t"
+fire_count_300km_72h,fire_firms,"vegetation-fire detections within 300 km, 72 h ending at t"
+days_from_diwali,calendar_time,days since (+)/until (-) Diwali - target day

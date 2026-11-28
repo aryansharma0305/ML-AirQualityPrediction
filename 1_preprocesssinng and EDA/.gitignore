@@ -1,0 +1,12 @@
+.venv/
+.venv313/
+.uv-cache/
+data/*.parquet
+results/*.html
+results/*.png
+results/autoviz/
+results/.mplconfig/
+results/eda_run.log
+
+!results/missingness.png
+!results/seasonality.png

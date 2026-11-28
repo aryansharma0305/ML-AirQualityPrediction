@@ -1,0 +1,5 @@
+support/.uv-cache/
+support/report_build/*
+support/qa/*.png
+support/*.log
+__pycache__/

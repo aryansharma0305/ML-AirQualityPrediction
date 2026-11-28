@@ -1,0 +1,11 @@
+Priority,Finding,Required action
+Blocking,ERA5 is delayed reanalysis,Replace with observations or forecasts actually available by issue time; rebuild weather and wind-weighted fires.
+Blocking,QC R5 reads the next hour,Make sensor QC causal and rebuild affected lags and rolling values.
+Important,Profiles use all 2015–18 for earlier training rows,Use expanding historical imputation; evaluate realistic outage masks.
+Important,Selection precedes inner validation; encoding vocabulary sees all splits,Nest selection and all learned preprocessing inside validation; use training-only category vocabulary with unknown handling.
+Important,"Two parameter draws, fixed tree counts","Expand and retain every trial; current files record only winners, so tuning gain versus defaults is unknown."
+Important,Class weights recorded but not consumed,Current task is regression with derived alerts. Tune a direct classifier separately only if that target is adopted.
+Important,Feature count and outlier treatment,"70 includes one-hot columns; no evidence 70 is optimal. Outliers are flagged, not repaired; original QC carries assumptions about zeros and faults."
+Important,Policy/source latency,Confirm FIRMS publication latency and lockdown announcement timing. Festival dates alone are known in advance.
+Remaining PDF work,Mandatory integrated UI,"No UI is delivered in these four stages. Efficiency, robustness and SHAP are not claimed as completed optional activities."
+Reporting,Poor label and PR-AUC terminology,">90 at one future hour is a PM2.5 threshold, not official multi-pollutant AQI. PR-AUC here is average precision using predicted concentration as ranking score."

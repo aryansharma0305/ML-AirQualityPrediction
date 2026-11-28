@@ -1,0 +1,22 @@
+{
+  "CPCB_station_hour": {
+    "rows": 2589083,
+    "stations": 110,
+    "earliest": "2015-01-01 01:00:00",
+    "latest": "2020-07-01 00:00:00"
+  },
+  "ERA5_OpenMeteo": {
+    "stations": null,
+    "earliest": "2015-01-01T00:00",
+    "latest": "2020-07-31T23:00",
+    "grid_files": 39,
+    "rows_one_cell": 48936
+  },
+  "NASA_FIRMS_VIIRS": {
+    "files": 6,
+    "rows": 3449698,
+    "earliest": "2015-01-01",
+    "latest": "2020-12-31"
+  },
+  "note": "Source count only; original join and QC logic remain in scripts/data/06_build_hourly_features.py and qc.py."
+}

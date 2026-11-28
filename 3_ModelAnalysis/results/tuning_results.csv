@@ -1,0 +1,15 @@
+model,PCA,best_cv_MAE,best_params,tune_seconds
+DecisionTree,without_PCA,40.06831078696548,"{""max_depth"": 11, ""min_samples_leaf"": 38}",3.32604210000136
+DecisionTree,with_PCA,43.04021604268389,"{""model__max_depth"": 11, ""model__min_samples_leaf"": 38}",0.5929499999911059
+RandomForest,without_PCA,36.04771940395853,"{""max_depth"": 14, ""max_features"": 0.8982714934301164, ""min_samples_leaf"": 19}",10.562296799995238
+RandomForest,with_PCA,39.104890609559874,"{""model__max_depth"": 14, ""model__max_features"": 0.8982714934301164, ""model__min_samples_leaf"": 19}",8.07015610000235
+AdaBoost,without_PCA,46.56803761057604,"{""learning_rate"": 0.06118391427724784, ""loss"": ""square""}",7.784203899995191
+AdaBoost,with_PCA,47.94620107891157,"{""model__learning_rate"": 0.09367182020405163, ""model__loss"": ""linear""}",7.005998400010867
+GradientBoosting,without_PCA,36.70799368155511,"{""learning_rate"": 0.1178392730173686, ""max_depth"": 2, ""min_samples_leaf"": 30}",7.592589600011706
+GradientBoosting,with_PCA,39.688462586413046,"{""model__learning_rate"": 0.1178392730173686, ""model__max_depth"": 2, ""model__min_samples_leaf"": 30}",6.548187900014455
+XGBoost,without_PCA,38.65883445739746,"{""learning_rate"": 0.07494481426168349, ""max_depth"": 7, ""subsample"": 0.7550304369598491}",9.400062100001378
+XGBoost,with_PCA,40.3417911529541,"{""model__learning_rate"": 0.07494481426168349, ""model__max_depth"": 7, ""model__subsample"": 0.7550304369598491}",9.250407700019425
+LightGBM,without_PCA,37.93294935402058,"{""learning_rate"": 0.07494481426168349, ""min_child_samples"": 43, ""num_leaves"": 29}",2.2413082999992184
+LightGBM,with_PCA,39.968153614898895,"{""model__learning_rate"": 0.07494481426168349, ""model__min_child_samples"": 43, ""model__num_leaves"": 29}",2.706219299987424
+CatBoost,without_PCA,36.18459893891526,"{""depth"": 7, ""l2_leaf_reg"": 5.59195090518222, ""learning_rate"": 0.04872223685309238}",18.634579900011886
+CatBoost,with_PCA,40.07375870443515,"{""model__depth"": 6, ""model__l2_leaf_reg"": 6.779257921161397, ""model__learning_rate"": 0.05201217478393966}",9.622927499993239
