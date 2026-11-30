@@ -5,7 +5,7 @@
 \usepackage[hidelinks]{hyperref}
 \definecolor{navy}{HTML}{153C59}
 \captionsetup{font=small,labelfont=bf}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Predicting Air Quality --- PM2.5 one day ahead}\fancyhead[R]{\small Topic 6}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Predicting Air Quality --- next-day air-quality class}\fancyhead[R]{\small Topic 6}\fancyfoot[C]{\thepage}
 \setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \setlist{nosep,leftmargin=*}\renewcommand{\arraystretch}{1.15}\setlength{\emergencystretch}{3em}
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
@@ -13,16 +13,17 @@
 \begin{titlepage}
 \vspace*{20mm}
 {\Huge\bfseries\color{navy} Predicting Air Quality\par}
-\vspace{5mm}{\LARGE One-day-ahead PM2.5 forecasts and early warnings for CPCB monitoring stations\par}
+\vspace{5mm}{\LARGE Classifying tomorrow's air quality at CPCB monitoring stations: ``Poor or worse'' early warnings and the CPCB category\par}
 \vspace{12mm}\rule{\textwidth}{0.5pt}\vspace{4mm}
 \begin{tabularx}{\linewidth}{@{}lL@{}}
 
-\textbf{Task} & PM2.5 at $t+24$\,h (regression) and ``Poor or worse'' alert, PM2.5 $>$ 90\,\textmu g/m$^3$ (classification) \\
+\textbf{Task} & Classification at $t+24$\,h: (1) ``Poor or worse'' (PM2.5 $>$ 90\,\textmu g/m$^3$), yes/no; (2) the six-class CPCB PM2.5 category \\
 \textbf{Data} & CPCB 110 stations, 26 cities, 2015--2020; ERA5 weather; NASA FIRMS fires; calendar \\
 \textbf{Scale} & 1,922,563 usable station-hours; modelling sample 299,977 rows; 80 features \\
-\textbf{Models} & Decision Tree, Random Forest, AdaBoost, Gradient Boosting, XGBoost, LightGBM, CatBoost; PCA on/off \\
-\textbf{Result} & Random Forest: test MAE 21.55 vs 23.52 for persistence; alert F1 0.71, PR-AUC 0.77 \\
-\textbf{Interface} & Streamlit dashboard with live forecasting (folder \texttt{5}) \\
+\textbf{Models} & Decision Tree, Random Forest, AdaBoost, Gradient Boosting, XGBoost, LightGBM, CatBoost; each with and without PCA \\
+\textbf{Result} & XGBoost: PR-AUC 0.781, F1 0.714 for ``Poor or worse'' (persistence 0.718 / 0.677); six-class macro-F1 0.471 (CatBoost) \\
+\textbf{Interface} & Streamlit dashboard predicting the category and the early warning, with live data (folder \texttt{5}) \\
+\textbf{Code} & \url{https://github.com/aryansharma0305/ML-AirQualityPrediction} \\
 \end{tabularx}
 \vspace{4mm}\rule{\textwidth}{0.5pt}
 \vfill
@@ -34,50 +35,60 @@ repository: each stage folder has a \texttt{scripts/run\_all.py}; this document 
 \clearpage
 
 \section{Summary}
-A regional pollution control board needs to know \emph{tomorrow's} air quality today. We forecast the PM2.5 concentration at a CPCB monitoring
-station exactly 24 hours after the forecast is issued, and raise an early warning when that hour is likely to be ``Poor'' or worse
-(PM2.5 $>$ 90\,\textmu g/m$^3$). Every input is restricted to information that is available when the forecast is made, and this is verified, not
-assumed.
+A regional pollution control board needs to know \emph{tomorrow's} air quality today, in the terms it acts on: will the air be unhealthy,
+and which CPCB category will it be in? We therefore treat the task as \textbf{classification}, the second framing allowed by the problem
+statement. For a CPCB station and an issue hour $t$, the models predict for the hour exactly 24 hours later
+\begin{itemize}
+\item \textbf{whether it will be ``Poor'' or worse} (PM2.5 $>$ 90\,\textmu g/m$^3$), the early-warning decision; and
+\item \textbf{its CPCB PM2.5 category}: Good, Satisfactory, Moderate, Poor, Very Poor or Severe.
+\end{itemize}
+Every input is restricted to information available when the prediction is made, and this is verified, not assumed.
 
 \begin{itemize}
 \item \textbf{Data.} 2,589,083 hourly CPCB records from 110 stations (2015--2020), joined to ERA5 weather and NASA FIRMS fire detections.
   Faulty readings are removed by six rules that use only information available at the time. Gaps are filled by a forward-fill, neighbour and
-  profile chain that was chosen on 3,000 realistic artificial gaps per pollutant.
+  profile chain chosen on 3,000 realistic artificial gaps per pollutant.
 \item \textbf{Features.} 110 candidate features (pollution history, neighbouring stations, weather, fires, calendar, missingness). A
   \emph{truncation test} re-runs the whole pipeline on data cut at a date and finds \textbf{zero} differences in
-  1,418,928 rows, while deliberately leaky control columns are caught. 80 features are selected
-  on 2019 validation data.
-\item \textbf{Models.} All prescribed techniques, with and without PCA, as regressors and as direct classifiers, are compared on identical
-  splits (train 2015--18, validate 2019, test Jan--Jun 2020).
-  \textbf{Random Forest} is best on the untouched test set: MAE \textbf{21.55}\,\textmu g/m$^3$ against 23.52 for
-  persistence, R$^2$ 0.62 against 0.49, and alert F1 0.714 against
-  0.677. Six of seven families beat persistence. PCA (42 of 80 components for 95\,\% of the variance) makes every model worse.
-\item \textbf{Analyses.} Ablation (A), error analysis (E) and explainability (F), plus efficiency (C), all across the seven families. The models'
-  skill comes from pollution history and weather, behaves physically sensibly (87.5\,\% of sign checks pass), and is weakest for sudden episodes
-  and the most extreme hours, where forecasts are pulled towards the typical value.
-\item \textbf{Interface.} A dashboard serves the trained models: replay of held-out hours, model comparison, SHAP explanations, what-if
-  scenarios, a station map and \textbf{live forecasting} from public APIs.
+  1,418,928 rows. 80 features are selected on 2019 validation data.
+\item \textbf{Models.} All prescribed techniques are trained as direct classifiers, each \textbf{with and without PCA}, on identical splits
+  (train 2015--18, validate 2019, test Jan--Jun 2020), against persistence and seasonal baselines.
+\item \textbf{Results.} Every family beats persistence at the early warning: on the untouched 2020 test, PR-AUC
+  0.744--0.781 and F1 0.699--0.714 against
+  0.718 and 0.677. 97\% of Severe hours are flagged a day ahead. For the six CPCB categories the best family, CatBoost, reaches accuracy 0.583, macro-F1 0.471 and quadratic kappa 0.777, against 0.552 / 0.460 / 0.750 for persistence; 92\% of its predictions are at most one category away.
+  PCA (42 of 80 components for 95\,\% of the variance) makes every classifier worse.
+\item \textbf{Analyses.} Feature ablation (A), error analysis (E), explainability (F), plus model efficiency (C), each across all seven classifier families.
+\item \textbf{Interface.} A dashboard serves the trained classifiers: the predicted category and its probabilities, P(Poor or worse) and the
+  alert, all models side by side, explanations, what-if scenarios, a station map, and \textbf{live predictions} from public APIs.
 \end{itemize}
 
 
-\section{Problem definition}
+\section{Problem statement}\label{sec:task}
+\textbf{Framing: classification} (option 2 of ``Define your prediction task'': \emph{predict whether the AQI category, or a threshold
+such as `Poor or worse', will be reached at a given horizon}).
+
 \textbf{Unit of prediction.} One row is station $s$ at issue hour $t$ (Indian Standard Time). Inputs may use any reading labelled $\le t$.
-The target is the measured PM2.5 labelled $t+24$\,h.
+The label describes the measured PM2.5 of the hour labelled $t+24$\,h, so the forecast horizon is \textbf{24 hours}: the board gets a full day to act.
 
-\textbf{Framing: ``Both''} (the third option in the problem statement):
-\begin{itemize}
-\item \textbf{Regression:} PM2.5 at $t+24$\,h. PM2.5 is the pollutant that drives the Indian AQI on most polluted days, and a 24-hour horizon
-  gives the board a full day to act. It also makes the persistence baseline (``tomorrow at this hour = now'') well defined.
-\item \textbf{Classification:} ``Poor or worse'' $=$ PM2.5 $>$ 90\,\textmu g/m$^3$ at $t+24$\,h, the lower bound of CPCB's \emph{Poor} band for
-  PM2.5. Alerts \emph{derived} from the regression forecast are compared with a \emph{direct} classifier of the same model family.
-\end{itemize}
-\emph{Note:} the official CPCB AQI uses 24-hour averages of several pollutants. Our label is the hourly PM2.5 value against its \emph{Poor}
-boundary, a threshold explicitly allowed by the problem statement and suited to hour-level warnings. The six AQI categories are shown in the
-interface, derived from the PM2.5 forecast; they are not a separate prediction target.
+\textbf{Two classification targets.}
+\begin{enumerate}
+\item \textbf{Binary early warning:} $y = 1$ if PM2.5$(t+24) > 90$\,\textmu g/m$^3$, the lower bound of CPCB's \emph{Poor} band for PM2.5;
+  otherwise $y=0$. This is the decision the board acts on. It is a minority class: 33\% of training,
+  27\% of validation and 17\% of test hours.
+\item \textbf{Six-class CPCB category} of PM2.5$(t+24)$: Good ($\le$30), Satisfactory (31--60), Moderate (61--90), Poor (91--120), Very Poor
+  (121--250), Severe ($>$250\,\textmu g/m$^3$). This is what the public sees, and it is ordinal: confusing Good with Severe is far worse than
+  confusing Poor with Very Poor.
+\end{enumerate}
+\textbf{Why PM2.5.} PM2.5 drives the Indian AQI on most polluted days and is measured at nearly every station. The official AQI is not used as
+the target because it is computed from the same-hour pollutant sub-indices (and uses 24-hour averages); our labels apply the CPCB PM2.5
+breakpoints to the hourly value, a threshold explicitly allowed by the problem statement and suited to hour-level warnings.
+
+\textbf{Baselines.} \emph{Persistence} predicts tomorrow's class at this hour to equal today's (for the alert: PM2.5 now above a threshold
+tuned on 2019); the \emph{seasonal median} uses the training-period median for the station $\times$ month $\times$ hour.
 
 
 \section{Data}
-\subsection{Sources and how they are aligned}
+\subsection{Sources and how they are aligned}\label{sec:data}
 \begin{table}[H]\centering\small
 \caption{Data sources. All timestamps in IST.}
 \begin{tabularx}{\linewidth}{@{}p{2.6cm}p{3.7cm}L@{}}
@@ -88,33 +99,25 @@ NASA FIRMS VIIRS 375\,m & Active-fire detections & Great-circle distance to each
 Holiday / Diwali / lockdown calendar & Dates & Attributes of the \emph{target} day (known in advance). \\
 Station metadata & Coordinates, city, state & data.gov.in and geocoding (about 1\,km accuracy). \\
 \bottomrule\end{tabularx}\end{table}
-Alternatives were evaluated and rejected because they do not cover 2015--2020 hourly at every station:
-\begin{itemize}
-\item Sentinel-5P starts in mid-2018;
-\item MODIS fires are coarser than VIIRS, and aerosol optical depth is missing under haze;
-\item MERRA-2 and NASA POWER are coarser and lack boundary-layer height;
-\item OpenAQ mirrors CPCB for India;
-\item IMD hourly observations are not openly available.
-\end{itemize}
 \texttt{AQI} and \texttt{AQI\_Bucket} are dropped at load: AQI is computed from the same-hour pollutant sub-indices (its rank correlation
-with same-hour PM2.5 is 0.777), so it would hand the model the answer. Xylene is dropped (78\,\% missing).
+with same-hour PM2.5 is 0.777), so it, and the bucket derived from it, would hand the classifier the answer.
+Xylene is dropped (78\,\% missing).
 
 \subsection{The dataset in numbers}
-The raw file is already a complete hourly grid: 2,589,083 station-hours, hourly sampling,
-0 duplicates and 0 off-hour timestamps. After a one-week warm-up per station and
-dropping hours without a measured target, \textbf{1,922,563 rows are usable}: 844,734 in training (2015--18),
-681,091 in validation (2019) and 396,738 in test (Jan--Jun 2020). Models are trained and compared on a
-proportional stratified sample of \textbf{299,977 rows}: every station $\times$ year $\times$ month keeps the same
-sampling rate, so the station, season and year mix differs from the full data by at most 0.004 percentage
-points. This is 3$\times$ the required minimum, and it keeps the slow prescribed models (Random Forest, AdaBoost, sklearn Gradient Boosting)
-trainable.
+The raw file is a complete hourly grid: 2,589,083 station-hours, hourly sampling, 0 duplicates and
+0 off-hour timestamps. After a one-week warm-up per station and dropping hours without a measured target,
+\textbf{1,922,563 rows are usable}: 844,734 in training (2015--18), 681,091 in validation (2019) and
+396,738 in test (Jan--Jun 2020). Models are trained and compared on a proportional stratified sample of
+\textbf{299,977 rows}: every station $\times$ year $\times$ month keeps the same sampling rate, so the station, season and
+year mix (and with it the class balance) differs from the full data by at most 0.004 percentage points.
 
 
-\section{Exploratory analysis}
+\section{Exploratory data analysis}\label{sec:eda}
+\subsection{Stations, time span and pollutants}
 
 \begin{figure}[H]\centering
 \includegraphics[width=.55\linewidth]{5/support/report_figs/station_map.png}
-\caption{Monitoring stations and the year each started reporting.}\label{fig:station_map}
+\caption{Monitoring stations; marker size = valid PM2.5 hours, label = city (number of stations).}\label{fig:station_map}
 \end{figure}
 
 \begin{figure}[H]\centering
@@ -123,26 +126,25 @@ trainable.
 \end{figure}
 
 \begin{figure}[H]\centering
+\includegraphics[width=.9\linewidth]{5/support/report_figs/pollutant_distributions.png}
+\caption{Distribution of each pollutant (log scale). All are strongly right-skewed.}\label{fig:pollutant_distributions}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.6\linewidth]{5/support/report_figs/pollutant_correlation.png}
+\caption{Correlation between pollutants (400k random station-hours). PM2.5--PM10 and the NO/NOx family are near-duplicates.}\label{fig:pollutant_correlation}
+\end{figure}
+
+\subsection{Seasonal, diurnal, temporal and spatial structure}
+
+\begin{figure}[H]\centering
 \includegraphics[width=.8\linewidth]{5/support/report_figs/seasonal_city_heatmap.png}
 \caption{Median PM2.5 by city and month. A strong winter peak in the Indo-Gangetic plain; flat, cleaner southern cities.}\label{fig:seasonal_city_heatmap}
 \end{figure}
 
-The dominant structure is \textbf{seasonal and geographic} (Figure~\ref{fig:seasonal_city_heatmap}):
-\begin{itemize}
-\item Delhi, Lucknow and Patna reach monthly medians of 150--200\,\textmu g/m$^3$ in November--January (winter inversions, crop-residue
-  burning, Diwali), and fall to about 35--40 in the monsoon.
-\item The diurnal cycle (Figure~\ref{fig:diurnal_by_season}) builds up after sunset, when the boundary layer collapses, and reaches its minimum
-  in mid-afternoon.
-\item PM2.5 has a long memory. Its autocorrelation is 0.94 at 1\,h, 0.71 at 24\,h and
-  0.52 at one week, with peaks at every 24-hour multiple (Figure~\ref{fig:acf_pm25}). This justifies the lag features and
-  makes persistence a strong baseline.
-\item Stations in the same city correlate at a median $r=0.92$ (different cities: 0.53).
-  Random row splits would therefore leak across stations, while other stations' current readings are a legitimate input.
-\end{itemize}
-
 \begin{figure}[H]\centering
 \includegraphics[width=.75\linewidth]{5/support/report_figs/diurnal_by_season.png}
-\caption{Median PM2.5 by hour of day and season.}\label{fig:diurnal_by_season}
+\caption{Median PM2.5 by hour of day and season: the boundary layer collapses after sunset and traps emissions; mixing peaks mid-afternoon.}\label{fig:diurnal_by_season}
 \end{figure}
 
 \begin{figure}[H]\centering
@@ -155,32 +157,62 @@ The dominant structure is \textbf{seasonal and geographic} (Figure~\ref{fig:seas
 \caption{Correlation of daily PM2.5 between station pairs against distance.}\label{fig:spatial_correlation}
 \end{figure}
 
+\begin{itemize}
+\item \textbf{Season and geography dominate} (Figure~\ref{fig:seasonal_city_heatmap}). Delhi, Lucknow and Patna reach monthly medians of
+  150--200\,\textmu g/m$^3$ in November--January (winter inversions, crop-residue burning, Diwali) and fall to about 35--40 in the monsoon. The
+  class label is therefore strongly seasonal: most ``Poor or worse'' hours occur in winter in the north.
+\item \textbf{The diurnal cycle} (Figure~\ref{fig:diurnal_by_season}) builds up after sunset and reaches its minimum mid-afternoon; the hour of
+  the target is a feature.
+\item \textbf{Long memory.} Autocorrelation is 0.94 at 1\,h, 0.71 at 24\,h and 0.52 at one
+  week, with peaks at every 24-hour multiple (Figure~\ref{fig:acf_pm25}). This justifies the lag features and makes persistence a strong baseline.
+\item \textbf{Spatial dependence.} Stations in the same city correlate at a median $r=0.92$ (different cities:
+  0.53). Random row splits would leak across stations; other stations' current readings are a legitimate input.
+\end{itemize}
+
+\subsection{The target classes, class balance and extremes}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.85\linewidth]{5/support/report_figs/target_distribution.png}
+\caption{Distribution of PM2.5 at $t+24$\,h with the CPCB category boundaries; the 90\,\textmu g/m$^3$ bound defines the `Poor or worse' class.}\label{fig:target_distribution}
+\end{figure}
+
 \begin{figure}[H]\centering
 \includegraphics[width=.9\linewidth]{5/support/report_figs/class_balance.png}
 \caption{Share of `Poor or worse' hours by split and by season.}\label{fig:class_balance}
 \end{figure}
 
-\textbf{Class balance and distribution shift.} ``Poor or worse'' is a minority class: 33\% of training,
-27\% of validation and 17\% of test hours. The 2020 test period contains no post-monsoon
-months and includes the COVID-19 lockdown. Results are therefore reported with precision, recall, F1 and PR-AUC, never accuracy alone, and
-validation and test are never resampled. A walk-forward check (\S\ref{sec:scen}) covers the season the test set lacks.
-Readings above the training 99.9th percentile cluster in October--January: they are genuine episodes, flagged during the analysis but never
-removed or clipped.
+\begin{figure}[H]\centering
+\includegraphics[width=.85\linewidth]{5/support/report_figs/poor_share_timeline.png}
+\caption{Monthly share of `Poor or worse' hours over the whole period.}\label{fig:poor_share_timeline}
+\end{figure}
 
+\begin{figure}[H]\centering
+\includegraphics[width=.8\linewidth]{5/support/report_figs/outliers_by_month.png}
+\caption{Readings above the training 99.9th percentile by month: they cluster in October--January, so they are genuine episodes, not faults.}\label{fig:outliers_by_month}
+\end{figure}
+
+\textbf{Class balance and distribution shift.} ``Poor or worse'' is the minority class: 33\% of training,
+27\% of validation and 17\% of test hours; Severe hours are only
+1.6\% of the test. The 2020 test period contains no post-monsoon months and includes the COVID-19 lockdown,
+so its Poor share is roughly half that of training. Consequences for the method:
+\begin{itemize}
+\item results are reported with precision, recall, F1, PR-AUC and ROC-AUC (binary) and macro-F1, quadratic kappa and per-class recall
+  (six classes), \textbf{never accuracy alone}: answering ``not Poor'' for every test hour already scores 83\%;
+\item the alert threshold is tuned on 2019 rather than left at 0.5;
+\item validation and test are never resampled. Extremes are kept, not clipped.
+\end{itemize}
 
 \section{Cleaning and missing data}\label{sec:clean}
 \subsection{Faulty readings}
 Every rule judges a reading at $t$ using only information available at $t$: the reading itself, the station's past, and other stations at
-the same hour. A rule that looks at the next hour would leak the future into the inputs. Flagged readings become missing; real extremes are kept.
+the same hour. Flagged readings become missing; real extremes are kept.
 \begin{itemize}
 \item \textbf{R1 / R2:} negative values, and exact-zero placeholders (long zero blocks in NOx, CO and the VOCs).
 \item \textbf{R3a:} CO unit or instrument fault: the station's 30-day median is more than 5$\times$ the network's 30-day median.
-\item \textbf{R3b:} ozone analyser fault: the 30-day night-time median exceeds the afternoon median (impossible for a photochemical
-  pollutant) \emph{and} the level is more than 2$\times$ the network's.
+\item \textbf{R3b:} ozone analyser fault: the 30-day night-time median exceeds the afternoon median \emph{and} the level is more than 2$\times$ the network's.
 \item \textbf{R4:} stuck sensor, the same value for 12 hours or more.
-\item \textbf{R5:} isolated spike: more than 4$\times$ the past-24\,h median, not corroborated by a same-city station or the PM2.5/PM10 partner
-  rising, outside the Diwali window, and the previous hour not already elevated. This removes one-hour glitches without cutting sustained real
-  episodes.
+\item \textbf{R5:} isolated spike: more than 4$\times$ the past-24\,h median, not corroborated by a same-city station or the PM2.5/PM10 partner,
+  outside the Diwali window, and the previous hour not already elevated.
 \item \textbf{R6:} instrument saturation (999) without a preceding build-up.
 \end{itemize}
 
@@ -210,19 +242,37 @@ R6 saturation without build-up & 303 & 130 & 0 & 0 & 0 & 0 & 0 \\
 \subsection{Missingness and imputation}
 Missingness is structural and informative:
 \begin{itemize}
-\item Many stations never had a given sensor (for example 18 have no PM10 and 27 no NH3). These series are not outages, so they are flagged
-  rather than invented.
-\item Most missing \emph{hours} lie in multi-week outages.
-\item Dropout is U-shaped in pollution level: it is 3--4$\times$ more likely after near-zero readings, and rises again in the top 5\,\% of levels.
+\item many stations never had a given sensor (for example 18 have no PM10 and 27 no NH3); these series are flagged rather than invented;
+\item most missing \emph{hours} lie in multi-week outages;
+\item dropout is U-shaped in pollution level: 3--4$\times$ more likely after near-zero readings, and rising again in the top 5\,\% of levels.
 \end{itemize}
 Missing-value indicators are therefore kept as features, and rows are never deleted for missing inputs.
 
-Five strategies were compared on 3,000 artificial gaps per pollutant in 2019. Gap lengths were drawn from the real gap-length distribution, and
-each strategy saw only the masked series.
+\begin{figure}[H]\centering
+\includegraphics[width=.95\linewidth]{5/support/report_figs/missing_station_pollutant.png}
+\caption{Missing share by station and pollutant. Dark cells ($>$95\,\%) are sensors a station never had, not outages.}\label{fig:missing_station_pollutant}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.9\linewidth]{5/support/report_figs/missing_pollutant_year_season.png}
+\caption{Missing share by pollutant, year and season. Missingness falls as the network matures.}\label{fig:missing_pollutant_year_season}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.8\linewidth]{5/support/report_figs/gap_lengths.png}
+\caption{Share of missing station-hours by gap length: most missing hours sit in multi-week outages, which forward fill alone cannot cover.}\label{fig:gap_lengths}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.75\linewidth]{5/support/report_figs/missing_vs_level.png}
+\caption{Probability that the next hour is missing against the current PM2.5 level (U-shaped).}\label{fig:missing_vs_level}
+\end{figure}
+
+Five strategies were compared on 3,000 artificial gaps per pollutant in 2019; gap lengths were drawn from the real gap-length distribution.
 
 \begin{table}[H]\centering
 \small
-\caption{Normalised MAE (MAE / mean of the hidden values) on artificial gaps; lower is better. *Interpolation uses the reading after the gap and is not allowed at forecast time; it is shown only as a reference.}\label{tab:imp}
+\caption{Normalised MAE (MAE / mean of the hidden values) on artificial gaps; lower is better. *Interpolation uses the reading after the gap and is not allowed at prediction time; it is shown only as a reference.}\label{tab:imp}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrrrr}
 \toprule
@@ -243,20 +293,19 @@ so2 & 0.339 & 0.453 & 0.352 & 0.655 & 0.270 & 0.292 \\
 \caption{PM2.5 imputation error by gap length.}\label{fig:imputation_pm25_by_gap}
 \end{figure}
 
-The chosen chain is:
-\begin{enumerate}
-\item forward fill for $k$ hours (1--9, chosen per pollutant);
-\item then the better of the same-city stations' mean at $t$ or the station's same-hour median over the previous 14 days;
-\item then the other of the two;
-\item then the training median.
-\end{enumerate}
-It uses only past or same-hour information and beats every alternative. For PM2.5 its normalised MAE is 0.26, against 0.47 for the
-training-period profile and 0.30 even for non-causal interpolation.
+\begin{figure}[H]\centering
+\includegraphics[width=.85\linewidth]{5/support/report_figs/imputation_all_pollutants.png}
+\caption{Imputation error of every method for every pollutant (normalised MAE).}\label{fig:imputation_all_pollutants}
+\end{figure}
+
+The chosen chain is: forward fill for $k$ hours (1--9, per pollutant); then the better of the same-city stations' mean at $t$ or the
+station's same-hour median over the previous 14 days; then the other; then the training median. It uses only past or same-hour information and
+beats every alternative (PM2.5 normalised MAE 0.26, against 0.47 for the training-period profile and 0.30 even for non-causal interpolation).
 
 
-\section{Features, leakage audit and selection}
+\section{Features: construction, EDA, leakage audit and selection}
 \subsection{Feature construction}
-Features are computed on the complete hourly grid, so every lag and window is exact. Only afterwards are rows sampled.
+Features are computed on the complete hourly grid, so every lag and window is exact; only afterwards are rows sampled.
 \begin{itemize}
 \item \textbf{Pollution history:} the 11 pollutants at $t$; PM2.5 lags of 1--3, 6, 12, 24, 48, 72 and 168\,h; rolling mean, max, min and std
   over 6--168\,h; trend; the PM2.5/PM10 ratio.
@@ -287,8 +336,34 @@ Station location & 2 & 2 \\
 \end{tabular}
 \end{table}
 
-\subsection{Leakage audit}
-\begin{table}[H]\centering\small\caption{Leakage audit by feature group (forecast horizon 24 h).}\label{tab:leak}
+\subsection{Feature EDA: how the features relate to the classes}\label{sec:feda}
+Before modelling, every candidate was examined against the class label on training rows only.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.95\linewidth]{5/support/report_figs/feature_class_distributions.png}
+\caption{Distributions of key features in `Poor or worse' hours against the other hours (training rows). AUC = single-feature ROC-AUC.}\label{fig:feature_class_distributions}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.85\linewidth]{5/support/report_figs/feature_class_separation.png}
+\caption{Single-feature ROC-AUC for `Poor or worse' (direction-free, training rows). A univariate screen only: models combine features.}\label{fig:feature_class_separation}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.9\linewidth]{5/support/report_figs/feature_correlation.png}
+\caption{Correlation between the candidate features. Pollution history forms one strongly correlated block; weather and fire blocks are largely independent of it.}\label{fig:feature_correlation}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Pollution history separates the classes best on its own}: the 12-hour smoothed PM2.5, current PM2.5 and its 1-hour lag reach a
+  single-feature ROC-AUC of 0.92. The best feature per family is: Pollutant history 0.92; Neighbour stations 0.89; Meteorology 0.78; Fires 0.76; Calendar 0.75; Station location 0.71; Missingness 0.50.
+\item \textbf{Weather and fires separate less on their own but carry different information}: they are nearly uncorrelated with the pollution
+  block (Figure~\ref{fig:feature_correlation}), so they can tell the model whether today's level will persist or change.
+\item \textbf{The pollution block is highly redundant}, which motivates both the redundancy filter below and the PCA experiment.
+\end{itemize}
+
+\subsection{Leakage audit}\label{sec:leak}
+\begin{table}[H]\centering\small\caption{Leakage audit by feature group (horizon 24 h).}\label{tab:leak}
 \begin{tabularx}{\linewidth}{@{}p{3.6cm}p{2.6cm}L@{}}\toprule\textbf{Group} & \textbf{Verdict} & \textbf{Reason} \\ \midrule
 
 Pollutants now (11) & Safe & Observed at issue time. Gaps filled only with past/same-hour information (stage 1). \\
@@ -323,386 +398,496 @@ Targets & LABEL & Prediction targets only. \\
 
 \bottomrule\end{tabularx}\end{table}
 
-\textbf{Automated proof.} The whole pipeline (cleaning, imputation and all 110 features) was re-run on raw CPCB, ERA5 and FIRMS data
-deleted after 2019-11-10 23:00. It was compared with the full run on all 1,418,928
-station-hours up to that moment, including the final 24\,h (2,098 rows).
-\begin{itemize}
-\item \textbf{No feature changed in any row.}
-\item Two deliberately leaky control columns, the next-hour value and a centred window, were flagged in 90 and
-  178 rows, so the test does detect leakage.
-\item No feature correlates with the target above 0.98 (the maximum is 0.81).
-\item Excluded columns are absent from the model inputs.
-\end{itemize}
-\textbf{Weather statement.} We use \emph{observed} weather at or before the issue time, never at the target time. Target-hour weather is used
-only in the ablation, as an upper bound.
+\textbf{Automated proof.} The whole pipeline (cleaning, imputation and all 110 features) was re-run on raw data deleted after
+2019-11-10 23:00 and compared with the full run on all 1,418,928 station-hours up to that moment.
+\textbf{No feature changed in any row}, while two deliberately leaky control columns (the next-hour value and a centred window) were flagged
+in 90 and 178 rows, so the test does detect leakage. No feature correlates with the
+target above 0.98 (maximum 0.81). Weather is used at or before the issue time, never at the target time.
 
-\subsection{Selection}
-Selection runs in four steps, all fitted on 2015--18 and scored on 2019; the test set is never used:
+
+\subsection{Feature selection: how it works and the metrics used}\label{sec:sel}
+\textbf{Goal.} Keep a compact set of at least 70 causal features (team target, stricter than the required 50) that keeps the information
+needed to separate the classes, removes duplicates, and still lets us explain the predictions physically. All steps are fitted on 2015--18
+and scored on 2019; \textbf{the test year is never used}.
 \begin{enumerate}
-\item keep a protected set of 15 physical drivers (wind, humidity, boundary layer, ventilation, temperature, rain, stagnation, hour and month
-  cycles, fires, current and neighbour PM2.5) so that explanation is possible;
-\item remove near-duplicates ($|\rho|\ge0.98$);
-\item rank the rest by permutation importance of LightGBM on 2019;
-\item take the smallest number of features of at least 70 that is within 0.5\,\% of the best validation MAE.
+\item \textbf{Protected set (domain knowledge).} 15 physical drivers are always kept (wind, humidity, boundary layer, ventilation,
+  temperature, rain, stagnation, hour and month cycles, fires, current and neighbour PM2.5), so that the explanations can be checked against
+  atmospheric physics.
+\item \textbf{Redundancy filter} --- metric: \emph{absolute Spearman rank correlation} on training rows. Of any pair with $|\rho|\ge0.98$, one
+  is dropped (110 $\to$ 107 candidates; e.g.\ fire radiative power duplicates the fire count, $\rho=0.99$).
+\item \textbf{Ranking} --- metric: \emph{permutation importance on the 2019 validation rows}. A LightGBM model is fitted on training rows; each
+  feature is shuffled in turn on validation rows and the increase in validation error is recorded. Permutation importance measures what the
+  model actually uses on unseen data, unlike impurity importance, which favours high-cardinality features. The model is fitted to the
+  continuous PM2.5 at $t+24$, the quantity from which both class labels are defined, so a single ranking serves both the binary and the
+  six-class problem.
+\item \textbf{Cut-off} --- metric: \emph{validation error against the number of features} $k = 70, 75, \dots$ (MAE and RMSE of the PM2.5 level,
+  Figure~\ref{fig:selection_curve}). The smallest $k$ within 0.5\,\% of the best is chosen: \textbf{$k=80$}. The curve is flat
+  between 70 and 107, so the result is not sensitive to the exact cut-off.
+\item \textbf{Classification check} --- metric: \emph{single-feature ROC-AUC} for ``Poor or worse'' (Figure~\ref{fig:feature_class_separation}).
+  20 of the 20 most separating features are in the selected set; the rest are near-duplicates of selected ones.
 \end{enumerate}
-The result is \textbf{80 features}, with validation MAE 28.24 against
-32.19 for persistence (Figure~\ref{fig:selection_curve}).
+The result covers every source: Pollutant history 36, Meteorology 21, Calendar 10, Fires 5, Neighbour stations 3, Missingness 3, Station 2.
+Selection was validated again in the benchmark: PCA, which keeps 95\,\% of the variance of the same 80 features, makes every classifier worse
+(\S\ref{sec:bin}), i.e.\ the selected raw features are a better representation than their principal components.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.85\linewidth]{5/support/report_figs/feature_importance.png}
+\caption{Top 30 features by permutation importance on 2019 validation rows. Correlated features share credit.}\label{fig:feature_importance}
+\end{figure}
 
 \begin{figure}[H]\centering
 \includegraphics[width=.7\linewidth]{5/support/report_figs/selection_curve.png}
-\caption{Validation MAE against the number of features. The curve is flat between 70 and 100.}\label{fig:selection_curve}
+\caption{Validation error against the number of features. The curve is flat between 70 and 100; 80 is chosen.}\label{fig:selection_curve}
 \end{figure}
 
-\section{Validation design}
+\begin{figure}[H]\centering
+\includegraphics[width=.75\linewidth]{5/support/report_figs/feature_families.png}
+\caption{The selected features cover every data source.}\label{fig:feature_families}
+\end{figure}
+
+\section{Validation design}\label{sec:val}
 \begin{itemize}
-\item \textbf{Chronological split by target time:} train 2015--18, validation 2019 (hyper-parameters, alert thresholds and feature selection),
-  test Jan--Jun 2020, \textbf{used once}.
-\item \textbf{Spatial decision:} the board forecasts for its existing stations, so the primary scenario is \emph{known stations}. Three further
-  views are fixed in advance:
-  \begin{itemize}
-  \item \emph{new stations}: 33 test stations with no training rows;
-  \item \emph{new cities}: five grouped leave-city-out folds, each fitted on training-period rows of the other cities and scored on 2019 rows;
-  \item \emph{walk-forward}: fit $\le$2017 $\to$ score 2018, and fit $\le$2018 $\to$ score 2019, which covers the October--December season.
-  \end{itemize}
+\item \textbf{Chronological split by target time:} train 2015--18 (131,806 rows), validation 2019 (106,271; hyper-parameters, alert thresholds,
+  feature selection), test Jan--Jun 2020 (61,900), \textbf{used once}.
+\item \textbf{Spatial decision:} the board predicts for its existing stations, so the primary view is \emph{known stations}; results are also
+  reported for \emph{new stations} (33 test stations with no training rows) and for the 2020 pre-lockdown, lockdown and unlock phases.
+\item No resampling or class re-weighting: the operating point is set by the threshold chosen on 2019.
 \end{itemize}
 
-\section{Model benchmarking}
+\section{Classification benchmarking}
 \subsection{Models, tuning and protocol}
-All seven prescribed techniques use the same rows, the same 80 features and the same target. Two baselines are included:
-\begin{itemize}
-\item \textbf{persistence}, PM2.5$(t+24)$ = PM2.5$(t)$;
-\item \textbf{seasonal median}, the training-period median for the station $\times$ month $\times$ hour.
-\end{itemize}
-Each family's complexity parameter is chosen on a small grid: fitted on 2015--18 and scored by validation MAE. The best regression setting is
-reused for that family's direct classifier and PCA branch. Alert thresholds maximise F1 on 2019 and are applied unchanged to 2020.
-\textbf{PCA:} standardisation followed by PCA keeping 95\,\% of the variance, both fitted on training rows inside the pipeline.
+All seven prescribed techniques are trained as \textbf{direct classifiers} on the same rows, the same 80 features and the same labels: a binary
+classifier for ``Poor or worse'' and a six-class classifier for the CPCB category. Each family's complexity parameter is chosen on a small
+grid (fitted on 2015--18, scored on 2019) and reused for both classifiers and for the PCA branch. The alert threshold on P(Poor or worse) is
+the value that maximises F1 on 2019 and is applied unchanged to 2020. The six-class prediction is the most probable class.
 
 \begin{table}[H]\centering
 \small
-\caption{Hyper-parameter tuning: best setting per family (fitted 2015--18, scored on 2019).}\label{tab:tune}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{llrr}
+\caption{The seven model families and their tuned settings (chosen on the 2019 validation year).}\label{tab:tune}
+\begin{tabular}{lll}
 \toprule
-\textbf{Model} & \textbf{Tuned setting} & \textbf{Settings tried} & \textbf{Val. MAE} \\
+\textbf{Model} & \textbf{Family} & \textbf{Tuned setting} \\
 \midrule
-Decision Tree & max\_depth=8, min\_samples\_leaf=100 & 6 & 29.98 \\
-Random Forest & max\_features=0.33, min\_samples\_leaf=10 & 4 & 28.26 \\
-AdaBoost & max\_depth=10, n\_estimators=60, learning\_rate=0.1 & 2 & 31.09 \\
-Gradient Boosting & max\_depth=6, min\_samples\_leaf=50 & 2 & 28.36 \\
-XGBoost & max\_depth=6, min\_child\_weight=5 & 3 & 28.60 \\
-LightGBM & num\_leaves=31, min\_child\_samples=50 & 3 & 28.23 \\
-CatBoost & depth=8 & 2 & 28.32 \\
+Decision Tree & single tree & max\_depth=8, min\_samples\_leaf=100 \\
+Random Forest & bagging & max\_features=0.33, min\_samples\_leaf=10 \\
+AdaBoost & boosting & max\_depth=10, n\_estimators=60, learning\_rate=0.1 \\
+Gradient Boosting & boosting & max\_depth=6, min\_samples\_leaf=50 \\
+XGBoost & boosting & max\_depth=6, min\_child\_weight=5 \\
+LightGBM & boosting & num\_leaves=31, min\_child\_samples=50 \\
+CatBoost & boosting & depth=8 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
-PCA needs 42 of the 80 standardised features to keep 95\,\% of the variance. The leading components can be read
-physically: PC1 is the overall pollution level, PC2 humidity and boundary layer, PC3 dispersion, PC4 fires and PC5 season.
+\textbf{Evaluation metrics.} Because the classes are imbalanced, accuracy is reported only alongside metrics that reflect the minority class:
+\begin{itemize}
+\item \textbf{Binary:} precision (share of alerts that were right), recall (share of Poor hours alerted), F1 (their harmonic mean) at the 2019
+  threshold; \textbf{PR-AUC} (average precision; threshold-free, focuses on the minority class); ROC-AUC; the Brier score (quality of the
+  probabilities); and the recall of Very Poor ($>$120) and Severe ($>$250) hours.
+\item \textbf{Six classes:} accuracy; \textbf{macro-F1} (each category counts equally, so rare Severe hours matter); weighted F1;
+  \textbf{quadratic-weighted Cohen's kappa} (agreement beyond chance that penalises distant mistakes more, suited to ordered categories); the
+  share of predictions \textbf{within one category}; per-class recall and precision; and the recall/precision of ``Poor or worse'' implied by the
+  predicted category.
+\end{itemize}
+
+\subsection{PCA}\label{sec:pca}
+PCA is fitted on the standardised training rows only (inside the pipeline, so validation and test never influence it). It needs
+\textbf{42 of the 80} features to keep 95\,\% of the variance (21 for 80\,\%,
+59 for 99\,\%); the first component alone explains 30.2\%.
+The leading components read physically: PC1 is the overall pollution level, PC2 humidity and boundary layer, PC3 dispersion, PC4 fires and
+PC5 season. Every classifier is trained twice: on the 80 features, and on the 42 components.
 
 \begin{figure}[H]\centering
 \includegraphics[width=.75\linewidth]{5/support/report_figs/pca_variance.png}
 \caption{PCA explained variance (fitted on training rows).}\label{fig:pca_variance}
 \end{figure}
 
-\subsection{Regression results}
+\begin{figure}[H]\centering
+\includegraphics[width=.85\linewidth]{5/support/report_figs/pca_loadings.png}
+\caption{Loadings of the leading principal components.}\label{fig:pca_loadings}
+\end{figure}
+
+\subsection{Task 1: ``Poor or worse'' early warning, with and without PCA}\label{sec:bin}
 
 \begin{table}[H]\centering
 \small
-\caption{Test results (Jan--Jun 2020, 61,900 hours), \textmu g/m$^3$. Models are without PCA unless stated.}\label{tab:reg}
+\caption{Binary classifiers on the Jan--Jun 2020 test (61,900 hours). Thresholds chosen on 2019. Left: 80 features (no PCA); right: 42 principal components.}\label{tab:bin}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{lrrrrrrrr}
+\begin{tabular}{lrrrrrrrrr}
 \toprule
-\textbf{Model} & \textbf{MAE} & \textbf{RMSE} & \textbf{R²} & \textbf{MAE top 5\%} & \textbf{MAE top 1\%} & \textbf{Bias} & \textbf{MAE with PCA} & \textbf{vs persistence} \\
+\textbf{Model} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{PR-AUC} & \textbf{ROC-AUC} & \textbf{Brier} & \textbf{F1 (PCA)} & \textbf{PR-AUC (PCA)} & \textbf{ROC-AUC (PCA)} \\
 \midrule
-Random Forest & 21.55 & 36.97 & 0.62 & 78.89 & 162.65 & 4.95 & 24.27 & +8.4\% \\
-Gradient Boosting & 21.72 & 36.99 & 0.62 & 79.01 & 164.68 & 4.67 & 23.26 & +7.7\% \\
-LightGBM & 21.93 & 37.24 & 0.62 & 78.17 & 168.91 & 5.18 & 23.26 & +6.8\% \\
-CatBoost & 22.31 & 37.68 & 0.61 & 77.57 & 170.11 & 6.00 & 22.51 & +5.1\% \\
-XGBoost & 22.40 & 37.72 & 0.61 & 76.58 & 161.97 & 6.24 & 23.34 & +4.8\% \\
-Decision Tree & 22.78 & 39.26 & 0.57 & 85.06 & 174.40 & 4.51 & 23.65 & +3.1\% \\
-Persistence & 23.52 & 42.95 & 0.49 & 89.52 & 162.33 & 0.65 & -- & +0.0\% \\
-AdaBoost & 24.56 & 39.23 & 0.57 & 76.23 & 163.63 & 10.23 & 26.30 & -4.4\% \\
-Seasonal median & 39.45 & 57.34 & 0.09 & 94.28 & 213.73 & 24.36 & -- & -67.7\% \\
+XGBoost & 0.659 & 0.777 & 0.714 & 0.781 & 0.938 & 0.071 & 0.707 & 0.769 & 0.933 \\
+LightGBM & 0.657 & 0.780 & 0.713 & 0.780 & 0.938 & 0.071 & 0.710 & 0.771 & 0.934 \\
+CatBoost & 0.663 & 0.771 & 0.713 & 0.780 & 0.938 & 0.072 & 0.707 & 0.767 & 0.932 \\
+Random Forest & 0.677 & 0.756 & 0.714 & 0.776 & 0.936 & 0.071 & 0.712 & 0.765 & 0.929 \\
+Gradient Boosting & 0.672 & 0.758 & 0.713 & 0.776 & 0.937 & 0.072 & 0.709 & 0.766 & 0.930 \\
+AdaBoost & 0.653 & 0.775 & 0.709 & 0.772 & 0.933 & 0.086 & 0.702 & 0.755 & 0.927 \\
+Decision Tree & 0.641 & 0.769 & 0.699 & 0.744 & 0.925 & 0.077 & 0.682 & 0.720 & 0.918 \\
+Persistence & 0.654 & 0.701 & 0.677 & 0.718 & 0.911 & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-For Random Forest, 66\% of forecasts lie within $\pm$20\,\textmu g/m$^3$ of the truth and 79\% within
-$\pm$30; overall accuracy (1$-$WAPE) is 63\%.
+\begin{table}[H]\centering
+\small
+\caption{The same classifiers on the 2019 validation year, where the thresholds were chosen.}\label{tab:binval}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Model} & \textbf{Threshold} & \textbf{Val. F1} & \textbf{Val. PR-AUC} & \textbf{Val. PR-AUC (PCA)} \\
+\midrule
+Decision Tree & 0.34 & 0.763 & 0.824 & 0.813 \\
+Random Forest & 0.40 & 0.785 & 0.861 & 0.851 \\
+AdaBoost & 0.42 & 0.780 & 0.853 & 0.839 \\
+Gradient Boosting & 0.38 & 0.781 & 0.860 & 0.847 \\
+XGBoost & 0.36 & 0.782 & 0.862 & 0.851 \\
+LightGBM & 0.36 & 0.784 & 0.864 & 0.851 \\
+CatBoost & 0.36 & 0.784 & 0.864 & 0.846 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[H]\centering
-\includegraphics[width=.85\linewidth]{5/support/report_figs/model_comparison_mae.png}
-\caption{Test MAE with and without PCA; the dashed line is persistence.}\label{fig:model_comparison_mae}
+\includegraphics[width=1.0\linewidth]{5/support/report_figs/cls_pca_comparison.png}
+\caption{Test F1, PR-AUC and ROC-AUC of every family without PCA (80 features) and with PCA (42 components); dashed line = persistence.}\label{fig:cls_pca_comparison}
 \end{figure}
 
-\textbf{Reading the results.}
+\begin{figure}[H]\centering
+\includegraphics[width=1.0\linewidth]{5/support/report_figs/cls_pr_roc.png}
+\caption{Precision--recall and ROC curves on the test set (without PCA), with the reference model with PCA and persistence.}\label{fig:cls_pr_roc}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=1.0\linewidth]{5/support/report_figs/cls_confusion.png}
+\caption{Confusion matrices on the 2020 test at the 2019 thresholds (row-normalised; counts in brackets).}\label{fig:cls_confusion}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.8\linewidth]{5/support/report_figs/cls_threshold.png}
+\caption{Choosing the alert threshold on 2019 (LightGBM): precision, recall and F1 against the threshold.}\label{fig:cls_threshold}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.6\linewidth]{5/support/report_figs/cls_calibration.png}
+\caption{Calibration of P(Poor or worse) on the test set: predicted probability against observed frequency.}\label{fig:cls_calibration}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.95\linewidth]{5/support/report_figs/cls_alert_by_band.png}
+\caption{Share of hours alerted by the true CPCB category. Left of the line: false alarms; right: hits.}\label{fig:cls_alert_by_band}
+\end{figure}
+
 \begin{itemize}
-\item \textbf{Six of seven families beat persistence.} Random Forest, Gradient Boosting and LightGBM lead, within 2\,\% of each other.
-\item \textbf{AdaBoost is the exception.} It beats persistence on 2019 (31.1 vs 32.2) but not on 2020: it
-  over-forecasts everywhere (bias about +10\,\textmu g/m$^3$), because its re-weighting chases the high-pollution winter rows.
-\item \textbf{The gain over persistence} is larger on 2019 (about 12\%) than on 2020 (about 8\%).
-  The lockdown months were clean and stable, which makes persistence near-optimal.
-\item \textbf{PCA increases MAE for every family.} Trees use single features and thresholds, so rotating the inputs only blurs the dominant
-  signal (current PM2.5) across components.
+\item \textbf{Every family beats persistence} on the test: PR-AUC 0.744--0.781 against
+  0.718, F1 0.699--0.714 against 0.677, mainly through higher recall (more Poor hours caught).
+  XGBoost has the best test PR-AUC; LightGBM had the best validation PR-AUC and is used as the reference model in the single-model plots.
+  The ensemble families (bagging and boosting) are within 0.01 of each other; the single Decision Tree is clearly last.
+\item \textbf{Severe air is almost always caught}: 87\%--89\% of Very Poor
+  and 97\% of Severe hours raise an alert a day ahead
+  (Figure~\ref{fig:cls_alert_by_band}). Misses concentrate just above the boundary, in the Poor band (90--120); false alarms come mostly from Moderate hours.
+\item \textbf{PCA makes every classifier worse}: test PR-AUC changes by -0.025 to -0.010 and F1 by -0.018 to
+  -0.003. Tree models split on single features; rotating the inputs spreads the dominant signal (current PM2.5) across components
+  and the remaining 5\,\% of variance still holds useful information.
+\item \textbf{Thresholds below 0.5} (0.34--0.42) maximise F1 because ``Poor or worse'' is the minority class (Figure~\ref{fig:cls_threshold}).
+  The probabilities of most families are well calibrated (Figure~\ref{fig:cls_calibration}); AdaBoost's are not (it gives 10--35\,\% where almost no hours are Poor).
+\item \textbf{Accuracy alone would mislead}: the classifiers are right about 89\%--90\% of
+  the time, but always answering ``not Poor'' already scores 83\%.
+\item \textbf{Validation vs test.} Scores are lower on 2020 than on 2019 because the 2020 test has half the Poor share and includes the lockdown,
+  which makes the minority class rarer and harder.
 \end{itemize}
 
-\subsection{Early-warning alerts: derived vs direct classifier}
+\subsection{Task 2: the six-class CPCB category, with and without PCA}\label{sec:multi}
 
 \begin{table}[H]\centering
 \small
-\caption{Test alert metrics for ``Poor or worse''. Thresholds were chosen on 2019 (\textmu g/m$^3$ for derived alerts, probability for direct classifiers). VP = Very Poor ($>$120), Sev. = Severe ($>$250).}\label{tab:cls}
+\caption{Six-class CPCB category classifiers on the 2020 test. Prediction = most probable category. Left: 80 features; right: with PCA.}\label{tab:multi}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{llrrrrrrr}
+\begin{tabular}{lrrrrrrrrr}
 \toprule
-\textbf{Model} & \textbf{Alert from} & \textbf{Threshold} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{PR-AUC} & \textbf{Recall VP} & \textbf{Recall Sev.} \\
+\textbf{Model} & \textbf{Accuracy} & \textbf{Macro-F1} & \textbf{Weighted F1} & \textbf{Kappa (quad.)} & \textbf{Within one} & \textbf{Poor+ recall} & \textbf{Poor+ precision} & \textbf{Acc. (PCA)} & \textbf{Macro-F1 (PCA)} \\
 \midrule
-Persistence & derived & 87.50 & 0.654 & 0.701 & 0.677 & 0.718 & 0.821 & 0.955 \\
-Decision Tree & derived & 87.50 & 0.634 & 0.759 & 0.691 & 0.741 & 0.868 & 0.968 \\
-Decision Tree & direct & 0.34 & 0.641 & 0.769 & 0.699 & 0.744 & 0.871 & 0.967 \\
-LightGBM & derived & 87.50 & 0.673 & 0.762 & 0.715 & 0.772 & 0.877 & 0.968 \\
-LightGBM & direct & 0.36 & 0.657 & 0.780 & 0.713 & 0.780 & 0.886 & 0.973 \\
-Random Forest & derived & 90.00 & 0.682 & 0.749 & 0.714 & 0.773 & 0.870 & 0.968 \\
-Random Forest & direct & 0.40 & 0.677 & 0.756 & 0.714 & 0.776 & 0.871 & 0.968 \\
-XGBoost & derived & 90.00 & 0.669 & 0.753 & 0.708 & 0.768 & 0.872 & 0.970 \\
-XGBoost & direct & 0.36 & 0.659 & 0.777 & 0.713 & 0.782 & 0.884 & 0.970 \\
-CatBoost & derived & 87.50 & 0.661 & 0.768 & 0.710 & 0.770 & 0.883 & 0.969 \\
-CatBoost & direct & 0.36 & 0.663 & 0.771 & 0.713 & 0.780 & 0.882 & 0.972 \\
-AdaBoost & derived & 92.50 & 0.666 & 0.754 & 0.707 & 0.766 & 0.867 & 0.967 \\
-AdaBoost & direct & 0.42 & 0.653 & 0.775 & 0.709 & 0.772 & 0.883 & 0.970 \\
-Gradient Boosting & derived & 90.00 & 0.682 & 0.742 & 0.711 & 0.772 & 0.866 & 0.969 \\
-Gradient Boosting & direct & 0.38 & 0.672 & 0.758 & 0.713 & 0.776 & 0.873 & 0.972 \\
+CatBoost & 0.583 & 0.471 & 0.578 & 0.777 & 0.919 & 0.661 & 0.736 & 0.565 & 0.446 \\
+Gradient Boosting & 0.571 & 0.470 & 0.569 & 0.773 & 0.917 & 0.671 & 0.724 & 0.559 & 0.440 \\
+XGBoost & 0.580 & 0.467 & 0.574 & 0.775 & 0.917 & 0.657 & 0.741 & 0.562 & 0.439 \\
+LightGBM & 0.578 & 0.466 & 0.573 & 0.774 & 0.917 & 0.659 & 0.733 & 0.562 & 0.443 \\
+AdaBoost & 0.566 & 0.463 & 0.566 & 0.769 & 0.918 & 0.655 & 0.727 & 0.549 & 0.442 \\
+Random Forest & 0.583 & 0.462 & 0.574 & 0.776 & 0.916 & 0.642 & 0.751 & 0.557 & 0.424 \\
+Persistence & 0.552 & 0.460 & 0.553 & 0.750 & 0.900 & 0.681 & 0.668 & -- & -- \\
+Decision Tree & 0.561 & 0.438 & 0.552 & 0.755 & 0.906 & 0.638 & 0.726 & 0.542 & 0.419 \\
+Seasonal median & 0.322 & 0.286 & 0.334 & 0.529 & 0.743 & 0.813 & 0.444 & -- & -- \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
+\begin{table}[H]\centering
+\small
+\caption{Recall per category on the 2020 test (without PCA): the share of hours of each observed category predicted correctly.}\label{tab:perclass}
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Model} & \textbf{Good} & \textbf{Satisfactory} & \textbf{Moderate} & \textbf{Poor} & \textbf{Very Poor} & \textbf{Severe} \\
+\midrule
+Decision Tree & 0.66 & 0.66 & 0.33 & 0.06 & 0.64 & 0.32 \\
+Random Forest & 0.71 & 0.65 & 0.36 & 0.08 & 0.65 & 0.32 \\
+AdaBoost & 0.67 & 0.64 & 0.36 & 0.18 & 0.58 & 0.27 \\
+Gradient Boosting & 0.66 & 0.65 & 0.37 & 0.16 & 0.62 & 0.34 \\
+XGBoost & 0.68 & 0.66 & 0.37 & 0.10 & 0.65 & 0.34 \\
+LightGBM & 0.68 & 0.66 & 0.36 & 0.12 & 0.64 & 0.31 \\
+CatBoost & 0.68 & 0.67 & 0.36 & 0.13 & 0.65 & 0.30 \\
+Persistence & 0.73 & 0.52 & 0.35 & 0.25 & 0.50 & 0.43 \\
+Seasonal median & 0.24 & 0.36 & 0.34 & 0.27 & 0.60 & 0.14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{figure}[H]\centering
-\includegraphics[width=.95\linewidth]{5/support/report_figs/classification_derived_vs_direct.png}
-\caption{F1 and PR-AUC of derived and direct alerts on the test set.}\label{fig:classification_derived_vs_direct}
+\includegraphics[width=1.0\linewidth]{5/support/report_figs/multi_pca_comparison.png}
+\caption{Six-class classifiers: test accuracy, macro-F1 and quadratic kappa without and with PCA; dashed line = persistence.}\label{fig:multi_pca_comparison}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.95\linewidth]{5/support/report_figs/multi_per_class_recall.png}
+\caption{Recall per CPCB category on the test set (without PCA).}\label{fig:multi_per_class_recall}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=1.0\linewidth]{5/support/report_figs/multi_confusion.png}
+\caption{Six-class confusion matrices on the test set (row-normalised) for the reference model without and with PCA, and for persistence.}\label{fig:multi_confusion}
 \end{figure}
 
 \begin{itemize}
-\item \textbf{Every family's alerts beat persistence}, AdaBoost included. F1 is 0.69--0.72 against 0.68, and PR-AUC 0.74--0.78
-  against 0.72.
-\item \textbf{Very Poor hours are caught 87--89\,\% of the time and Severe hours 97\,\%}.
-\item \textbf{The two framings are close.} F1 differs by at most 0.008. The direct classifier gains 0.003--0.014 PR-AUC because it optimises
-  the decision boundary itself. The derived alert comes free with an explainable PM2.5 number, so one regressor can serve both the forecast and
-  the warning.
-\item \textbf{Accuracy alone would mislead.} The alert decision is right about 89--90\,\% of the time, but always answering ``not Poor''
-  already scores 83\,\%.
+\item \textbf{Ordinal quality is high.} CatBoost reaches quadratic kappa 0.777 and
+  92\% of its predictions are within one category; 7 of 7 families beat persistence on kappa
+  (0.750). Mistakes are almost always to a neighbouring category (Figure~\ref{fig:multi_confusion}).
+\item \textbf{Exact categories are hard.} Test accuracy is 0.561--0.583
+  (persistence 0.552) and macro-F1 0.438--0.471
+  (persistence 0.460); 6 of 7 families beat persistence on macro-F1. The breakpoints cut a continuous
+  quantity, so hours near a boundary are inherently ambiguous a day ahead.
+\item \textbf{The Poor band (90--120) is the hardest class} for every model (recall 0.06--0.18):
+  it is only 30\,\textmu g/m$^3$ wide and sits between two larger classes, so the most probable class is rarely Poor. This is why the
+  early warning uses the dedicated binary classifier, which reaches far higher recall for the same hours.
+\item \textbf{PCA again hurts}: macro-F1 changes by -0.038 to -0.018.
 \end{itemize}
 
-\subsection{Where the skill is: stations and lockdown phases}\label{sec:scen}
+\subsection{Where the skill is: known and new stations, lockdown phases}\label{sec:sub}
 
 \begin{table}[H]\centering
 \small
-\caption{Test MAE by subset (\textmu g/m$^3$).}\label{tab:sub}
+\caption{Test PR-AUC of the binary classifiers (without PCA) by subset.}\label{tab:sub}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrrrr}
 \toprule
 \textbf{Model} & \textbf{all} & \textbf{known stations} & \textbf{new stations} & \textbf{pre-lockdown} & \textbf{lockdown} & \textbf{unlock} \\
 \midrule
-Persistence & 23.52 & 26.50 & 16.07 & 32.37 & 16.05 & 14.59 \\
-Random Forest & 21.55 & 23.88 & 15.70 & 29.14 & 15.70 & 12.68 \\
-Gradient Boosting & 21.72 & 23.89 & 16.28 & 28.93 & 16.10 & 13.42 \\
-LightGBM & 21.93 & 23.89 & 17.01 & 28.82 & 16.67 & 13.76 \\
-XGBoost & 22.40 & 24.15 & 18.01 & 29.20 & 17.52 & 13.67 \\
-AdaBoost & 24.56 & 27.19 & 17.97 & 32.68 & 18.33 & 15.00 \\
+Decision Tree & 0.744 & 0.774 & 0.566 & 0.795 & 0.330 & 0.164 \\
+Random Forest & 0.776 & 0.802 & 0.611 & 0.821 & 0.413 & 0.193 \\
+AdaBoost & 0.772 & 0.798 & 0.610 & 0.822 & 0.389 & 0.174 \\
+Gradient Boosting & 0.776 & 0.801 & 0.621 & 0.824 & 0.395 & 0.187 \\
+XGBoost & 0.782 & 0.807 & 0.618 & 0.829 & 0.405 & 0.202 \\
+LightGBM & 0.780 & 0.806 & 0.622 & 0.827 & 0.402 & 0.206 \\
+CatBoost & 0.780 & 0.806 & 0.614 & 0.826 & 0.410 & 0.188 \\
+Persistence & 0.718 & 0.743 & 0.565 & 0.781 & 0.365 & 0.136 \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \begin{itemize}
-\item \textbf{Known stations:} the best models are about 10\,\% better than persistence.
-\item \textbf{New stations:} 33 stations with no training history, mostly cleaner. Only Random Forest beats persistence there; the models
-  transfer at roughly persistence level.
-\item \textbf{Pre-lockdown winter:} the models gain most (about 10\,\%).
-\item \textbf{Lockdown:} they gain least, and over-forecast the unusually clean air.
-\item \textbf{Walk-forward:} every family beats persistence on 2018 and on 2019.
-\item \textbf{Unseen cities:} \textbf{only Random Forest beats persistence in all five leave-city-out folds}
-  (+7\% to +13\%), which makes it the most robust choice for
-  deployment.
+\item \textbf{Known stations and pre-lockdown winter} are where the classifiers are strongest (PR-AUC about 0.83
+  before the lockdown, against 0.78 for persistence).
+\item \textbf{New stations} (no training history) score lower (up to 0.62); 7 of 7 families beat persistence there
+  (0.565), so the models transfer to unseen stations, but with a smaller margin.
+\item \textbf{Lockdown and unlock} months were clean, so ``Poor or worse'' hours were rare (5.5\% and 3.0\% of hours)
+  and every score drops. 6 of 7 families beat persistence during the lockdown (0.365) and 7 of 7 after it (0.136).
 \end{itemize}
 
-\begin{figure}[H]\centering
-\includegraphics[width=.9\linewidth]{5/support/report_figs/scenario_skill.png}
-\caption{Improvement over persistence in walk-forward years and unseen-city folds.}\label{fig:scenario_skill}
-\end{figure}
-
-\section{Additional analyses}
-Three analyses (A, E, F) are reported as the graded activities, plus model efficiency (C) as a bonus. Each is run across all seven model families.
+\section{Additional analyses}\label{sec:add}
+Three analyses are carried out systematically across all seven classifier families: feature ablation (A), error analysis (E) and
+explainability (F), plus model efficiency (C) as a bonus.
 
 \subsection{A --- Feature analysis and ablation}
-
-\begin{figure}[H]\centering
-\includegraphics[width=1.0\linewidth]{5/support/report_figs/ablation.png}
-\caption{MAE change when a feature family is removed, under feature-selection alternatives, with PCA, and with the true target-hour weather (an upper bound).}\label{fig:ablation}
-\end{figure}
-
-\begin{itemize}
-\item \textbf{Pollution history is the forecast.} Removing it raises 2019 MAE by +3.4 to +4.3\,\textmu g/m$^3$ for every family.
-\item \textbf{Meteorology is the only other family with a clear effect} (+0.1 to +0.9),
-  largest for the boosted models.
-\item \textbf{The other families each change MAE by less than about 0.35:} calendar, fires, neighbours, missingness and location. Their
-  information overlaps with the pollution history.
-\item \textbf{Feature selection:} all 110 candidates are slightly worse (-0.1 to
-  +0.4); the top 40 are about as good as 80. PCA hurts every family.
-\item \textbf{A perfect weather forecast} for the target hour would cut MAE by 0.8--1.8\,\textmu g/m$^3$
-  (about 3--6\,\%). This is the most valuable possible upgrade, and the live interface already uses forecast weather.
-\end{itemize}
-
-\subsection{E --- Error analysis}
-
-\begin{figure}[H]\centering
-\includegraphics[width=1.0\linewidth]{5/support/report_figs/errors_season_band.png}
-\caption{Left: skill against persistence by season (2019). Right: mean error by true PM2.5 band.}\label{fig:errors_season_band}
-\end{figure}
-
-\begin{figure}[H]\centering
-\includegraphics[width=1.0\linewidth]{5/support/report_figs/errors_change_hour.png}
-\caption{Error against the size of the day-to-day change, and by hour of day.}\label{fig:errors_change_hour}
-\end{figure}
-
-\begin{itemize}
-\item \textbf{Season.} Gains are largest in winter (+14--17\,\% for the leading families), when stable inversions make build-ups
-  predictable. They are smallest post-monsoon (+4--9\,\%), when stubble-burning and Diwali spikes arrive suddenly.
-\item \textbf{Pull towards the typical value.} Every model over-forecasts clean air (about +14\,\textmu g/m$^3$ in the Good band) and
-  under-forecasts severe air (about $-$114 to $-$124). On the worst 1\,\% of 2019 hours every model is worse than persistence.
-\item \textbf{Change size.} When tomorrow is like today (40\,\% of hours) persistence is nearly exact and beats every model. Once the change
-  exceeds about 25\,\textmu g/m$^3$ every model wins. The 5\% of hours with changes above 100 carry
-  27\% of all error: these are episode onsets.
-\item \textbf{Shared mistakes.} Residuals of the tree models correlate at 0.9 or more, so averaging the three best gives no gain (test MAE
-  21.54). The remaining error is a limit of the \emph{inputs}, not of the model choice.
-\end{itemize}
-
-\begin{itemize}\item \textbf{Episode.} In the Delhi stubble-burning and Diwali season of 2019 (Figure~\ref{fig:episode_delhi_nov2019}), the models track the build-up but lag the onset and cap the peaks at roughly 400--500\,\textmu g/m$^3$ while the observations exceed 900.\end{itemize}
-
-\begin{figure}[H]\centering
-\includegraphics[width=1.0\linewidth]{5/support/report_figs/episode_delhi_nov2019.png}
-\caption{Hour-by-hour replay at DL001 (Delhi), 25 October to 25 November 2019.}\label{fig:episode_delhi_nov2019}
-\end{figure}
-
-\subsection{F --- Interpretability and explainability}
-
-\begin{figure}[H]\centering
-\includegraphics[width=.85\linewidth]{5/support/report_figs/importance_families.png}
-\caption{Joint permutation importance by feature family (all features of a family shuffled together).}\label{fig:importance_families}
-\end{figure}
-
-\begin{figure}[H]\centering
-\includegraphics[width=1.0\linewidth]{5/support/report_figs/partial_dependence.png}
-\caption{Partial dependence of the forecast on physical drivers, for all seven models.}\label{fig:partial_dependence}
-\end{figure}
-
-\begin{itemize}
-\item \textbf{The same ranking for every family:} pollution history ($\approx$34--39\,\textmu g/m$^3$ MAE increase when shuffled) $\gg$
-  meteorology $>$ calendar and location $>$ fires $>$ neighbours $>$ missingness.
-\item \textbf{Different reliance on weather.} The boosted models use weather, calendar and location much more than the Random Forest,
-  Decision Tree and AdaBoost. SHAP (six tree models) agrees: the top features are current PM2.5, its 12-hour smoothed value, the 7-day mean
-  and the 1- and 24-hour lags.
-\item \textbf{Physically sensible: 87.5\% of model $\times$ driver sign checks pass.} Wind speed, boundary-layer height, ventilation, rain
-  and temperature all lower the forecast; fires and current PM2.5 raise it.
-\item \textbf{The one exception is stagnant hours}, which lower it slightly for every model. The feature is computed from ventilation, so
-  varying it alone creates combinations that never occur; and a long stagnant spell up to $t$ is more likely to end than to continue within 24
-  hours. It carries almost no weight in the ablation.
-\end{itemize}
-
-\subsection{C (bonus) --- Model efficiency}
-
-\begin{figure}[H]\centering
-\includegraphics[width=1.0\linewidth]{5/support/report_figs/efficiency.png}
-\caption{Accuracy against training time, prediction time and model size. Arrows show the effect of PCA.}\label{fig:efficiency}
-\end{figure}
+Each variant removes one feature family (or changes the feature set), refits every family's binary classifier on 2015--18 with its tuned
+setting, re-chooses the threshold on 2019 and is scored on 2019. Target-hour weather is not a legitimate input; it is an upper bound on what
+a perfect weather forecast would add.
 
 \begin{table}[H]\centering
 \small
-\caption{Efficiency on 131,806 training rows (same machine).}\label{tab:eff}
-\begin{tabular}{lrrrrc}
+\caption{Change in 2019 validation PR-AUC against the full 80-feature classifier (negative = the family was useful).}\label{tab:abl}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrr}
 \toprule
-\textbf{Model} & \textbf{Training (s)} & \textbf{One forecast (ms)} & \textbf{Size on disk (MB)} & \textbf{Test MAE} & \textbf{Pareto} \\
+\textbf{Variant} & \textbf{Decision Tree} & \textbf{Random Forest} & \textbf{AdaBoost} & \textbf{Gradient Boosting} & \textbf{XGBoost} & \textbf{LightGBM} & \textbf{CatBoost} \\
 \midrule
-Decision Tree & 7.1 & 1.0 & 0.0 & 22.78 & yes \\
-Random Forest & 47.1 & 117.6 & 83.5 & 21.55 & yes \\
-AdaBoost & 297.3 & 7.6 & 4.6 & 24.56 &  \\
-Gradient Boosting & 342.0 & 1.2 & 0.7 & 21.72 &  \\
-XGBoost & 9.8 & 10.7 & 1.6 & 22.40 &  \\
-LightGBM & 8.5 & 1.6 & 1.6 & 21.93 & yes \\
-CatBoost & 17.1 & 2.5 & 2.8 & 22.31 &  \\
+- Pollutant history & -0.028 & -0.024 & -0.020 & -0.024 & -0.024 & -0.030 & -0.030 \\
+- Meteorology & +0.003 & -0.012 & -0.011 & -0.015 & -0.012 & -0.016 & -0.016 \\
+- Calendar & +0.007 & +0.001 & +0.001 & +0.002 & +0.001 & -0.002 & -0.001 \\
+- Fires & +0.003 & +0.001 & +0.002 & +0.002 & +0.001 & -0.003 & -0.002 \\
+- Neighbour stations & -0.001 & -0.000 & +0.001 & -0.000 & +0.000 & -0.003 & -0.001 \\
+- Missingness & +0.000 & -0.000 & +0.001 & -0.001 & +0.000 & -0.003 & -0.002 \\
+top 40 only & +0.006 & -0.001 & +0.001 & -0.004 & -0.003 & -0.002 & -0.005 \\
+all 110 candidates & -0.001 & -0.001 & +0.002 & -0.002 & +0.001 & +0.000 & +0.002 \\
+PCA (42 components) & -0.011 & -0.010 & -0.014 & -0.013 & -0.011 & -0.013 & -0.017 \\
++ target-hour weather & +0.012 & +0.014 & +0.018 & +0.020 & +0.019 & +0.017 & +0.018 \\
+- Station location & -0.000 & +0.000 & +0.001 & +0.002 & +0.001 & -0.001 & +0.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{itemize}\item \textbf{Pollution history is essential}: removing it changes PR-AUC by -0.030 to -0.020.\item \textbf{Meteorology} is the next most useful family (-0.016 to +0.003).\item \textbf{PCA} changes PR-AUC by -0.017 to -0.010; using \textbf{all 110 candidates} by -0.002 to +0.002, which supports the selection.\item \textbf{A perfect weather forecast} for the target hour would add +0.012 to +0.020.\end{itemize}
+
+\subsection{F --- Interpretability and explainability}
+On 8,000 random 2019 rows, for every family: permutation importance measured as the \emph{drop in PR-AUC} when a feature family is shuffled
+as a block; SHAP values (log-odds) for the tree models; and partial dependence of P(Poor or worse) on the physical drivers, checked against
+the expected physical sign.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.9\linewidth]{5/support/report_figs/cls_importance_families.png}
+\caption{Drop in 2019 PR-AUC when each feature family is shuffled, for every classifier family.}\label{fig:cls_importance_families}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.8\linewidth]{5/support/report_figs/cls_shap_lightgbm.png}
+\caption{SHAP summary for the LightGBM classifier (log-odds of `Poor or worse').}\label{fig:cls_shap_lightgbm}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=1.0\linewidth]{5/support/report_figs/cls_partial_dependence.png}
+\caption{Partial dependence of P(Poor or worse) on physical drivers, for all seven classifiers.}\label{fig:cls_partial_dependence}
+\end{figure}
+
+\begin{itemize}\item \textbf{Ranking (mean over families):} Pollutant history $>$ Meteorology $>$ Calendar $>$ Neighbour stations $>$ Fires $>$ Station location $>$ Missingness.\item \textbf{Physically sensible: 87.5\% of model $\times$ driver sign checks pass} (wind, boundary layer, ventilation, rain lower the risk; fires and current PM2.5 raise it).\end{itemize}
+
+\subsection{E --- Error analysis of the classifiers}
+Where and why do the ``Poor or worse'' classifiers fail? All seven families, each at its 2019 threshold, are compared on 2019 (which has all
+four seasons) and on 2020.
+
+\begin{figure}[H]\centering
+\includegraphics[width=1.0\linewidth]{5/support/report_figs/cls_errors_season.png}
+\caption{Misses (Poor hours not alerted) and false alarms by season (2019), for every family and persistence.}\label{fig:cls_errors_season}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=1.0\linewidth]{5/support/report_figs/cls_errors_change_hour.png}
+\caption{Errors against the size of the day-to-day change in PM2.5, and by hour of day.}\label{fig:cls_errors_change_hour}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.75\linewidth]{5/support/report_figs/cls_mistake_overlap.png}
+\caption{How much the families' mistakes overlap (correlation of their error indicators).}\label{fig:cls_mistake_overlap}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=1.0\linewidth]{5/support/report_figs/cls_episode_delhi_nov2019.png}
+\caption{Hour-by-hour replay at DL001 (Delhi) through the 2019 stubble-burning and Diwali season; shaded = hours actually Poor or worse.}\label{fig:cls_episode_delhi_nov2019}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Season.} In winter only 9\%--10\% of Poor hours are missed (persistence
+  16\%), post-monsoon 10\%--13\%. In the monsoon
+  71\%--76\% are missed: the few Poor hours then are short, isolated spikes with no
+  build-up in the inputs. False alarms are highest in winter (22\%--26\% of non-Poor hours),
+  when the air hovers around the threshold.
+\item \textbf{Change size.} When tomorrow resembles today, persistence is nearly perfect; the classifiers win when the class changes within a
+  day (episode onsets and ends).
+\item \textbf{Shared mistakes.} The tree families' errors correlate at 0.70 or more, so averaging
+  Random Forest, Gradient Boosting and LightGBM barely helps (test PR-AUC 0.783 vs
+  0.780 for LightGBM alone): the remaining error is a limit of the inputs, not of the model choice.
+\item \textbf{Episode.} Through the Delhi episode of October--November 2019 the classifiers are right in
+  89\%--90\% of hours: they stay near 1 through the episode and drop
+  during clean spells, lagging the first hour of each onset.
+\end{itemize}
+
+\subsection{C --- Efficiency of the classifiers}
+
+\begin{table}[H]\centering
+\small
+\caption{Cost of each binary classifier (without PCA; 131,806 training rows, same machine) against its test PR-AUC.}\label{tab:eff}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Model} & \textbf{Training (s)} & \textbf{Prediction (ms / 1,000 rows)} & \textbf{Size (MB)} & \textbf{Test PR-AUC} \\
+\midrule
+Decision Tree & 7.6 & 0.1 & 0.03 & 0.744 \\
+Random Forest & 55.6 & 5.1 & 83.03 & 0.776 \\
+AdaBoost & 521.3 & 6.2 & 6.52 & 0.772 \\
+Gradient Boosting & 336.1 & 2.9 & 1.15 & 0.776 \\
+XGBoost & 11.1 & 1.7 & 2.24 & 0.781 \\
+LightGBM & 11.4 & 4.9 & 2.09 & 0.780 \\
+CatBoost & 22.9 & 0.3 & 3.39 & 0.780 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-LightGBM is the best trade-off: 8.5\,s to train, about 1.6\,ms per forecast and 1.6\,MB on disk,
-for 0.38\,\textmu g/m$^3$ more error than the Random Forest (47\,s, about 0.1\,s per forecast, 84\,MB).
-sklearn Gradient Boosting and AdaBoost are 35--40$\times$ slower to train than LightGBM. Single-forecast times of the multi-threaded models
-(Random Forest, XGBoost) vary considerably between runs because of thread start-up.
+LightGBM and XGBoost give near-best PR-AUC for about 11\,s of training and 2\,MB. The Random Forest is
+83\,MB; sklearn Gradient Boosting and AdaBoost take 6--9
+minutes to train for no gain in accuracy. The Decision Tree is the fastest and smallest but the least accurate.
 
-\section{The interface}
-A Streamlit dashboard (\texttt{5/}) serves the trained stage-3 models directly; nothing is pre-rendered. Its tabs:
+\section{The interface}\label{sec:ui}
+A Streamlit dashboard (\texttt{5/}) serves the trained classifiers directly; nothing is pre-rendered. For a chosen station and issue hour it shows
+the \textbf{predicted CPCB category} of the same hour tomorrow with the probability of each of the six categories, \textbf{P(Poor or worse)}
+and the \textbf{early-warning decision} (thresholds tuned on 2019). Its tabs:
 \begin{itemize}
-\item \textbf{Live forecast:} fetches the last 8 days from public APIs and rebuilds the 80 features with the \emph{same} stage-1/2 code.
-  Sources: Open-Meteo for weather and CAMS-modelled pollutants, and NASA FIRMS for fires with an optional key. It forecasts every hour of the
-  next day and issues a warning.
-\item \textbf{Forecast:} replay of any held-out hour in 2019--2020, with the forecast, CPCB category, P(Poor), the alert, all models side by
-  side, and the observed value for checking.
-\item \textbf{Timeline:} forecast against observed over 7--30 days.
-\item \textbf{Why this forecast?:} SHAP waterfall for the chosen model.
-\item \textbf{What-if:} sliders for wind, boundary layer, humidity, rain, fires and temperature.
-\item \textbf{Map:} all stations at one hour.
-\item \textbf{Model performance:} the stage-3 and stage-4 results.
+\item \textbf{Live prediction:} fetches the last 8 days from public APIs (Open-Meteo weather and CAMS-modelled pollutants; NASA FIRMS fires with an
+  optional key), rebuilds the 80 features with the \emph{same} stage-1/2 code, and predicts the category for every hour of the next day.
+\item \textbf{Prediction:} replay of any held-out hour in 2019--2020: predicted category and class probabilities, P(Poor or worse), the alert,
+  all models side by side, and the observed category for checking.
+\item \textbf{Timeline:} predicted against observed category and P(Poor or worse) over 7--30 days, with accuracy, Poor hours caught and false alerts.
+\item \textbf{Why this prediction?:} SHAP contributions of each input to the chosen model's P(Poor or worse).
+\item \textbf{What-if:} sliders for current PM2.5, wind, boundary layer, humidity, rain, fires and temperature; every classifier re-predicts.
+\item \textbf{Map:} the predicted category at every station at one hour.
+\item \textbf{Model performance:} the stage-3 classification results and this station's own record.
 \end{itemize}
-The interface's models reproduce the stage-3 test predictions to $3\times10^{-5}$\,\textmu g/m$^3$. Ten automated tests cover leakage
-(changing the observed value cannot change a forecast), what-if consistency, SHAP additivity, every tab, and the live pipeline.
+Automated tests check that the six class probabilities sum to one, that alerts follow the 2019 thresholds, that changing the observed value cannot
+change a prediction (no leakage), what-if consistency, SHAP additivity, every tab, and that the interface's classifiers reproduce the stage-3 test metrics.
 
 \begin{figure}[H]\centering
-\includegraphics[width=.95\linewidth]{5/support/report_figs/ui_live_.png}
-\caption{Live forecast tab: the next 24 hours at a Delhi station from live data.}\label{fig:ui_live_}
+\includegraphics[width=.95\linewidth]{5/support/report_figs/ui_prediction.png}
+\caption{Prediction tab: the predicted category for one held-out hour, its class probabilities and the early warning.}\label{fig:ui_prediction}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[width=.95\linewidth]{5/support/report_figs/ui_forecast_.png}
-\caption{Forecast tab: one held-out hour (4 Nov 2019); all models against the observed value.}\label{fig:ui_forecast_}
+\includegraphics[width=.95\linewidth]{5/support/report_figs/ui_timeline.png}
+\caption{Timeline tab: predicted against observed category around the chosen date.}\label{fig:ui_timeline}
 \end{figure}
 
 \begin{figure}[H]\centering
-\includegraphics[width=.95\linewidth]{5/support/report_figs/ui_why_.png}
-\caption{Why this forecast?: SHAP contributions, in \textmu g/m$^3$, of each input to one forecast.}\label{fig:ui_why_}
+\includegraphics[width=.95\linewidth]{5/support/report_figs/ui_why.png}
+\caption{Why this prediction?: SHAP contributions (log-odds) of each input to LightGBM's P(Poor or worse) for one hour.}\label{fig:ui_why}
 \end{figure}
 
 \section{Limitations and future work}
 \begin{itemize}
-\item \textbf{Extremes.} The forecasts are pulled towards the typical value. Remedies: a log-scale or quantile loss for the upper tail, and
-  distribution correction (quantile mapping, which in a check raised exact AQI-category accuracy by 2--3 points).
-\item \textbf{Weather inputs.} ERA5 is a reanalysis standing in for observed weather at $t$, and the models see no weather \emph{forecast}. The
-  ablation shows a forecast for the target hour could cut MAE by up to about 6\,\%.
-\item \textbf{The 2020 test} lacks the post-monsoon season and includes the lockdown. The walk-forward folds partly address this.
-\item \textbf{Tuning} uses small grids on one validation year; that year also selects the features and thresholds, so validation scores are
-  optimistic. The test score is unbiased.
+\item \textbf{Boundary hours.} The narrow Poor band and hours near any breakpoint are hard to classify a day ahead; the ordinal structure
+  (kappa, within-one) is captured much better than exact categories. An ordinal loss or cost-sensitive thresholds per category could help.
+\item \textbf{Sudden episodes.} Short monsoon spikes and the first hours of an episode are missed: the inputs carry no build-up signal.
+\item \textbf{Weather inputs.} ERA5 is a reanalysis standing in for observed weather at $t$; the models see no weather \emph{forecast} for the
+  target hour, which would be the most valuable upgrade.
+\item \textbf{The 2020 test} lacks the post-monsoon season and includes the lockdown; validation on 2019 covers all seasons.
+\item \textbf{Feature selection and tuning} were scored on the 2019 error of the underlying PM2.5 level rather than directly on a
+  classification metric; the PCA comparison and the class-separation screen confirm the selected set, but a selection driven by PR-AUC is a
+  natural refinement.
 \item \textbf{Live use.} No free CPCB feed with history exists, so the live tab uses CAMS-modelled pollution (about 40\,km), which differs from
-  the station sensors the models were trained on. Its forecasts are indicative; users can anchor them to a measured reading.
+  the station sensors the models were trained on. Its predictions are indicative; users can anchor them to a measured reading.
 \end{itemize}
 
 \section{Conclusions}
 
 \begin{enumerate}
 \item A leakage-free pipeline, verified by a truncation test, turns 2,589,083 raw CPCB records, ERA5 weather and NASA FIRMS fires into
-  1,922,563 forecast rows with 80 causal features.
-\item \textbf{Random Forest} is the best and most robust model: test MAE 21.55 against 23.52 for persistence, R$^2$
-  0.62, alert F1 0.71 and PR-AUC 0.77, with 97\,\% of Severe hours caught. It beats persistence in
-  every walk-forward year and every unseen-city fold. LightGBM is a fast near-equal alternative.
-\item \textbf{PCA} retains 95\,\% of the variance with 42 components but hurts every tree model. \textbf{Alerts} derived from the forecast
-  are almost as good as dedicated classifiers.
-\item \textbf{Skill comes from pollution history and weather}, follows atmospheric physics, and is largest in winter at known stations. It is
-  weakest for sudden episodes and the most extreme hours. Better inputs, above all weather forecasts, rather than more models, are the way
-  forward.
+  1,922,563 labelled rows with 80 causal features, chosen by redundancy filtering and validation permutation importance.
+\item \textbf{Every prescribed family beats persistence at the next-day ``Poor or worse'' warning}; XGBoost is best on the test (PR-AUC
+  0.781, F1 0.714, against 0.718 and 0.677), and almost every Severe hour is flagged a day ahead. For the six CPCB categories, CatBoost reaches macro-F1 0.471 and quadratic kappa 0.777, with 92\% of predictions within one category.
+\item \textbf{PCA} retains 95\,\% of the variance with 42 components but makes every classifier worse, for both tasks.
+\item Errors concentrate in the narrow Poor band, in short monsoon spikes and at episode onsets, and are shared by all families: better inputs,
+  above all weather forecasts, rather than more models, are the way forward.
 \end{enumerate}
 
 \appendix
 \section{Reproducing the results}
+All code, notebooks and result files: \url{https://github.com/aryansharma0305/ML-AirQualityPrediction}.
+
 {\small\begin{tabular}{@{}ll@{}}
 Stage 1 (about 3 min) & \texttt{python "1\_preprocesssinng and EDA/scripts/run\_all.py"} \\
 Stage 2 (about 10 min) & \texttt{python 2\_FeatureEngineering/scripts/run\_all.py} \\
-Stage 3 (about 1.5 h) & \texttt{python 3\_ModelAnalysis/scripts/run\_all.py} \\
-Stage 4 (about 1.2 h) & \texttt{python 4\_AdditionalAnalysis/scripts/run\_all.py} \\
+Stage 3 (about 1.5 h) & \texttt{python 3\_ModelAnalysis/scripts/run\_all.py}, then \texttt{07\_multiclass.py}, \texttt{08\_}/\texttt{09\_*figures.py} \\
+Stage 4 & \texttt{python 4\_AdditionalAnalysis/scripts/12\_cls\_errors.py} \\
 Interface & \texttt{./5/run.sh} $\to$ \url{http://localhost:8501} \\
 This report & \texttt{./5/scripts/compile\_report.sh} (runs the generator, then LaTeX) \\
 \end{tabular}}
@@ -710,17 +895,32 @@ This report & \texttt{./5/scripts/compile\_report.sh} (runs the generator, then 
 \section{Problem-statement checklist}
 \begin{tabularx}{\linewidth}{@{}p{5.2cm}L@{}}\toprule\textbf{Requirement} & \textbf{Where} \\ \midrule
 $\ge$100,000 real records; 50+ features (team target 70+) & 1,922,563 usable rows (sample 299,977); 80 features of 110 \\
-Sources justified; alignment, licence and quality documented & \S3.1 \\
-Target and horizon defined; inputs available at forecast time & \S2; truncation test (\S6.2) \\
+Sources justified; alignment, licence and quality documented & \S
+ef{sec:data} \\
+Target and horizon defined (classification, 24 h); inputs available at prediction time & \S
+ef{sec:task}; truncation test (\S
+ef{sec:leak}) \\
+EDA: stations, time span, seasonal/diurnal patterns, class balance & \S
+ef{sec:eda} \\
 Leakage audit table & Table~\ref{tab:leak} \\
-Missingness pattern; at least two imputation strategies & \S5.2, Table~\ref{tab:imp} \\
-Faulty readings handled without deleting real episodes & \S5.1 \\
-Chronological, station-aware validation & \S7, \S8.4 \\
-Persistence and seasonal baselines & Tables~\ref{tab:reg}, \ref{tab:cls} \\
-PCA (training-only fit, variance, with/without) & \S8.1, Table~\ref{tab:reg} \\
-Decision Tree, Random Forest, all boosting types & Tables~\ref{tab:tune}--\ref{tab:cls} \\
-MAE, RMSE, R$^2$; precision, recall, F1, PR-AUC; extremes & Tables~\ref{tab:reg}, \ref{tab:cls} \\
-Three additional analyses across all models & \S9 (A, E, F; plus C) \\
-Functional UI integrated with the ML pipeline & \S10 \\
+Missingness pattern; at least two imputation strategies & \S
+ef{sec:clean}, Table~\ref{tab:imp} \\
+Faulty readings handled without deleting real episodes & \S
+ef{sec:clean} \\
+Feature EDA and feature selection & \S
+ef{sec:feda}, \S
+ef{sec:sel} \\
+Chronological, station-aware validation & \S
+ef{sec:val}, \S
+ef{sec:sub} \\
+Persistence and seasonal baselines & Tables~\ref{tab:bin}, \ref{tab:multi} \\
+PCA (training-only fit, variance, with/without) & \S
+ef{sec:pca}, Tables~\ref{tab:bin}, \ref{tab:multi} \\
+Decision Tree, Random Forest, all boosting types & Tables~\ref{tab:tune}--\ref{tab:multi} \\
+Precision, recall, F1, PR-AUC (imbalance-aware metrics) & Tables~\ref{tab:bin}, \ref{tab:multi}, \ref{tab:perclass} \\
+Additional analyses across all models & \S
+ef{sec:add} (A, E, F, C) \\
+Functional UI integrated with the ML pipeline & \S
+ef{sec:ui} \\
 \bottomrule\end{tabularx}
 \end{document}

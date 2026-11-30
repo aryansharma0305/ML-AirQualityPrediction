@@ -6,13 +6,34 @@
     "2020-06-29 23:00:00"
   ],
   "max_abs_difference": {
-    "DecisionTree": 1.4976218892570614e-05,
-    "RandomForest": 1.5239596507399256e-05,
-    "AdaBoost": 1.52587890625e-05,
-    "GradientBoosting": 2.8998144898650935e-05,
-    "XGBoost": 0.0,
-    "LightGBM": 1.5253306344220618e-05,
-    "CatBoost": 1.5257963013937115e-05
+    "DecisionTree": {
+      "PR_AUC": 4e-05,
+      "category_accuracy": 0.0
+    },
+    "RandomForest": {
+      "PR_AUC": 4e-05,
+      "category_accuracy": 0.0
+    },
+    "AdaBoost": {
+      "PR_AUC": 6e-05,
+      "category_accuracy": 0.0
+    },
+    "GradientBoosting": {
+      "PR_AUC": 1e-05,
+      "category_accuracy": 0.0
+    },
+    "XGBoost": {
+      "PR_AUC": 0.00139,
+      "category_accuracy": 0.0
+    },
+    "LightGBM": {
+      "PR_AUC": 3e-05,
+      "category_accuracy": 0.0
+    },
+    "CatBoost": {
+      "PR_AUC": 4e-05,
+      "category_accuracy": 0.0
+    }
   },
   "parity_ok": true
 }

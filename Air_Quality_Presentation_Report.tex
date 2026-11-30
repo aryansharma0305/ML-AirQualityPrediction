@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,array,tabularx,xcolor,fancyhdr,enumitem,caption,float,amsmath,textcomp,tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{153C59}\definecolor{whybg}{HTML}{EEF5FE}\definecolor{whyfr}{HTML}{257DE0}
+\newtcolorbox{whybox}{colback=whybg,colframe=whyfr,boxrule=0pt,leftrule=2.5pt,arc=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt,fontupper=\small,before upper={\textbf{Why:}\ }}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Predicting Air Quality --- Team RSI}\fancyhead[R]{\small Topic 6}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=*}\renewcommand{\arraystretch}{1.15}
+\begin{document}
+\begin{titlepage}
+\vspace*{18mm}
+{\Huge\bfseries\color{navy} Predicting Air Quality\par}
+\vspace{4mm}{\Large Classifying tomorrow's air quality at CPCB monitoring stations\par}
+\vspace{3mm}{\large ``Poor or worse'' early warnings and the CPCB category, 24 hours ahead\par}
+\vspace{14mm}
+{\Large\bfseries Team RSI\par}\vspace{4mm}
+\begin{tabular}{ll}\toprule\textbf{Name} & \textbf{Roll number} \\\midrule
+
+Vedant & BT2024268 \\
+
+Aryan & BT2024212 \\
+
+Shreyas & IMT2024045 \\
+
+Heer & IMT2024031 \\
+
+\bottomrule\end{tabular}
+\vspace{14mm}
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Course} & Machine Learning project, Topic 6 (\emph{Predicting Air Quality}) \\
+\textbf{Code} & \url{https://github.com/aryansharma0305/ML-AirQualityPrediction} \\
+\end{tabularx}
+\vfill
+{\small A full technical report with every table and figure accompanies this summary (\texttt{Air\_Quality\_Project\_Report.pdf}).}
+\end{titlepage}
+\tableofcontents
+\clearpage
+
+\section{Problem and approach at a glance}
+A pollution control board needs to know \emph{tomorrow's} air quality today, in the terms it acts on. We frame the task as
+\textbf{classification} (option 2 of the problem statement): for a CPCB station and an issue hour $t$, predict for the hour $t+24$\,h
+\begin{enumerate}
+\item \textbf{the early warning}: will PM2.5 exceed 90\,\textmu g/m$^3$ (CPCB ``Poor'' or worse)?
+\item \textbf{the CPCB category}: Good, Satisfactory, Moderate, Poor, Very Poor or Severe.
+\end{enumerate}
+
+\begin{whybox}a warning is a yes/no decision and the public reads categories, not concentrations. Classification optimises exactly what
+the board acts on, and the class metrics (recall of unhealthy hours, false alarms) map directly to its costs. A 24-hour horizon gives a full
+day to act and makes ``tomorrow = today'' (persistence) a well-defined baseline.\end{whybox}
+
+\textbf{Pipeline.} Raw CPCB data $\rightarrow$ causal cleaning and gap filling $\rightarrow$ 110 candidate features from four sources
+$\rightarrow$ leakage audit and selection of 80 $\rightarrow$ seven model families, each with and without PCA $\rightarrow$ ablation, error
+analysis and explanations $\rightarrow$ an interactive dashboard with live data.
+
+\section{Methodology}
+\subsection{Data sources}
+\begin{itemize}
+\item \textbf{CPCB} station-hour pollutants, 2015--2020 (Kaggle compilation of the official network): the target and pollution history.
+\item \textbf{ERA5} reanalysis weather (wind, boundary-layer height, humidity, rain, temperature), nearest grid cell to each station.
+\item \textbf{NASA FIRMS} satellite fire detections (crop-residue burning), counted within 100 and 300\,km.
+\item \textbf{Calendar}: holidays and the Diwali window.
+\end{itemize}
+
+\begin{whybox}PM2.5 is driven by emissions (captured by pollution history and fires) and by how the atmosphere disperses them (wind, mixing height,
+rain). Raw monitoring data alone cannot see the weather or the fires, and festivals cause predictable spikes. These sources are public,
+cover every station for all six years, and are aligned by nearest grid cell and great-circle distance.\end{whybox}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.5\linewidth]{5/support/report_figs/station_map.png}
+\caption{The monitoring network: stations and cities used.}\label{fig:station_map}
+\end{figure}
+
+\subsection{Cleaning and missing data}
+\begin{itemize}
+\item Six fault rules (negative values, placeholder zeros, unit faults, stuck sensors, isolated spikes, saturation), each using only data
+  available at the time. Genuine extreme episodes are kept.
+\item Gaps are filled by a chain: short forward fill, then same-city stations or the station's recent daily profile, then the training median.
+  Missing-value indicators are kept as features.
+\end{itemize}
+
+\begin{whybox}a rule that looks at the next hour would leak the future into the inputs, so every rule is causal. Extremes are exactly the hours the
+warning must catch, so they are never clipped. The fill chain was chosen by hiding 3,000 real-length gaps per pollutant and comparing five
+strategies; it beat all of them. Missingness is informative (sensors fail during extreme episodes), so it is flagged rather than hidden.\end{whybox}
+
+\subsection{Features and leakage control}
+110 candidates in seven families: pollution history (lags, rolling statistics, trends), neighbouring stations, weather at or before $t$, fires,
+calendar of the target hour, missingness, and location. \texttt{AQI} and \texttt{AQI\_Bucket} are dropped.
+
+\begin{whybox}AQI is computed from the same-hour pollutants, so it would hand the classifier the answer. Station IDs are excluded because they
+cannot generalise to new stations. A truncation test re-runs the whole pipeline on data cut at a date and finds zero changed values, while
+deliberately leaky control columns are caught: leakage is verified, not assumed.\end{whybox}
+
+\subsection{Feature selection}
+From 110 candidates to \textbf{80}, in four steps fitted on 2015--18 and scored on 2019 (the test year is never used):
+\begin{enumerate}
+\item keep 15 protected physical drivers (wind, mixing height, humidity, rain, fires, current PM2.5, \dots);
+\item drop near-duplicates (Spearman $|\rho|\ge 0.98$);
+\item rank the rest by permutation importance on the validation year;
+\item keep the smallest set ($\ge$70) within 0.5\,\% of the best validation score.
+\end{enumerate}
+
+\begin{whybox}protected drivers keep the model explainable in physical terms; removing duplicates stops correlated features from splitting
+credit; permutation importance on unseen data measures what the model actually uses (impurity importance is biased); and the flat
+validation curve between 70 and 100 features shows the choice is not sensitive to the exact cut-off. PCA and the ablation (\S3) re-check this choice.\end{whybox}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.72\linewidth]{5/support/report_figs/feature_class_separation.png}
+\caption{How well each feature separates `Poor or worse' hours on its own (training rows).}\label{fig:feature_class_separation}
+\end{figure}
+
+\subsection{Validation design and baselines}
+\begin{itemize}
+\item \textbf{Chronological split by target time}: train 2015--18, validate 2019, test January--June 2020, used once.
+\item Results also reported for \textbf{new stations} (no training history) and for the 2020 lockdown.
+\item Baselines: \textbf{persistence} (tomorrow's class = today's) and a seasonal median.
+\end{itemize}
+
+\begin{whybox}random row splits leak the future and leak across stations in the same city (they correlate strongly). Tuning, thresholds and
+feature selection all use 2019, so the 2020 score is an honest estimate. Persistence is the bar a useful model must clear: air quality has a
+long memory.\end{whybox}
+
+\subsection{Models, PCA and metrics}
+All seven prescribed families --- Decision Tree, Random Forest, AdaBoost, Gradient Boosting, XGBoost, LightGBM and CatBoost --- are trained as
+direct classifiers on identical rows and features, each \textbf{with and without PCA} (PCA keeps 95\,\% of the variance with
+42 components, fitted on training rows only). The alert threshold is chosen on 2019 to maximise F1.
+
+\begin{whybox}tree ensembles handle mixed scales, missing indicators and non-linear interactions (wind $\times$ mixing height) without manual
+transformations. The classes are imbalanced (unhealthy hours are a minority), so we report precision, recall, F1 and PR-AUC for the warning and
+macro-F1 and quadratic-weighted kappa for the ordered categories, never accuracy alone. A threshold below 0.5 is chosen because missing an
+unhealthy hour costs more than a false alarm.\end{whybox}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.7\linewidth]{5/support/report_figs/cls_threshold.png}
+\caption{Choosing the alert threshold on 2019: precision, recall and F1 against the threshold.}\label{fig:cls_threshold}
+\end{figure}
+
+\section{Ablation study}
+We switch parts of the design off one at a time and measure what is lost, for all seven families.
+\subsection{Does PCA help?}
+
+\begin{figure}[H]\centering
+\includegraphics[width=1.0\linewidth]{5/support/report_figs/pres_pca_ablation.png}
+\caption{Test scores with the 80 selected features (blue) and with 42 PCA components (orange).}\label{fig:pres_pca_ablation}
+\end{figure}
+
+PCA lowers both the warning and the category scores for \textbf{every} family. Trees split on single features; rotating the inputs
+spreads the dominant signal (current PM2.5) over many components, and the discarded 5\,\% of variance still carries useful information. The
+selected raw features are therefore the better representation.
+
+\subsection{Which feature families matter?}
+
+\begin{figure}[H]\centering
+\includegraphics[width=1.0\linewidth]{5/support/report_figs/pres_ablation.png}
+\caption{Feature-family ablation: each row removes a family (or changes the feature set) and refits every classifier.}\label{fig:pres_ablation}
+\end{figure}
+
+\begin{itemize}
+\item Removing \textbf{Pollutant history} hurts the most, for every family.
+\item The other families each matter less on their own because their information overlaps with the pollution history.
+\item Using all 110 candidates or only the top 40 changes little: the selection is near the sweet spot.
+\item A perfect weather forecast for the target hour (an upper bound, not a legitimate input) shows how much better weather inputs could add.
+\end{itemize}
+
+\section{Visualisations}
+\subsection{What the data shows}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.8\linewidth]{5/support/report_figs/seasonal_city_heatmap.png}
+\caption{Median PM2.5 by city and month: a strong winter peak in the north.}\label{fig:seasonal_city_heatmap}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.68\linewidth]{5/support/report_figs/diurnal_by_season.png}
+\caption{Median PM2.5 by hour of day and season.}\label{fig:diurnal_by_season}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.7\linewidth]{5/support/report_figs/acf_pm25.png}
+\caption{Autocorrelation of PM2.5: a long memory with daily peaks, which justifies lag features and makes persistence a strong baseline.}\label{fig:acf_pm25}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.85\linewidth]{5/support/report_figs/class_balance.png}
+\caption{Share of `Poor or worse' hours by split and season: a minority class, and rarer in the 2020 test.}\label{fig:class_balance}
+\end{figure}
+
+Pollution is seasonal (winter inversions, crop burning, Diwali), follows a daily cycle, and has a long memory --- which is why
+pollution history, weather and calendar features were built, and why the test year's lower share of unhealthy hours calls for
+imbalance-aware metrics.
+
+\subsection{How the classifiers behave}
+
+\begin{figure}[H]\centering
+\includegraphics[width=1.0\linewidth]{5/support/report_figs/cls_pr_roc.png}
+\caption{Precision--recall and ROC curves of the warning classifiers on the 2020 test.}\label{fig:cls_pr_roc}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.9\linewidth]{5/support/report_figs/cls_alert_by_band.png}
+\caption{Share of hours alerted by the true category: false alarms (left) and hits (right).}\label{fig:cls_alert_by_band}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=1.0\linewidth]{5/support/report_figs/multi_confusion.png}
+\caption{Six-class confusion matrices: mistakes are almost always to a neighbouring category.}\label{fig:multi_confusion}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=1.0\linewidth]{5/support/report_figs/cls_episode_delhi_nov2019.png}
+\caption{Replay of the November 2019 Delhi episode: P(Poor or worse) against the hours that were actually unhealthy.}\label{fig:cls_episode_delhi_nov2019}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=1.0\linewidth]{5/support/report_figs/cls_partial_dependence.png}
+\caption{Partial dependence of P(Poor or worse) on physical drivers: wind, mixing height and rain lower the risk; fires and current PM2.5 raise it.}\label{fig:cls_partial_dependence}
+\end{figure}
+
+\subsection{The interface}
+A Streamlit dashboard serves the trained classifiers: the predicted category and its probabilities, P(Poor or worse) and the alert, all models
+side by side, explanations, what-if scenarios, a station map, and live predictions from public APIs.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.85\linewidth]{5/support/report_figs/ui_prediction.png}
+\caption{Dashboard: the predicted category for one held-out hour, its probabilities and the early warning.}\label{fig:ui_prediction}
+\end{figure}
+
+\section{Final results}
+All numbers are on the untouched January--June 2020 test, without PCA.
+
+\begin{table}[H]\centering\small
+\caption{Early warning (``Poor or worse''). Threshold chosen on 2019.}\label{tab:res_bin}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Model} & \textbf{PR-AUC} & \textbf{F1} & \textbf{Recall} \\
+\midrule
+XGBoost & 0.781 & 0.714 & 0.777 \\
+LightGBM & 0.780 & 0.713 & 0.780 \\
+CatBoost & 0.780 & 0.713 & 0.771 \\
+Random Forest & 0.776 & 0.714 & 0.756 \\
+Gradient Boosting & 0.776 & 0.713 & 0.758 \\
+AdaBoost & 0.772 & 0.709 & 0.775 \\
+Decision Tree & 0.744 & 0.699 & 0.769 \\
+Persistence & 0.718 & 0.677 & 0.701 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{CPCB category (six classes). Kappa = quadratic-weighted; within one = share of predictions at most one category away (0--1).}\label{tab:res_multi}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Model} & \textbf{Macro-F1} & \textbf{Kappa} & \textbf{Within one} \\
+\midrule
+CatBoost & 0.471 & 0.777 & 0.92 \\
+Gradient Boosting & 0.470 & 0.773 & 0.92 \\
+XGBoost & 0.467 & 0.775 & 0.92 \\
+LightGBM & 0.466 & 0.774 & 0.92 \\
+AdaBoost & 0.463 & 0.769 & 0.92 \\
+Random Forest & 0.462 & 0.776 & 0.92 \\
+Persistence & 0.460 & 0.750 & 0.90 \\
+Decision Tree & 0.438 & 0.755 & 0.91 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Every family beats persistence at the early warning}; XGBoost is best. Nearly all Severe hours are flagged a day ahead.
+\item \textbf{For the six categories}, CatBoost is best, and most predictions are within one category of the truth. The narrow Poor band
+  (90--120) is the hardest class, which is why the warning uses its own binary classifier.
+\item \textbf{PCA hurts every model}; the boosted ensembles and the Random Forest are within a whisker of each other, the single tree is last.
+\end{itemize}
+
+\section{Conclusions}
+\begin{itemize}
+\item A leakage-free pipeline turns raw CPCB, weather and fire data into a next-day early warning that beats persistence for every model family.
+\item Pollution history and weather carry the signal; the explanations follow atmospheric physics.
+\item Remaining errors --- short monsoon spikes, episode onsets, hours near a category boundary --- are shared by all models: better inputs,
+  above all weather \emph{forecasts}, are the way forward rather than more complex models.
+\end{itemize}
+\vspace{4mm}\textbf{Code and full report:} \url{https://github.com/aryansharma0305/ML-AirQualityPrediction}
+\end{document}

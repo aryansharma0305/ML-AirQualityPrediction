@@ -1,0 +1,13 @@
+{
+  "reference_model": "LightGBM",
+  "chosen_by": "2019 validation macro-F1",
+  "val_macro_F1": {
+    "GradientBoosting": 0.4837,
+    "AdaBoost": 0.4865,
+    "DecisionTree": 0.4623,
+    "RandomForest": 0.4875,
+    "XGBoost": 0.4877,
+    "LightGBM": 0.4924,
+    "CatBoost": 0.4922
+  }
+}

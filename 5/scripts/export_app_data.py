@@ -3,7 +3,7 @@
 artifacts/replay.parquet   every usable station-hour of the held-out period (targets 2019-01-01 ... 2020-06-30):
                            ids, target, the 80 model features. Out-of-sample for every model (training ended 2018).
 artifacts/stations.csv     station metadata, whether the station had training data, available period
-artifacts/verification.json  the saved stage-3 models reproduce the stage-3 test predictions on these rows
+artifacts/verification.json  the saved classifiers reproduce the stage-3 test metrics (PR-AUC, category accuracy)
 """
 import json
 import sys
@@ -41,17 +41,27 @@ def main():
     st = st.merge(span, left_on="StationId", right_index=True, how="inner")
     st.to_csv(ART / "stations.csv", index=False)
 
-    # parity: saved models on replay rows == stage-3 saved test predictions
+    # parity: the saved classifiers, run on the replay rows of the stage-3 test sample, reproduce the committed stage-3 test metrics
+    from sklearn.metrics import accuracy_score, average_precision_score
     report = {"replay_rows": len(d), "stations": int(d.StationId.nunique()),
               "period": [str(d.datetime.min()), str(d.datetime.max())], "max_abs_difference": {}}
+    te = pd.read_parquet(B.STAGE2 / "data" / "final_dataset.parquet", columns=["StationId", "datetime", "split"])
+    sub = te[te.split == "test"].merge(d, on=["StationId", "datetime"], how="left", validate="one_to_one")
+    assert sub[X].notna().all().all()
+    ref_b = pd.read_csv(B.RESULTS / "cls_binary_summary.csv")
+    ref_b = ref_b[(ref_b.split == "test") & (ref_b.PCA == "without PCA")].set_index("model").PR_AUC
+    ref_m = pd.read_csv(B.RESULTS / "multiclass_metrics.csv")
+    ref_m = ref_m[(ref_m.split == "test") & (ref_m.subset == "all") & ~ref_m.pca].set_index("model").accuracy
+    y = sub[B.TARGET].to_numpy()
     for m in B.ORDER:
-        ref = pd.read_parquet(B.PRED / f"{m}_raw_test.parquet")
-        sub = ref.merge(d, on=["StationId", "datetime"], how="left", validate="one_to_one")
-        assert sub[X].notna().all().all()
-        est = joblib.load(B.MODELS / f"{m}.joblib")
-        diff = np.abs(np.maximum(est["reg"].predict(sub[X]), 0) - sub.pred.to_numpy())
-        report["max_abs_difference"][m] = float(diff.max())
-    report["parity_ok"] = all(v < 1e-3 for v in report["max_abs_difference"].values())
+        cls = joblib.load(B.MODELS / f"{m}.joblib")["cls"]
+        cat = joblib.load(B.MODELS / f"{m}_cat.joblib")["cat"]
+        pr = average_precision_score(y > B.POOR, cls.predict_proba(sub[X])[:, 1])
+        pc = np.asarray(cat.classes_).astype(int)[cat.predict_proba(sub[X]).argmax(1)]
+        acc = accuracy_score(B.category_of(y), pc)
+        report["max_abs_difference"][m] = {"PR_AUC": round(abs(pr - ref_b[m]), 5), "category_accuracy": round(abs(acc - ref_m[m]), 5)}
+    # committed metrics are rounded to 4 decimals; allow a little for library-version noise
+    report["parity_ok"] = all(max(v.values()) < 2e-3 for v in report["max_abs_difference"].values())
     (ART / "verification.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
 

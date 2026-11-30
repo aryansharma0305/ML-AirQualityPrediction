@@ -1,0 +1,137 @@
+{
+  "family_importance_mean": {
+    "Pollutant history": 0.4876,
+    "Meteorology": 0.0353,
+    "Calendar": 0.0115,
+    "Neighbour stations": 0.0069,
+    "Fires": 0.0045,
+    "Station location": 0.0013,
+    "Missingness": 0.0003
+  },
+  "physics_consistent_share": 0.875,
+  "physics_inconsistent": [
+    [
+      "met_stagnation_hours_24h",
+      "DecisionTree"
+    ],
+    [
+      "met_stagnation_hours_24h",
+      "RandomForest"
+    ],
+    [
+      "met_stagnation_hours_24h",
+      "AdaBoost"
+    ],
+    [
+      "met_stagnation_hours_24h",
+      "GradientBoosting"
+    ],
+    [
+      "met_stagnation_hours_24h",
+      "XGBoost"
+    ],
+    [
+      "met_stagnation_hours_24h",
+      "LightGBM"
+    ],
+    [
+      "met_stagnation_hours_24h",
+      "CatBoost"
+    ]
+  ],
+  "shap_top5": {
+    "DecisionTree": [
+      "pm25_t0",
+      "pm25_roll168h_mean",
+      "pm25_lag24h",
+      "pm25_roll24h_max",
+      "pm25_lag168h"
+    ],
+    "RandomForest": [
+      "pm25_t0",
+      "pm25_lag1h",
+      "pm25_roll168h_mean",
+      "pm25_ewm12h",
+      "city_pm25_t0"
+    ],
+    "GradientBoosting": [
+      "pm25_t0",
+      "pm25_roll168h_mean",
+      "pm25_lag1h",
+      "pm25_lag24h",
+      "pm25_lag168h"
+    ],
+    "XGBoost": [
+      "pm25_t0",
+      "pm25_roll168h_mean",
+      "pm25_lag1h",
+      "pm25_lag24h",
+      "pm25_ewm12h"
+    ],
+    "LightGBM": [
+      "pm25_t0",
+      "pm25_roll72h_max",
+      "pm25_roll168h_mean",
+      "pm25_lag24h",
+      "pm25_lag168h"
+    ],
+    "CatBoost": [
+      "pm25_t0",
+      "pm25_lag24h",
+      "pm25_roll72h_max",
+      "pm25_lag168h",
+      "met_sp"
+    ]
+  },
+  "perm_top5": {
+    "DecisionTree": [
+      "pm25_t0",
+      "pm25_roll168h_mean",
+      "city_pm25_roll24h",
+      "met_precip_24h_sum",
+      "month_sin"
+    ],
+    "RandomForest": [
+      "pm25_t0",
+      "pm25_roll168h_mean",
+      "pm25_lag1h",
+      "met_precip_24h_sum",
+      "pm25_lag24h"
+    ],
+    "AdaBoost": [
+      "pm25_t0",
+      "pm25_roll24h_max",
+      "pm25_ewm12h",
+      "pm25_roll72h_max",
+      "pm25_roll168h_mean"
+    ],
+    "GradientBoosting": [
+      "pm25_t0",
+      "met_precip_24h_sum",
+      "pm25_roll168h_mean",
+      "met_sp",
+      "pm25_lag24h"
+    ],
+    "XGBoost": [
+      "pm25_t0",
+      "pm25_roll168h_mean",
+      "met_t2m",
+      "met_precip_24h_sum",
+      "pm25_lag24h"
+    ],
+    "LightGBM": [
+      "pm25_t0",
+      "met_sp",
+      "pm25_lag24h",
+      "doy_cos",
+      "met_u"
+    ],
+    "CatBoost": [
+      "pm25_t0",
+      "pm25_lag24h",
+      "met_sp",
+      "pm25_roll168h_mean",
+      "pm25_ewm12h"
+    ]
+  }
+}

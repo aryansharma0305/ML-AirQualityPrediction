@@ -1,7 +1,11 @@
-"""Backend for the forecast UI - thin layer over the trained stage-3 models and the stage-2 feature table.
+"""Backend for the air-quality category UI - a thin layer over the trained stage-3 classifiers and the stage-2 feature table.
 
-Nothing here is precomputed for display: every forecast, probability, explanation and what-if result is
-computed live by the saved models from the 80 features of the chosen station-hour.
+The task is classification. For a station and issue hour t, two direct classifiers per model family predict the hour t + 24 h:
+  * the CPCB PM2.5 category (six classes: Good ... Severe)            -> `<Model>_cat.joblib`  (stage 3, 07_multiclass.py)
+  * whether it is "Poor or worse" (PM2.5 > 90 µg/m³), with the alert
+    threshold chosen on 2019                                           -> `<Model>.joblib` "cls" (stage 3, 04_benchmark.py)
+No PM2.5 value is forecast. Nothing is precomputed for display: every category, probability, explanation and what-if result
+is computed live by the saved classifiers from the 80 features of the chosen station-hour.
 """
 from __future__ import annotations
 
@@ -20,9 +24,11 @@ MODEL_DIR = ROOT / "3_ModelAnalysis" / "data" / "models"
 S2, S3, S4 = ROOT / "2_FeatureEngineering" / "results", ROOT / "3_ModelAnalysis" / "results", ROOT / "4_AdditionalAnalysis" / "results"
 ORDER = ["DecisionTree", "RandomForest", "AdaBoost", "GradientBoosting", "XGBoost", "LightGBM", "CatBoost"]
 ENSEMBLE = ["RandomForest", "GradientBoosting", "LightGBM"]
+ENSEMBLE_NAME = "Ensemble (RF+GB+LGBM)"
 MODEL_COLOR = dict(zip(ORDER, ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"])) | {
-    "Ensemble (RF+GB+LGBM)": "#0e3d7e", "Persistence": "#a3a3a3"}
+    ENSEMBLE_NAME: "#0e3d7e", "Persistence": "#a3a3a3"}
 HORIZON = pd.Timedelta(hours=24)
+POOR = 90.0   # "Poor or worse" = PM2.5 above 90 µg/m³
 
 # CPCB National AQI bands for PM2.5 (µg/m³) with the official colours and health statements
 CATEGORIES = [
@@ -33,13 +39,23 @@ CATEGORIES = [
     (250, "Very Poor", "#ff0000", "Respiratory illness on prolonged exposure."),
     (float("inf"), "Severe", "#c00000", "Affects healthy people and seriously impacts those with existing diseases."),
 ]
+NAMES = [c[1] for c in CATEGORIES]
+COLOR = {c[1]: c[2] for c in CATEGORIES}
+HEALTH = {c[1]: c[3] for c in CATEGORIES}
+K = len(NAMES)
+PROB_COLS = [f"p_{n}" for n in NAMES]
 
 
 def category(pm25: float) -> dict:
+    """CPCB category of a measured PM2.5 value (used for the observed hour and for persistence, never as a model output)."""
     for hi, name, color, health in CATEGORIES:
         if pm25 <= hi:
-            return {"name": name, "color": color, "health": health}
+            return {"name": name, "color": color, "health": health, "index": NAMES.index(name)}
     return {}
+
+
+def category_index(pm25) -> np.ndarray:
+    return np.searchsorted([30, 60, 90, 120, 250], np.asarray(pm25, dtype=float), side="left")
 
 
 # ------------------------------------------------------------------------------------------- data
@@ -70,67 +86,106 @@ def rows_at(issue: pd.Timestamp) -> pd.DataFrame:
 
 # ----------------------------------------------------------------------------------------- models
 def load_models() -> dict:
-    missing = [m for m in ORDER if not (MODEL_DIR / f"{m}.joblib").exists()]
+    """Per family: the six-class category classifier and the binary 'Poor or worse' classifier + its 2019 threshold."""
+    need = [MODEL_DIR / f"{m}{s}.joblib" for m in ORDER for s in ("", "_cat")]
+    missing = [p.name for p in need if not p.exists()]
     if missing:
-        raise FileNotFoundError(f"Trained models not found for {missing}. Run 3_ModelAnalysis/scripts/04_benchmark.py first.")
-    return {m: joblib.load(MODEL_DIR / f"{m}.joblib") for m in ORDER}
+        raise FileNotFoundError(f"Trained classifiers not found: {missing}. Run 3_ModelAnalysis/scripts/04_benchmark.py and "
+                                f"07_multiclass.py (or 5/scripts/train_ui_classifiers.py) first.")
+    out = {}
+    for m in ORDER:
+        b, c = joblib.load(MODEL_DIR / f"{m}.joblib"), joblib.load(MODEL_DIR / f"{m}_cat.joblib")
+        out[m] = {"cls": b["cls"], "threshold": float(b["threshold_probability"]), "cat": c["cat"]}
+    return out
 
 
-def forecast_table(models: dict, rows: pd.DataFrame) -> pd.DataFrame:
-    """Forecast for each row and model: PM2.5 at t+24, CPCB category, P(Poor), and both alert decisions."""
+def _category_proba(est, X) -> np.ndarray:
+    """Class probabilities in the fixed order Good ... Severe (a model may not have seen every class)."""
+    p = est.predict_proba(X)
+    full = np.zeros((len(X), K))
+    full[:, np.asarray(est.classes_).astype(int)] = p
+    return full
+
+
+def predict_table(models: dict, rows: pd.DataFrame) -> pd.DataFrame:
+    """One row per (input row, model): predicted category, its probability, all six class probabilities,
+    P(Poor or worse) from the binary classifier and the early-warning decision."""
     X = rows[features()]
     out = []
     for m in [m for m in ORDER if m in models]:
         b = models[m]
-        pm = np.maximum(b["reg"].predict(X), 0)
-        prob = b["cls"].predict_proba(X)[:, 1]
-        out.append(pd.DataFrame({"row": np.arange(len(rows)), "model": m, "forecast": pm, "p_poor": prob,
-                                 "alert_from_forecast": pm >= b["threshold_forecast"], "alert_direct": prob >= b["threshold_probability"]}))
+        d = pd.DataFrame(_category_proba(b["cat"], X), columns=PROB_COLS)
+        d.insert(0, "row", np.arange(len(rows)))
+        d.insert(1, "model", m)
+        d["p_poor"] = b["cls"].predict_proba(X)[:, 1]
+        d["threshold"] = b["threshold"]
+        out.append(d)
     f = pd.concat(out, ignore_index=True)
     parts = [f]
     if all(m in models for m in ENSEMBLE):
-        parts.append(_ensemble(f, models))
-    per = pd.DataFrame({"row": np.arange(len(rows)), "model": "Persistence", "forecast": rows.pm25_t0.to_numpy(), "p_poor": np.nan,
-                        "alert_from_forecast": rows.pm25_t0.to_numpy() > 90, "alert_direct": np.nan})
+        ens = f[f.model.isin(ENSEMBLE)].groupby("row")[[*PROB_COLS, "p_poor"]].mean().reset_index()
+        ens["model"] = ENSEMBLE_NAME
+        ens["threshold"] = float(np.mean([models[m]["threshold"] for m in ENSEMBLE]))
+        parts.append(ens)
+    # persistence: tomorrow's category = today's category; alert if PM2.5 now is already Poor or worse
+    now = category_index(rows.pm25_t0.to_numpy())
+    per = pd.DataFrame(np.eye(K)[now], columns=PROB_COLS)
+    per.insert(0, "row", np.arange(len(rows)))
+    per.insert(1, "model", "Persistence")
+    per["p_poor"] = np.nan
+    per["threshold"] = np.nan
+    per["persist_alert"] = rows.pm25_t0.to_numpy() > POOR
     f = pd.concat([*parts, per], ignore_index=True)
-    f["category"] = f.forecast.map(lambda v: category(v)["name"])
-    return f
+    P = f[PROB_COLS].to_numpy()
+    f["cat_index"] = P.argmax(1)
+    f["category"] = [NAMES[i] for i in f.cat_index]
+    f["confidence"] = P.max(1)
+    f["p_poor_from_categories"] = P[:, 3:].sum(1)        # P(Poor) + P(Very Poor) + P(Severe) from the six-class model
+    f["alert"] = np.where(f.model == "Persistence", f.persist_alert.astype("boolean").fillna(False).to_numpy(bool),
+                          f.p_poor.to_numpy() >= f.threshold.to_numpy())
+    return f.drop(columns=["persist_alert"])
 
 
-def _ensemble(f, models):
-    ens = f[f.model.isin(ENSEMBLE)].groupby("row")[["forecast", "p_poor"]].mean().reset_index()
-    ens["model"] = "Ensemble (RF+GB+LGBM)"
-    ens["alert_from_forecast"] = ens.forecast >= np.mean([models[m]["threshold_forecast"] for m in ENSEMBLE])
-    ens["alert_direct"] = ens.p_poor >= np.mean([models[m]["threshold_probability"] for m in ENSEMBLE])
-    return ens
-
-
+# ------------------------------------------------------------------------------------ explanation
 def make_explainer(est):
-    """SHAP TreeExplainer for one regressor (built once and cached by the app)."""
+    """SHAP TreeExplainer for one binary 'Poor or worse' classifier (built once and cached by the app)."""
     import shap
     return shap.TreeExplainer(est)
 
 
-def explain(explainer, row: pd.DataFrame, top: int = 12) -> pd.DataFrame:
-    """SHAP contributions (µg/m³) of each input to this one forecast; base value + contributions = forecast."""
-    sv = np.asarray(explainer.shap_values(row[features()], check_additivity=False))[0]
-    d = dictionary()
-    e = pd.DataFrame({"feature": features(), "value": row[features()].iloc[0].to_numpy(), "contribution": sv})
-    e["description"] = e.feature.map(d.description)
-    e["group"] = e.feature.map(d.group)
-    e = e.reindex(e.contribution.abs().sort_values(ascending=False).index)
-    rest = e.iloc[top:]
-    e = e.iloc[:top]
-    if len(rest):
-        e = pd.concat([e, pd.DataFrame([{"feature": f"{len(rest)} other inputs", "value": np.nan, "contribution": rest.contribution.sum(),
-                                          "description": "sum of the remaining contributions", "group": "other"}])], ignore_index=True)
-    return e.reset_index(drop=True)
+def _positive_class(values):
+    """SHAP returns class-1 contributions in several layouts depending on the library; normalise to (rows, features)."""
+    if isinstance(values, list):
+        return np.asarray(values[1])
+    v = np.asarray(values)
+    return v[..., 1] if v.ndim == 3 else v
 
 
 def base_value(explainer) -> float:
-    return float(np.ravel(explainer.expected_value)[0])
+    e = np.ravel(explainer.expected_value)
+    return float(e[1] if len(e) == 2 else e[0])
 
 
+def explain(explainer, est, row: pd.DataFrame, top: int = 12) -> tuple[pd.DataFrame, str]:
+    """SHAP contributions of each input to P(Poor or worse) for this one row; base value + contributions = model output.
+    Returns the table and the unit: 'probability' (forest / tree models) or 'log-odds' (boosted models)."""
+    X = row[features()]
+    sv = _positive_class(explainer.shap_values(X, check_additivity=False))[0]
+    p = float(est.predict_proba(X)[0, 1])
+    unit = "probability" if abs(base_value(explainer) + sv.sum() - p) < 1e-3 else "log-odds"
+    d = dictionary()
+    e = pd.DataFrame({"feature": features(), "value": X.iloc[0].to_numpy(), "contribution": sv})
+    e["description"] = e.feature.map(d.description)
+    e["group"] = e.feature.map(d.group)
+    e = e.reindex(e.contribution.abs().sort_values(ascending=False).index)
+    rest, e = e.iloc[top:], e.iloc[:top]
+    if len(rest):
+        e = pd.concat([e, pd.DataFrame([{"feature": f"{len(rest)} other inputs", "value": np.nan, "contribution": rest.contribution.sum(),
+                                          "description": "sum of the remaining contributions", "group": "other"}])], ignore_index=True)
+    return e.reset_index(drop=True), unit
+
+
+# --------------------------------------------------------------------------------------- what-if
 WHAT_IF = {  # feature: (label, unit) - physical drivers a forecaster can reason about
     "pm25_t0": ("PM2.5 now", "µg/m³"), "met_ws": ("Wind speed", "m/s"), "met_blh": ("Boundary-layer height", "m"),
     "met_rh": ("Relative humidity", "%"), "met_precip_24h_sum": ("Rain in the last 24 h", "mm"),
@@ -139,8 +194,8 @@ WHAT_IF = {  # feature: (label, unit) - physical drivers a forecaster can reason
 
 
 def what_if(models: dict, row: pd.DataFrame, changes: dict) -> pd.DataFrame:
-    """Re-run every model with some inputs changed. Coupled inputs are kept consistent:
-    ventilation = BLH x wind speed; the PM2.5 neighbourhood/ewm values move with PM2.5 now."""
+    """Re-run every classifier with some inputs changed. Coupled inputs are kept consistent:
+    ventilation = BLH x wind speed; the PM2.5 neighbourhood/ewm values move with PM2.5 now; fire counts scale together."""
     new = row.copy()
     for f, v in changes.items():
         new[f] = v
@@ -156,16 +211,14 @@ def what_if(models: dict, row: pd.DataFrame, changes: dict) -> pd.DataFrame:
         for f in ("fire_count_100km_24h", "fire_upwind_300km_24h", "fire_count_300km_72h", "fire_count_300km_168h"):
             if f in new:
                 new[f] = row[f] * k
-    base = forecast_table(models, row)
-    alt = forecast_table(models, new)
-    return base[["model", "forecast"]].merge(alt[["model", "forecast", "category"]], on="model", suffixes=("_now", "_what_if"))
+    cols = ["model", "category", "p_poor", "alert"]
+    return predict_table(models, row)[cols].merge(predict_table(models, new)[cols], on="model", suffixes=("_now", "_what_if"))
 
 
 # -------------------------------------------------------------------------------------- reporting
 def benchmark_tables() -> dict:
     out = {}
-    for name, f in [("regression", "summary_regression_test.csv"), ("classification", "summary_classification_test.csv"),
-                    ("subsets", "mae_by_subset_test.csv"), ("scenarios", "scenario_metrics.csv"), ("efficiency", "efficiency.csv")]:
+    for name, f in [("binary", "cls_binary_summary.csv"), ("multiclass", "multiclass_metrics.csv"), ("per_class", "multiclass_per_class.csv")]:
         p = S3 / f
         if p.exists():
             out[name] = pd.read_csv(p)

@@ -1,7 +1,8 @@
 """UI tests - run from the repository root:  python 5/tests/test_app.py
 
-1. backend: forecasts are finite, categories follow CPCB breakpoints, what-if keeps linked inputs consistent
-2. integration: the UI's models reproduce the stage-3 test predictions (export verification) and the
+1. backend: class probabilities are valid, categories follow CPCB breakpoints, alerts follow the 2019 thresholds,
+   what-if keeps linked inputs consistent, SHAP adds up to the classifier output
+2. integration: the UI's classifiers reproduce the stage-3 test metrics (export verification) and the
    replay rows come from the held-out period only
 3. the Streamlit app renders every tab without an exception, for a known and a new station
 """
@@ -32,36 +33,48 @@ class Backend(unittest.TestCase):
         self.assertEqual(be.category(91)["name"], "Poor")
         self.assertEqual(be.category(251)["name"], "Severe")
 
-    def test_forecast_table(self):
-        f = be.forecast_table(self.models, self.row)
+    def test_category_index_matches_category(self):
+        v = np.array([0, 30, 30.5, 60, 90, 90.5, 120, 121, 250, 251, 900])
+        self.assertEqual(list(be.category_index(v)), [be.NAMES.index(be.category(x)["name"]) for x in v])
+
+    def test_predict_table(self):
+        f = be.predict_table(self.models, self.row)
         self.assertEqual(len(f), len(be.ORDER) + 2)                       # 7 models + ensemble + persistence
-        self.assertTrue(np.isfinite(f.forecast).all() and (f.forecast >= 0).all())
+        np.testing.assert_allclose(f[be.PROB_COLS].sum(1), 1, atol=1e-6)  # six class probabilities sum to one
+        self.assertTrue(set(f.category) <= set(be.NAMES))
         p = f.p_poor.dropna()
         self.assertTrue(((p >= 0) & (p <= 1)).all())
-        self.assertAlmostEqual(f[f.model == "Persistence"].forecast.iloc[0], float(self.row.pm25_t0.iloc[0]), places=4)
+        per = f[f.model == "Persistence"].iloc[0]
+        self.assertEqual(per.category, be.category(float(self.row.pm25_t0.iloc[0]))["name"])
+        m = f[f.model != "Persistence"]
+        np.testing.assert_array_equal(m.alert, m.p_poor >= m.threshold)
+        self.assertNotIn("forecast", f.columns)                          # classification only: no PM2.5 value is predicted
 
     def test_no_target_leak_into_inputs(self):
-        """Changing the observed target must not change any forecast."""
-        a = be.forecast_table(self.models, self.row)
+        """Changing the observed target must not change any prediction."""
+        a = be.predict_table(self.models, self.row)
         r = self.row.copy()
         r["target_pm25_t24"] = 9999.0
-        b = be.forecast_table(self.models, r)
-        np.testing.assert_allclose(a.forecast, b.forecast)
+        b = be.predict_table(self.models, r)
+        np.testing.assert_allclose(a[[*be.PROB_COLS, "p_poor"]].fillna(-1), b[[*be.PROB_COLS, "p_poor"]].fillna(-1))
 
     def test_what_if(self):
         same = be.what_if(self.models, self.row, {})
-        np.testing.assert_allclose(same.forecast_now, same.forecast_what_if)
-        w = be.what_if(self.models, self.row, {"met_ws": 6.0})
+        np.testing.assert_allclose(same.p_poor_now.fillna(-1), same.p_poor_what_if.fillna(-1))
+        w = be.what_if(self.models, self.row, {"pm25_t0": 5.0, "met_ws": 8.0})
         self.assertEqual(len(w), len(be.ORDER) + 2)
-        self.assertFalse(np.allclose(w.forecast_now, w.forecast_what_if))
+        self.assertLess(w.p_poor_what_if.dropna().mean(), w.p_poor_now.dropna().mean())   # clean air + wind -> lower risk
 
     def test_explain_adds_up(self):
-        ex = be.make_explainer(self.models["LightGBM"]["reg"])
-        e = be.explain(ex, self.row, top=200)
-        f = be.forecast_table({"LightGBM": self.models["LightGBM"]}, self.row)
-        raw = float(self.models["LightGBM"]["reg"].predict(self.row[be.features()])[0])
-        self.assertAlmostEqual(be.base_value(ex) + e.contribution.sum(), raw, delta=0.5)
-        self.assertGreaterEqual(f.forecast.iloc[0], 0)
+        for name in ("LightGBM", "RandomForest"):
+            est = self.models[name]["cls"]
+            ex = be.make_explainer(est)
+            e, unit = be.explain(ex, est, self.row, top=200)
+            p = float(est.predict_proba(self.row[be.features()])[0, 1])
+            out = be.base_value(ex) + e.contribution.sum()
+            if unit == "log-odds":
+                out = 1 / (1 + np.exp(-out))
+            self.assertAlmostEqual(out, p, delta=0.01, msg=name)
 
 
 class Integration(unittest.TestCase):
@@ -87,8 +100,8 @@ class Live(unittest.TestCase):
         self.assertEqual(len(f), 24)                                      # last 24 issue hours -> next 24 target hours
         self.assertFalse(f[be.features()].isna().any().any())
         self.assertLessEqual(f.datetime.max(), live.now_ist())           # nothing from the future
-        fc = be.forecast_table(be.load_models(), f)
-        self.assertTrue(np.isfinite(fc.forecast).all())
+        fc = be.predict_table(be.load_models(), f)
+        self.assertTrue(set(fc.category) <= set(be.NAMES) and fc.p_poor.dropna().between(0, 1).all())
 
 
 class UI(unittest.TestCase):
@@ -108,7 +121,7 @@ class UI(unittest.TestCase):
     def test_default_station(self):
         at = self.run_app()
         self.assertGreaterEqual(len(at.tabs), 8)
-        self.assertTrue(any("µg/m³" in m.value for m in at.markdown))
+        self.assertTrue(any(n in m.value for m in at.markdown for n in be.NAMES))   # a category chip is shown
 
     def test_new_station_and_adaboost(self):
         st = be.stations()
