@@ -1,0 +1,47 @@
+{
+  "acf_lag1": 0.943374020554597,
+  "acf_lag24": 0.7128211375528313,
+  "acf_lag168": 0.5162259920102744,
+  "same_city_median_r": 0.9241001143851197,
+  "diff_city_median_r": 0.5349317753158902,
+  "stations_by_split": {
+    "test": {
+      "stations": 105,
+      "unseen_in_train": 33
+    },
+    "train": {
+      "stations": 74,
+      "unseen_in_train": 0
+    },
+    "val": {
+      "stations": 96,
+      "unseen_in_train": 22
+    }
+  },
+  "class_balance": {
+    "train": {
+      "rows": 844734,
+      "stations": 74,
+      "poor_rate": 0.3296999931335449,
+      "very_poor_rate": 0.23829999566078186,
+      "severe_rate": 0.06650000065565109,
+      "median_pm25": 61.06999969482422
+    },
+    "val": {
+      "rows": 681091,
+      "stations": 96,
+      "poor_rate": 0.2662999927997589,
+      "very_poor_rate": 0.1809999942779541,
+      "severe_rate": 0.048900000751018524,
+      "median_pm25": 51.0
+    },
+    "test": {
+      "rows": 396738,
+      "stations": 105,
+      "poor_rate": 0.17319999635219574,
+      "very_poor_rate": 0.10209999978542328,
+      "severe_rate": 0.01590000092983246,
+      "median_pm25": 40.0
+    }
+  }
+}

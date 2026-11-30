@@ -1,4 +1,2 @@
-data/*.parquet
-results/*.png
-results/*.log
-results/*.joblib
+data/
+scripts/__pycache__/

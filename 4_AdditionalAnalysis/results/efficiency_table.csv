@@ -1,0 +1,8 @@
+model,n_inputs,fit_s,fit_s_with_pca,predict_ms_per_1k_rows,single_forecast_ms,size_mb,joblib_mb_on_disk,test_MAE,MAE_with_pca,pareto_fit_time_vs_MAE
+DecisionTree,80,7.147,7.077,0.137,0.965,0.028,0.027,22.782,23.65,True
+RandomForest,80,47.084,37.102,6.508,117.608,175.836,83.516,21.545,24.265,True
+AdaBoost,80,297.339,252.755,3.514,7.645,5.016,4.57,24.556,26.3,False
+GradientBoosting,80,341.964,337.881,2.411,1.207,0.723,0.701,21.716,23.261,False
+XGBoost,80,9.81,9.01,1.681,10.721,2.337,1.616,22.399,23.335,False
+LightGBM,80,8.496,6.1,4.069,1.596,1.683,1.602,21.925,23.261,True
+CatBoost,80,17.064,13.655,0.475,2.47,3.381,2.769,22.308,22.513,False

@@ -1,0 +1,32 @@
+{
+  "pollutant_missing_after_qc_pct": {
+    "pm25": 25.21,
+    "pm10": 43.31,
+    "no": 21.51,
+    "no2": 20.62,
+    "nox": 24.38,
+    "nh3": 47.88,
+    "co": 27.92,
+    "so2": 28.87,
+    "o3": 30.66,
+    "benzene": 49.45,
+    "toluene": 53.04
+  },
+  "stations_without_sensor": {
+    "pm25": 3,
+    "pm10": 18,
+    "no": 1,
+    "no2": 0,
+    "nox": 3,
+    "nh3": 27,
+    "co": 1,
+    "so2": 9,
+    "o3": 7,
+    "benzene": 17,
+    "toluene": 32
+  },
+  "pm25_next_hour_missing_low_vs_high": [
+    0.020974821954182894,
+    0.009627870047900097
+  ]
+}

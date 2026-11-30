@@ -1,0 +1,4 @@
+dropped,near_duplicate_of,abs_spearman
+pm25_roll6h_mean,pm25_ewm12h,0.9824
+fire_frp_300km_24h,fire_count_300km_24h,0.9907
+hours_since_pm25,is_missing_pm25_t0,0.9993

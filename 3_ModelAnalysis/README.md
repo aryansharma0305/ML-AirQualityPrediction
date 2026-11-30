@@ -1,36 +1,71 @@
-# Stage 3: chronological model benchmark
+# Stage 3 — Model benchmarking
 
-Open `03_Model_Analysis.ipynb` for the explained metrics, PCA variance, baseline comparison, tuning choices, plots and interpretation.
+All prescribed techniques — **PCA, Decision Tree, Random Forest, AdaBoost, Gradient Boosting, XGBoost, LightGBM and CatBoost** — are run on the
+same rows, splits, 80 features and target (PM2.5 at t + 24 h; alert label PM2.5 > 90 µg/m³). Each is run **with and without PCA**, and each as both a
+**regressor** (alerts derived from the forecast) and a **direct classifier**. Two baselines are included: persistence and a seasonal median.
+Open **`03_Model_Analysis.ipynb`** for the full comparison.
 
-| Location | Contents |
-|---|---|
-| `scripts/run_benchmark.py` | Reproducible tuning and evaluation. |
-| `scripts/build_notebooks.py` | Rebuilds the three annotated notebooks. |
-| `scripts/summarize_spatial.py` | Compares test errors for known and unseen stations. |
-| `data/` | Per-model 2020 test predictions. Generated Parquet files are Git-ignored. |
-| `results/` | Tuning choices, PCA variance, baseline and model metrics, run manifest. |
+## Run
 
-Models: Decision Tree, Random Forest, AdaBoost, Gradient Boosting, XGBoost, LightGBM and CatBoost. Every model uses the same 70-feature input, target PM2.5 at `t+24`, training years 2015–18, validation year 2019 and test period January–June 2020. Persistence and a training-only station/month/hour seasonal median are baselines.
+Requires stage 2 outputs. From the repository root (about 1.5 h; AdaBoost and sklearn Gradient Boosting take most of it):
 
-Each model is evaluated **with and without PCA**. PCA and scaling sit inside the cross-validation pipeline and are refit within each training fold. A separate full-training PCA fit reports components and explained variance. Parallel `RandomizedSearchCV` uses 2017 and 2018 rolling folds with a 24-clock-hour embargo and two sampled parameter settings per model/branch on 8,000 training rows. This is a bounded first pass; the resulting settings are not claimed to be globally optimal. The chosen estimator refits on the full 2015–18 training split, then scores 2019 and 2020 without using either period for tuning.
-
-Regression metrics are MAE, RMSE, R², and MAE for the worst 5% and 1% of actual PM2.5. A `>90 µg/m³` threshold derives Poor alerts, reported with precision, recall, F1 and PR-AUC (continuous predicted PM2.5 as the score). This is one regression model with derived alerts; direct classifiers can be added in the next stage if that framing is chosen.
-
-## Retrospective result
-
-PCA retained 32 of 70 components, explaining 95.12% of variance in training features. Every tested tree/boosting family had higher 2020 PM2.5 MAE with PCA. XGBoost without PCA had the lowest test MAE, **22.04 µg/m³**, compared with **24.01** for correctly computed persistence and **38.98** for the seasonal median. Its derived Poor-alert F1 was **0.710** and PR-AUC was **0.768**. The full per-model metrics and tuning choices are in `results/benchmark_metrics.csv` and `results/tuning_results.csv`; no model is declared deployable.
-
-The test contains 14,731 rows from 33 stations unseen during training. `results/spatial_generalization.csv` separates their errors from known stations. Lower unseen-station MAE alone does not prove stronger spatial generalization because their pollution distribution differs.
-
-**Interpretation limit:** the input table still contains delayed ERA5 reanalysis, future-dependent QC and training-profile look-ahead. These are exploratory retrospective scores, not a defensible deployed forecast. Read stage 1's `REVIEW.md` before citing any metric.
-The 70-feature screen was fitted on all 2015–18 rows before the inner 2017/2018 tuning folds. Thus inner CV scores can be optimistic; the separate 2019 and 2020 evaluations did not participate in feature selection. A final nested experiment should repeat feature selection within each tuning fold after the source rebuild.
-
-Run from the repository root with Python 3.13 and `pandas`, `pyarrow`, `scikit-learn`, `scipy`, `xgboost`, `lightgbm`, `catboost`, `matplotlib`, `seaborn`, `nbformat`, and `nbclient`:
-
-```powershell
-python '3_ModelAnalysis/scripts/run_benchmark.py'
-python '3_ModelAnalysis/scripts/summarize_spatial.py'
-python '3_ModelAnalysis/scripts/build_notebooks.py'
+```bash
+python 3_ModelAnalysis/scripts/run_all.py
 ```
 
+| Script | Does |
+|---|---|
+| `scripts/bench.py` | Shared code: data, metrics, evaluation subsets, model factories, grids, PCA pipeline |
+| `scripts/01_baselines.py` | Persistence and seasonal-median baselines, as forecasts and as alert scores |
+| `scripts/02_pca.py` | PCA on training rows: explained variance, components for 95 %, loadings |
+| `scripts/03_tune.py` | Grid per family: fit on 2015–18, choose by MAE on 2019 → `results/best_params.json` |
+| `scripts/04_benchmark.py` | 7 families × {no PCA, PCA} × {regressor, classifier}; thresholds tuned on 2019; timings, sizes, predictions, models |
+| `scripts/05_scenarios.py` | Walk-forward (2018, 2019) and five leave-city-out folds, with persistence on the same rows |
+| `scripts/06_figures.py` | Comparison figures and summary tables |
+| `scripts/build_notebook.py` | Builds and executes the notebook |
 
+## Protocol
+
+* **Splits:** train = targets in 2015–18 (131,806 rows), validation = 2019 (106,271), test = Jan–Jun 2020 (61,900, used once).
+* **Hyper-parameters** are chosen on validation MAE, and **alert thresholds** on validation F1. Models are fitted on training rows only.
+* **PCA:** StandardScaler + PCA (95 % variance → 42 components), both fitted on training rows inside the pipeline.
+* **Metrics:**
+  * regression: MAE, RMSE, R², MAE on the top 5 % and top 1 % of hours, bias;
+  * alerts: precision, recall, F1, PR-AUC, and recall of Very Poor (> 120) and Severe (> 250) hours;
+  * subsets: known and new stations, and the 2020 pre-lockdown, lockdown and unlock phases.
+
+## Results (2020 test, no PCA)
+
+| Model | MAE | R² | Alert F1 (derived / direct) | PR-AUC (derived / direct) |
+|---|---|---|---|---|
+| Persistence | 23.52 | 0.49 | 0.677 | 0.718 |
+| Seasonal median | 39.45 | 0.09 | 0.549 | 0.591 |
+| Decision Tree | 22.78 | 0.57 | 0.691 / 0.699 | 0.741 / 0.744 |
+| Random Forest | **21.55** | 0.62 | 0.714 / 0.714 | 0.773 / 0.776 |
+| AdaBoost | 24.56 | 0.57 | 0.707 / 0.709 | 0.766 / 0.772 |
+| Gradient Boosting | 21.72 | 0.62 | 0.711 / 0.713 | 0.772 / 0.776 |
+| XGBoost | 22.40 | 0.61 | 0.708 / 0.713 | 0.768 / **0.782** |
+| LightGBM | 21.93 | 0.62 | **0.715** / 0.713 | 0.772 / 0.780 |
+| CatBoost | 22.31 | 0.61 | 0.710 / 0.713 | 0.770 / 0.780 |
+
+* **Forecast accuracy:** 6 of 7 families beat persistence. AdaBoost over-forecasts (bias about +10 µg/m³) and does not.
+* **PCA** keeps 95 % of the variance with 42 of 80 components, but makes every model worse (test MAE +0.2 to +2.7).
+* **Alerts:** every family beats persistence. Derived and direct alerts are within 0.008 F1 of each other; the direct classifier has a slightly
+  higher PR-AUC.
+* **Where the skill is:** about 10 % better than persistence at known stations and in pre-lockdown winter. Little or none at new stations and
+  during the lockdown.
+* **Main weakness:** forecasts are pulled towards the typical value. Clean hours are over-forecast, and the worst 1 % of hours are
+  under-forecast by about 160 µg/m³ on average.
+
+## Outputs
+
+| Path | Contents |
+|---|---|
+| `results/benchmark_metrics.csv` | Every model × PCA × framing × split × subset |
+| `results/baseline_metrics.csv`, `scenario_metrics.csv` | Baselines; walk-forward and leave-city-out folds |
+| `results/summary_*_test.csv`, `mae_by_subset_test.csv`, `skill_by_subset_test.csv` | Tables quoted in the notebook |
+| `results/tuning_results.csv`, `best_params.json` | Every tuned setting and the chosen one |
+| `results/efficiency.csv` | Fit time, prediction time per 1,000 rows, model size (input to analysis C) |
+| `results/pca_summary.json`, `pca_loadings.csv` | PCA variance and loadings |
+| `data/predictions/*.parquet` | Validation and test forecasts and probabilities for every model, PCA branch and baseline (git-ignored) |
+| `data/models/*.joblib` | Regressor + classifier + thresholds per family, no PCA, for the UI (git-ignored) |

@@ -1,0 +1,88 @@
+{
+  "ffill_hours": {
+    "pm25": 2,
+    "pm10": 2,
+    "no": 3,
+    "no2": 2,
+    "nox": 3,
+    "nh3": 9,
+    "co": 3,
+    "so2": 4,
+    "o3": 1,
+    "benzene": 6,
+    "toluene": 3
+  },
+  "order": {
+    "pm25": [
+      "neighbour",
+      "profile"
+    ],
+    "pm10": [
+      "neighbour",
+      "profile"
+    ],
+    "no": [
+      "profile",
+      "neighbour"
+    ],
+    "no2": [
+      "profile",
+      "neighbour"
+    ],
+    "nox": [
+      "profile",
+      "neighbour"
+    ],
+    "nh3": [
+      "profile",
+      "neighbour"
+    ],
+    "co": [
+      "profile",
+      "neighbour"
+    ],
+    "so2": [
+      "profile",
+      "neighbour"
+    ],
+    "o3": [
+      "profile",
+      "neighbour"
+    ],
+    "benzene": [
+      "profile",
+      "neighbour"
+    ],
+    "toluene": [
+      "profile",
+      "neighbour"
+    ]
+  },
+  "train_median": {
+    "pm25": 61.25,
+    "pm10": 139.75,
+    "no": 7.860000133514404,
+    "no2": 26.489999771118164,
+    "nox": 27.049999237060547,
+    "nh3": 25.899999618530273,
+    "co": 0.9900000095367432,
+    "so2": 7.659999847412109,
+    "o3": 24.170000076293945,
+    "benzene": 1.5700000524520874,
+    "toluene": 4.849999904632568
+  },
+  "n_gaps": {
+    "pm25": 3000,
+    "pm10": 3000,
+    "no": 3000,
+    "no2": 3000,
+    "nox": 3000,
+    "nh3": 3000,
+    "co": 3000,
+    "so2": 3000,
+    "o3": 3000,
+    "benzene": 2978,
+    "toluene": 2541
+  },
+  "eval_period": "2019 (validation year)"
+}

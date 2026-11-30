@@ -1,0 +1,40 @@
+{
+  "source": "CPCB station-level hourly data (Kaggle 'Air Quality Data in India 2015-2020')",
+  "raw_rows": 2589083,
+  "stations": 110,
+  "cities": 26,
+  "states": 21,
+  "first_timestamp": "2015-01-01 01:00:00",
+  "last_timestamp": "2020-07-01 00:00:00",
+  "timezone": "IST (Asia/Kolkata), hourly averages",
+  "sampling_interval_hours": 1.0,
+  "rows_with_non_hourly_spacing": 0,
+  "duplicate_station_hours": 0,
+  "non_round_timestamps": 0,
+  "grid_rows_after_completion": 2589083,
+  "raw_columns": [
+    "StationId",
+    "Datetime",
+    "PM2.5",
+    "PM10",
+    "NO",
+    "NO2",
+    "NOx",
+    "NH3",
+    "CO",
+    "SO2",
+    "O3",
+    "Benzene",
+    "Toluene",
+    "Xylene",
+    "AQI",
+    "AQI_Bucket"
+  ],
+  "dropped_columns": {
+    "AQI": "Target leakage: CPCB AQI is computed from the PM2.5 (and other) sub-indices of the same hour.",
+    "AQI_Bucket": "Target leakage: category derived from AQI.",
+    "Xylene": "78% missing and ~40% of the remaining readings are 0.0 placeholders."
+  },
+  "aqi_vs_same_hour_pm25_spearman": 0.777,
+  "qc_readings_removed": 1204497
+}

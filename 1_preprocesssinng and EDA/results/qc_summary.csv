@@ -1,0 +1,63 @@
+rule,pollutant,removed,valid_before,pct_of_valid
+R1 negative value,pm25,0,1941394,0.0
+R2 zero placeholder,pm25,0,1941394,0.0
+R1 negative value,pm10,0,1469831,0.0
+R2 zero placeholder,pm10,0,1469831,0.0
+R1 negative value,no,0,2035372,0.0
+R2 zero placeholder,no,0,2035372,0.0
+R1 negative value,no2,0,2060110,0.0
+R2 zero placeholder,no2,0,2060110,0.0
+R1 negative value,nox,0,2098275,0.0
+R2 zero placeholder,nox,117924,2098275,5.62
+R1 negative value,nh3,0,1352465,0.0
+R2 zero placeholder,nh3,0,1352465,0.0
+R1 negative value,co,0,2089781,0.0
+R2 zero placeholder,co,181502,2089781,8.6852
+R1 negative value,so2,0,1846346,0.0
+R2 zero placeholder,so2,0,1846346,0.0
+R1 negative value,o3,0,1863110,0.0
+R2 zero placeholder,o3,0,1863110,0.0
+R1 negative value,benzene,0,1727504,0.0
+R2 zero placeholder,benzene,392342,1727504,22.7115
+R1 negative value,toluene,0,1546717,0.0
+R2 zero placeholder,toluene,312987,1546717,20.2356
+R3a CO level/unit fault (30-day median > 5x network),co,36775,2089781,1.7598
+"R3b O3 analyser fault (night > afternoon and > 2x network, 30 days)",o3,64296,1863110,3.451
+R4 stuck sensor (>=12 h identical),pm25,3820,1941394,0.1968
+R4 stuck sensor (>=12 h identical),pm10,1650,1469831,0.1123
+R4 stuck sensor (>=12 h identical),no,2138,2035372,0.105
+R4 stuck sensor (>=12 h identical),no2,3919,2060110,0.1902
+R4 stuck sensor (>=12 h identical),nox,21629,2098275,1.0308
+R4 stuck sensor (>=12 h identical),nh3,2318,1352465,0.1714
+R4 stuck sensor (>=12 h identical),co,4838,2089781,0.2315
+R4 stuck sensor (>=12 h identical),so2,2379,1846346,0.1288
+R4 stuck sensor (>=12 h identical),o3,3218,1863110,0.1727
+R4 stuck sensor (>=12 h identical),benzene,25478,1727504,1.4748
+R4 stuck sensor (>=12 h identical),toluene,17356,1546717,1.1221
+R5 isolated spike (uncorroborated),pm25,986,1941394,0.0508
+info: spike candidates kept (corroborated or Diwali),pm25,2795,1941394,0.144
+R5 isolated spike (uncorroborated),pm10,242,1469831,0.0165
+info: spike candidates kept (corroborated or Diwali),pm10,1431,1469831,0.0974
+R5 isolated spike (uncorroborated),no,1009,2035372,0.0496
+info: spike candidates kept (corroborated or Diwali),no,20947,2035372,1.0291
+R5 isolated spike (uncorroborated),no2,870,2060110,0.0422
+info: spike candidates kept (corroborated or Diwali),no2,3851,2060110,0.1869
+R5 isolated spike (uncorroborated),nox,877,2098275,0.0418
+info: spike candidates kept (corroborated or Diwali),nox,9917,2098275,0.4726
+R5 isolated spike (uncorroborated),nh3,648,1352465,0.0479
+info: spike candidates kept (corroborated or Diwali),nh3,1388,1352465,0.1026
+R5 isolated spike (uncorroborated),co,526,2089781,0.0252
+info: spike candidates kept (corroborated or Diwali),co,967,2089781,0.0463
+R5 isolated spike (uncorroborated),so2,2422,1846346,0.1312
+info: spike candidates kept (corroborated or Diwali),so2,4342,1846346,0.2352
+R5 isolated spike (uncorroborated),o3,310,1863110,0.0166
+info: spike candidates kept (corroborated or Diwali),o3,7969,1863110,0.4277
+R5 isolated spike (uncorroborated),benzene,976,1727504,0.0565
+info: spike candidates kept (corroborated or Diwali),benzene,5690,1727504,0.3294
+R5 isolated spike (uncorroborated),toluene,629,1546717,0.0407
+info: spike candidates kept (corroborated or Diwali),toluene,6739,1546717,0.4357
+R6 saturation without build-up,pm25,303,1941394,0.0156
+info: saturated readings kept (sustained build-up),pm25,273,1941394,0.0141
+R6 saturation without build-up,pm10,130,1469831,0.0088
+info: saturated readings kept (sustained build-up),pm10,261,1469831,0.0178
+"info: PM2.5 > PM10 (kept, separate instruments)",pm25,8282,1941394,0.4266

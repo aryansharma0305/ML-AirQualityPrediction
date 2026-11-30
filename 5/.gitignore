@@ -3,3 +3,4 @@ support/report_build/*
 support/qa/*.png
 support/*.log
 __pycache__/
+artifacts/*.parquet

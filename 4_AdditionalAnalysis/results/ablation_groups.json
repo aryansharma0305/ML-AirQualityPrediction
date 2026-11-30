@@ -1,0 +1,13 @@
+{
+  "full (80)": 80,
+  "- Calendar": 70,
+  "- Fires": 75,
+  "- Meteorology": 59,
+  "- Missingness": 77,
+  "- Neighbour stations": 77,
+  "- Pollutant history": 44,
+  "- Station location": 78,
+  "top 40 only": 40,
+  "all 110 candidates": 110,
+  "+ target-hour weather": 86
+}

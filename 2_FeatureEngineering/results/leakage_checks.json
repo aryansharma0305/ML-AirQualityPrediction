@@ -1,0 +1,25 @@
+{
+  "truncation_cutoff": "2019-11-10 23:00:00",
+  "truncation_rows_compared": 1418928,
+  "truncation_rows_in_last_24h_before_cutoff": 2098,
+  "truncation_features_with_any_difference": [],
+  "truncation_passed": true,
+  "positive_controls_rows_flagged": {
+    "CONTROL_pm25_next_hour": 90,
+    "CONTROL_pm25_centred_5h": 178
+  },
+  "positive_controls_detected": true,
+  "max_abs_spearman_with_target": {
+    "pm25_ewm12h": 0.8107,
+    "pm25_t0": 0.8096,
+    "pm25_roll6h_mean": 0.8005,
+    "pm25_lag1h": 0.7981,
+    "pm25_roll24h_mean": 0.7943
+  },
+  "target_proxy_passed": true,
+  "forbidden_columns_in_features": [],
+  "forbidden_passed": true,
+  "future_timing_outside_calendar": [],
+  "timing_passed": true,
+  "all_passed": true
+}

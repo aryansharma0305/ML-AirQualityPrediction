@@ -1,0 +1,108 @@
+StationId,StationName,City,State,latitude,longitude,era5_file,first_issue,last_issue,hours,in_train
+AP001,"Secretariat, Amaravati - APPCB",Amaravati,Andhra Pradesh,16.513824,80.5142766,era5_16.50_80.50.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11130,True
+AP005,"GVM Corporation, Visakhapatnam - APPCB",Visakhapatnam,Andhra Pradesh,17.72,83.3,era5_17.75_83.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11444,True
+AS001,"Railway Colony, Guwahati - APCB",Guwahati,Assam,26.181742,91.78063,era5_26.25_91.75.csv,2019-02-24 12:00:00,2020-06-29 23:00:00,11372,False
+BR005,"DRM Office Danapur, Patna - BSPCB",Patna,Bihar,25.586562,85.043586,era5_25.50_85.00.csv,2020-03-05 16:00:00,2020-06-25 17:00:00,585,False
+BR006,"Govt. High School Shikarpur, Patna - BSPCB",Patna,Bihar,25.592539,85.227158,era5_25.50_85.25.csv,2020-03-10 21:00:00,2020-06-29 23:00:00,2340,False
+BR007,"IGSC Planetarium Complex, Patna - BSPCB",Patna,Bihar,25.610382,85.1321156,era5_25.50_85.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,10834,True
+BR008,"Muradpur, Patna - BSPCB",Patna,Bihar,25.619651,85.147382,era5_25.50_85.25.csv,2019-12-31 18:00:00,2020-06-29 23:00:00,4088,False
+BR009,"Rajbansi Nagar, Patna - BSPCB",Patna,Bihar,25.599486,85.113666,era5_25.50_85.00.csv,2019-12-31 18:00:00,2020-06-29 23:00:00,3987,False
+BR010,"Samanpura, Patna - BSPCB",Patna,Bihar,25.596727,85.085624,era5_25.50_85.00.csv,2019-12-31 18:00:00,2020-06-29 23:00:00,4135,False
+CH001,"Sector-25, Chandigarh - CPCC",Chandigarh,Chandigarh,30.751462,76.762879,era5_30.75_76.75.csv,2019-09-18 16:00:00,2020-06-29 23:00:00,6553,False
+DL001,"Alipur, Delhi - DPCC",Delhi,Delhi,28.815329,77.15301,era5_28.75_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12436,True
+DL002,"Anand Vihar, Delhi - DPCC",Delhi,Delhi,28.647622,77.315809,era5_28.75_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11656,True
+DL003,"Ashok Vihar, Delhi - DPCC",Delhi,Delhi,28.695381,77.181665,era5_28.75_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12870,True
+DL004,"Aya Nagar, Delhi - IMD",Delhi,Delhi,28.4706914,77.1099364,era5_28.50_77.00.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12188,True
+DL005,"Bawana, Delhi - DPCC",Delhi,Delhi,28.7762,77.051074,era5_28.75_77.00.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12592,True
+DL006,"Burari Crossing, Delhi - IMD",Delhi,Delhi,28.7256504,77.2011573,era5_28.75_77.25.csv,2018-12-31 00:00:00,2019-12-12 06:00:00,6600,True
+DL007,"CRRI Mathura Road, Delhi - IMD",Delhi,Delhi,28.5512005,77.2735737,era5_28.50_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12867,True
+DL008,"DTU, Delhi - CPCB",Delhi,Delhi,28.7500499,77.1112615,era5_28.75_77.00.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12451,True
+DL009,"Dr. Karni Singh Shooting Range, Delhi - DPCC",Delhi,Delhi,28.498571,77.26484,era5_28.50_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12662,True
+DL010,"Dwarka-Sector 8, Delhi - DPCC",Delhi,Delhi,28.5710274,77.0719006,era5_28.50_77.00.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12981,True
+DL012,"IGI Airport (T3), Delhi - IMD",Delhi,Delhi,28.5627763,77.1180053,era5_28.50_77.00.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12015,True
+DL013,"IHBAS, Dilshad Garden, Delhi - CPCB",Delhi,Delhi,28.6811736,77.3025234,era5_28.75_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12703,True
+DL014,"ITO, Delhi - CPCB",Delhi,Delhi,28.628624,77.24106,era5_28.75_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12152,True
+DL015,"Jahangirpuri, Delhi - DPCC",Delhi,Delhi,28.73282,77.170633,era5_28.75_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12849,True
+DL016,"Jawaharlal Nehru Stadium, Delhi - DPCC",Delhi,Delhi,28.58028,77.233829,era5_28.50_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12836,True
+DL017,"Lodhi Road, Delhi - IMD",Delhi,Delhi,28.588333,77.221667,era5_28.50_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11949,True
+DL018,"Major Dhyan Chand National Stadium, Delhi - DPCC",Delhi,Delhi,28.611281,77.237738,era5_28.50_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12913,True
+DL019,"Mandir Marg, Delhi - DPCC",Delhi,Delhi,28.636429,77.201067,era5_28.75_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12412,True
+DL020,"Mundka, Delhi - DPCC",Delhi,Delhi,28.684678,77.076574,era5_28.75_77.00.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12637,True
+DL021,"NSIT Dwarka, Delhi - CPCB",Delhi,Delhi,28.60909,77.0325413,era5_28.50_77.00.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12946,True
+DL022,"Najafgarh, Delhi - DPCC",Delhi,Delhi,28.570173,76.933762,era5_28.50_77.00.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12132,True
+DL023,"Narela, Delhi - DPCC",Delhi,Delhi,28.822836,77.101981,era5_28.75_77.00.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12535,True
+DL024,"Nehru Nagar, Delhi - DPCC",Delhi,Delhi,28.56789,77.250515,era5_28.50_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,13029,True
+DL025,"North Campus, DU, Delhi - IMD",Delhi,Delhi,28.689924,77.214261,era5_28.75_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11669,True
+DL026,"Okhla Phase-2, Delhi - DPCC",Delhi,Delhi,28.530785,77.271255,era5_28.50_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12836,True
+DL027,"Patparganj, Delhi - DPCC",Delhi,Delhi,28.623763,77.287209,era5_28.50_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12863,True
+DL028,"Punjabi Bagh, Delhi - DPCC",Delhi,Delhi,28.674045,77.131023,era5_28.75_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12559,True
+DL029,"Pusa, Delhi - DPCC",Delhi,Delhi,28.63611,77.173332,era5_28.75_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12098,True
+DL030,"Pusa, Delhi - IMD",Delhi,Delhi,28.63611,77.173332,era5_28.75_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11554,True
+DL031,"R K Puram, Delhi - DPCC",Delhi,Delhi,28.563262,77.186937,era5_28.50_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11214,True
+DL032,"Rohini, Delhi - DPCC",Delhi,Delhi,28.732528,77.11992,era5_28.75_77.00.csv,2018-12-31 00:00:00,2020-06-25 16:00:00,12783,True
+DL033,"Shadipur, Delhi - CPCB",Delhi,Delhi,28.6514781,77.1473105,era5_28.75_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12626,True
+DL034,"Sirifort, Delhi - CPCB",Delhi,Delhi,28.5504249,77.2159377,era5_28.50_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12649,True
+DL035,"Sonia Vihar, Delhi - DPCC",Delhi,Delhi,28.710508,77.249485,era5_28.75_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12744,True
+DL036,"Sri Aurobindo Marg, Delhi - DPCC",Delhi,Delhi,28.531346,77.190156,era5_28.50_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12931,True
+DL037,"Vivek Vihar, Delhi - DPCC",Delhi,Delhi,28.672342,77.31526,era5_28.75_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12801,True
+DL038,"Wazirpur, Delhi - DPCC",Delhi,Delhi,28.699793,77.165453,era5_28.75_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12780,True
+GJ001,"Maninagar, Ahmedabad - GPCB",Ahmedabad,Gujarat,23.002657,72.591912,era5_23.00_72.50.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12145,True
+HR011,"NISE Gwal Pahari, Gurugram - IMD",Gurugram,Haryana,28.426243,77.160376,era5_28.50_77.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11752,True
+HR012,"Sector-51, Gurugram - HSPCB",Gurugram,Haryana,28.4227,77.0667,era5_28.50_77.00.csv,2020-03-12 16:00:00,2020-06-29 23:00:00,2537,False
+HR013,"Teri Gram, Gurugram - HSPCB",Gurugram,Haryana,28.4275,77.1465,era5_28.50_77.25.csv,2020-03-12 16:00:00,2020-06-29 23:00:00,2567,False
+HR014,"Vikas Sadan, Gurugram - HSPCB",Gurugram,Haryana,28.4501238,77.0263051,era5_28.50_77.00.csv,2018-12-31 01:00:00,2020-06-29 23:00:00,12041,True
+JH001,"Tata Stadium, Jorapokhar - JSPCB",Jorapokhar,Jharkhand,23.707909,86.41467,era5_23.75_86.50.csv,2019-01-08 16:00:00,2020-06-01 00:00:00,7574,False
+KA002,"BTM Layout, Bengaluru - CPCB",Bengaluru,Karnataka,12.9135218,77.5950804,era5_13.00_77.50.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12273,True
+KA003,"BWSSB Kadabesanahalli, Bengaluru - CPCB",Bengaluru,Karnataka,12.9474233,77.6973079,era5_13.00_77.75.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,10600,True
+KA004,"Bapuji Nagar, Bengaluru - KSPCB",Bengaluru,Karnataka,12.951913,77.539784,era5_13.00_77.50.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11076,True
+KA006,"Hebbal, Bengaluru - KSPCB",Bengaluru,Karnataka,13.029152,77.585901,era5_13.00_77.50.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12250,True
+KA007,"Hombegowda Nagar, Bengaluru - KSPCB",Bengaluru,Karnataka,12.938539,77.5901,era5_13.00_77.50.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11346,True
+KA008,"Jayanagar 5th Block, Bengaluru - KSPCB",Bengaluru,Karnataka,12.920984,77.584908,era5_13.00_77.50.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11329,True
+KA009,"Peenya, Bengaluru - CPCB",Bengaluru,Karnataka,13.0270199,77.494094,era5_13.00_77.50.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11950,True
+KA011,"Silk Board, Bengaluru - KSPCB",Bengaluru,Karnataka,12.9159792,77.623947,era5_13.00_77.50.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11786,True
+KL002,"Kacheripady, Ernakulam - Kerala PCB",Ernakulam,Kerala,9.9859094,76.2834722,era5_10.00_76.25.csv,2020-01-29 13:00:00,2020-06-29 23:00:00,3279,False
+KL004,"Vyttila, Kochi - Kerala PCB",Kochi,Kerala,9.9636706,76.3181282,era5_10.00_76.25.csv,2020-01-29 11:00:00,2020-06-29 23:00:00,3474,False
+KL007,"Kariavattom, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala,8.5637,76.8865,era5_8.50_77.00.csv,2020-02-20 17:00:00,2020-06-29 17:00:00,2708,False
+KL008,"Plammoodu, Thiruvananthapuram - Kerala PCB",Thiruvananthapuram,Kerala,8.5149093,76.9435879,era5_8.50_77.00.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,10732,True
+MH005,"Bandra, Mumbai - MPCB",Mumbai,Maharashtra,19.0583358,72.8302669,era5_19.00_72.75.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,10656,True
+MH006,"Borivali East, Mumbai - MPCB",Mumbai,Maharashtra,19.2243333,72.8658113,era5_19.25_72.75.csv,2019-06-19 12:00:00,2020-04-08 14:00:00,6794,False
+MH007,"Chhatrapati Shivaji Intl. Airport (T2), Mumbai - MPCB",Mumbai,Maharashtra,19.1029283,72.8665816,era5_19.00_72.75.csv,2019-06-11 10:00:00,2020-06-29 23:00:00,7939,False
+MH008,"Colaba, Mumbai - MPCB",Mumbai,Maharashtra,18.91,72.82,era5_19.00_72.75.csv,2019-07-01 12:00:00,2020-06-29 00:00:00,8021,False
+MH009,"Kurla, Mumbai - MPCB",Mumbai,Maharashtra,19.0863,72.8888,era5_19.00_73.00.csv,2019-06-13 16:00:00,2020-06-29 23:00:00,8245,False
+MH010,"Powai, Mumbai - MPCB",Mumbai,Maharashtra,19.1375,72.915056,era5_19.25_73.00.csv,2019-06-11 11:00:00,2020-06-29 23:00:00,8982,False
+MH011,"Sion, Mumbai - MPCB",Mumbai,Maharashtra,19.047,72.8746,era5_19.00_72.75.csv,2019-06-27 14:00:00,2020-06-29 23:00:00,8213,False
+MH012,"Vasai West, Mumbai - MPCB",Mumbai,Maharashtra,19.385748,72.829894,era5_19.50_72.75.csv,2019-06-10 15:00:00,2020-06-29 23:00:00,6327,False
+MH013,"Vile Parle West, Mumbai - MPCB",Mumbai,Maharashtra,19.103908,72.840301,era5_19.00_72.75.csv,2019-06-10 16:00:00,2020-06-28 23:00:00,6939,False
+MH014,"Worli, Mumbai - MPCB",Mumbai,Maharashtra,18.9936162,72.8128113,era5_19.00_72.75.csv,2019-06-18 10:00:00,2020-06-29 23:00:00,8636,False
+ML001,"Lumpyngngad, Shillong - Meghalaya PCB",Shillong,Meghalaya,25.5586,91.8985,era5_25.50_92.00.csv,2019-09-03 15:00:00,2020-06-29 23:00:00,4531,False
+MP001,"T T Nagar, Bhopal - MPPCB",Bhopal,Madhya Pradesh,23.233584,77.400574,era5_23.25_77.50.csv,2019-09-24 10:00:00,2020-06-29 23:00:00,6375,False
+MZ001,"Sikulpuikawn, Aizawl - Mizoram PCB",Aizawl,Mizoram,23.7176342,92.7192841,era5_23.75_92.75.csv,2020-03-18 09:00:00,2020-06-29 23:00:00,1942,False
+OD001,"GM Office, Brajrajnagar - OSPCB",Brajrajnagar,Odisha,21.8004996,83.8396977,era5_21.75_83.75.csv,2018-12-31 00:00:00,2020-06-25 23:00:00,9390,True
+OD002,"Talcher Coalfields,Talcher - OSPCB",Talcher,Odisha,20.9360711,85.1707021,era5_21.00_85.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,9411,True
+PB001,"Golden Temple, Amritsar - PPCB",Amritsar,Punjab,31.62,74.876512,era5_31.50_75.00.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12253,True
+RJ004,"Adarsh Nagar, Jaipur - RSPCB",Jaipur,Rajasthan,26.902909,75.836858,era5_27.00_75.75.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12873,True
+RJ005,"Police Commissionerate, Jaipur - RSPCB",Jaipur,Rajasthan,26.9164092,75.7994901,era5_27.00_75.75.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12182,True
+RJ006,"Shastri Nagar, Jaipur - RSPCB",Jaipur,Rajasthan,26.9502929,75.730943,era5_27.00_75.75.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12681,True
+TG001,"Bollaram Industrial Area, Hyderabad - TSPCB",Hyderabad,Telangana,17.518,78.383,era5_17.50_78.50.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11918,True
+TG002,"Central University, Hyderabad - TSPCB",Hyderabad,Telangana,17.460103,78.334361,era5_17.50_78.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12402,True
+TG003,"ICRISAT Patancheru, Hyderabad - TSPCB",Hyderabad,Telangana,17.496315,78.2677697,era5_17.50_78.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12491,True
+TG004,"IDA Pashamylaram, Hyderabad - TSPCB",Hyderabad,Telangana,17.5316895,78.218939,era5_17.50_78.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11476,True
+TG005,"Sanathnagar, Hyderabad - TSPCB",Hyderabad,Telangana,17.4559458,78.4332152,era5_17.50_78.50.csv,2018-12-31 02:00:00,2020-06-29 23:00:00,11249,True
+TG006,"Zoo Park, Hyderabad - TSPCB",Hyderabad,Telangana,17.349694,78.451437,era5_17.25_78.50.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,10782,True
+TN001,"Alandur Bus Depot, Chennai - CPCB",Chennai,Tamil Nadu,13.0042558,80.2014525,era5_13.00_80.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12223,True
+TN002,"Manali Village, Chennai - TNPCB",Chennai,Tamil Nadu,13.1662,80.2584,era5_13.25_80.25.csv,2019-07-18 11:00:00,2020-06-29 23:00:00,6923,False
+TN003,"Manali, Chennai - CPCB",Chennai,Tamil Nadu,13.164544,80.26285,era5_13.25_80.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11033,True
+TN004,"Velachery Res. Area, Chennai - CPCB",Chennai,Tamil Nadu,13.0052189,80.2398125,era5_13.00_80.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12520,True
+TN005,"SIDCO Kurichi, Coimbatore - TNPCB",Coimbatore,Tamil Nadu,10.942451,76.978996,era5_11.00_77.00.csv,2019-06-19 12:00:00,2020-06-29 15:00:00,7297,False
+UP012,"Central School, Lucknow - CPCB",Lucknow,Uttar Pradesh,26.90515,80.9479913,era5_27.00_81.00.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12519,True
+UP013,"Gomti Nagar, Lucknow - UPPCB",Lucknow,Uttar Pradesh,26.86812,81.005119,era5_26.75_81.00.csv,2019-08-28 16:00:00,2020-06-29 22:00:00,6426,False
+UP014,"Lalbagh, Lucknow - CPCB",Lucknow,Uttar Pradesh,26.8458805,80.9365541,era5_26.75_81.00.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12708,True
+UP015,"Nishant Ganj, Lucknow - UPPCB",Lucknow,Uttar Pradesh,26.8633086,80.962631,era5_26.75_81.00.csv,2018-12-31 00:00:00,2019-08-20 14:00:00,4558,True
+UP016,"Talkatora District Industries Center, Lucknow - CPCB",Lucknow,Uttar Pradesh,26.83399722,80.8917361,era5_26.75_81.00.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12803,True
+WB007,"Ballygunge, Kolkata - WBPCB",Kolkata,West Bengal,22.5367507,88.3638022,era5_22.50_88.25.csv,2019-09-06 11:00:00,2020-06-29 23:00:00,6650,False
+WB008,"Bidhannagar, Kolkata - WBPCB",Kolkata,West Bengal,22.58157048,88.41002457,era5_22.50_88.50.csv,2019-08-28 16:00:00,2020-06-29 23:00:00,6732,False
+WB009,"Fort William, Kolkata - WBPCB",Kolkata,West Bengal,22.55664,88.342674,era5_22.50_88.25.csv,2019-06-07 13:00:00,2020-06-29 23:00:00,9052,False
+WB010,"Jadavpur, Kolkata - WBPCB",Kolkata,West Bengal,22.49929,88.36917,era5_22.50_88.25.csv,2019-06-10 11:00:00,2020-06-29 23:00:00,8840,False
+WB011,"Rabindra Bharati University, Kolkata - WBPCB",Kolkata,West Bengal,22.627847,88.380669,era5_22.75_88.50.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,11339,True
+WB012,"Rabindra Sarobar, Kolkata - WBPCB",Kolkata,West Bengal,22.51106,88.35142,era5_22.50_88.25.csv,2019-08-13 11:00:00,2020-06-29 23:00:00,6655,False
+WB013,"Victoria, Kolkata - WBPCB",Kolkata,West Bengal,22.5448082,88.3403691,era5_22.50_88.25.csv,2018-12-31 00:00:00,2020-06-29 23:00:00,12438,True

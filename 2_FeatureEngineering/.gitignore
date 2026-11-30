@@ -1,2 +1,2 @@
 data/*.parquet
-!data/final_dataset_metadata.parquet
+scripts/__pycache__/

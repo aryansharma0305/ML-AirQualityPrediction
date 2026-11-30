@@ -1,0 +1,111 @@
+feature,group,source,timing,description
+pm25_t0,pollutant_now,CPCB,t,"PM2.5 at t (µg/m³, causally gap-filled)"
+pm10_t0,pollutant_now,CPCB,t,"PM10 at t (µg/m³, causally gap-filled)"
+no_t0,pollutant_now,CPCB,t,"NO at t (µg/m³, causally gap-filled)"
+no2_t0,pollutant_now,CPCB,t,"NO2 at t (µg/m³, causally gap-filled)"
+nox_t0,pollutant_now,CPCB,t,"NOx at t (µg/m³, causally gap-filled)"
+nh3_t0,pollutant_now,CPCB,t,"NH3 at t (µg/m³, causally gap-filled)"
+co_t0,pollutant_now,CPCB,t,"CO at t (mg/m³, causally gap-filled)"
+so2_t0,pollutant_now,CPCB,t,"SO2 at t (µg/m³, causally gap-filled)"
+o3_t0,pollutant_now,CPCB,t,"O3 at t (µg/m³, causally gap-filled)"
+benzene_t0,pollutant_now,CPCB,t,"Benzene at t (µg/m³, causally gap-filled)"
+toluene_t0,pollutant_now,CPCB,t,"Toluene at t (µg/m³, causally gap-filled)"
+pm25_lag1h,pollutant_lag,CPCB,t-1h,PM2.5 1 h before t
+pm25_lag2h,pollutant_lag,CPCB,t-2h,PM2.5 2 h before t
+pm25_lag3h,pollutant_lag,CPCB,t-3h,PM2.5 3 h before t
+pm25_lag6h,pollutant_lag,CPCB,t-6h,PM2.5 6 h before t
+pm25_lag12h,pollutant_lag,CPCB,t-12h,PM2.5 12 h before t
+pm25_lag24h,pollutant_lag,CPCB,t-24h,PM2.5 24 h before t
+pm25_lag48h,pollutant_lag,CPCB,t-48h,PM2.5 48 h before t
+pm25_lag72h,pollutant_lag,CPCB,t-72h,PM2.5 72 h before t
+pm25_lag168h,pollutant_lag,CPCB,t-168h,PM2.5 168 h before t
+pm10_lag1h,pollutant_lag,CPCB,t-1h,PM10 1 h before t
+pm10_lag24h,pollutant_lag,CPCB,t-24h,PM10 24 h before t
+no2_lag24h,pollutant_lag,CPCB,t-24h,NO2 24 h before t
+co_lag24h,pollutant_lag,CPCB,t-24h,CO 24 h before t
+o3_lag24h,pollutant_lag,CPCB,t-24h,O3 24 h before t
+pm25_roll6h_mean,pollutant_rolling,CPCB,"(t-6h, t]",mean of PM2.5 over the 6 h ending at t
+pm25_roll6h_max,pollutant_rolling,CPCB,"(t-6h, t]",max of PM2.5 over the 6 h ending at t
+pm25_roll6h_min,pollutant_rolling,CPCB,"(t-6h, t]",min of PM2.5 over the 6 h ending at t
+pm25_roll6h_std,pollutant_rolling,CPCB,"(t-6h, t]",std of PM2.5 over the 6 h ending at t
+pm25_roll24h_mean,pollutant_rolling,CPCB,"(t-24h, t]",mean of PM2.5 over the 24 h ending at t
+pm25_roll24h_max,pollutant_rolling,CPCB,"(t-24h, t]",max of PM2.5 over the 24 h ending at t
+pm25_roll24h_min,pollutant_rolling,CPCB,"(t-24h, t]",min of PM2.5 over the 24 h ending at t
+pm25_roll24h_std,pollutant_rolling,CPCB,"(t-24h, t]",std of PM2.5 over the 24 h ending at t
+pm25_roll72h_mean,pollutant_rolling,CPCB,"(t-72h, t]",mean of PM2.5 over the 72 h ending at t
+pm25_roll72h_max,pollutant_rolling,CPCB,"(t-72h, t]",max of PM2.5 over the 72 h ending at t
+pm25_roll72h_min,pollutant_rolling,CPCB,"(t-72h, t]",min of PM2.5 over the 72 h ending at t
+pm25_roll72h_std,pollutant_rolling,CPCB,"(t-72h, t]",std of PM2.5 over the 72 h ending at t
+pm25_roll168h_mean,pollutant_rolling,CPCB,"(t-168h, t]",mean PM2.5 over the week ending at t
+pm10_roll24h_mean,pollutant_rolling,CPCB,"(t-24h, t]",mean PM10 over 24 h
+pm10_roll72h_mean,pollutant_rolling,CPCB,"(t-72h, t]",mean PM10 over 72 h
+no2_roll24h_mean,pollutant_rolling,CPCB,"(t-24h, t]",mean NO2 over 24 h
+co_roll24h_mean,pollutant_rolling,CPCB,"(t-24h, t]",mean CO over 24 h
+o3_roll24h_max,pollutant_rolling,CPCB,"(t-24h, t]",daily O3 peak (max over 24 h)
+pm25_delta_1h,pollutant_trend,CPCB,"t, t-1h",PM2.5 change over the last hour
+pm25_delta_24h,pollutant_trend,CPCB,"t, t-24h",PM2.5 change vs the same hour yesterday
+pm25_ewm12h,pollutant_trend,CPCB,<= t,exponentially weighted PM2.5 (span 12 h)
+pm25_anomaly_7d,pollutant_trend,CPCB,"(t-168h, t]",PM2.5 now minus its 7-day mean
+pm25_pm10_ratio,pollutant_trend,CPCB,t,PM2.5/PM10 (combustion vs dust signature)
+city_pm25_t0,neighbour,CPCB,t,mean PM2.5 of other same-city stations at t (own value if none)
+city_pm25_roll24h,neighbour,CPCB,"(t-24h, t]",24 h mean of the same-city signal (own 24 h mean if none)
+city_n_reporting,neighbour,CPCB,t,number of other same-city stations reporting PM2.5 at t
+nearest_pm25_t0,neighbour,CPCB,t,PM2.5 at the nearest other station at t (city mean / own value if missing)
+nearest_station_km,neighbour,metadata,static,distance to the nearest other station (km)
+is_missing_pm25_t0,missingness,CPCB,t,1 if PM2.5 was not measured at t
+is_missing_pm10_t0,missingness,CPCB,t,1 if PM10 was not measured at t
+is_missing_no_t0,missingness,CPCB,t,1 if NO was not measured at t
+is_missing_no2_t0,missingness,CPCB,t,1 if NO2 was not measured at t
+is_missing_nox_t0,missingness,CPCB,t,1 if NOx was not measured at t
+is_missing_nh3_t0,missingness,CPCB,t,1 if NH3 was not measured at t
+is_missing_co_t0,missingness,CPCB,t,1 if CO was not measured at t
+is_missing_so2_t0,missingness,CPCB,t,1 if SO2 was not measured at t
+is_missing_o3_t0,missingness,CPCB,t,1 if O3 was not measured at t
+is_missing_benzene_t0,missingness,CPCB,t,1 if Benzene was not measured at t
+is_missing_toluene_t0,missingness,CPCB,t,1 if Toluene was not measured at t
+pm25_valid_hours_24h,missingness,CPCB,"(t-24h, t]",valid PM2.5 readings in the last 24 h
+hours_since_pm25,missingness,CPCB,<= t,hours since the last valid PM2.5 reading (cap 720)
+pm10_reported_frac_30d,missingness,CPCB,"(t-720h, t]",share of the last 30 days with a PM10 reading (0 = no PM10 sensor)
+met_t2m,meteorology,ERA5,<= t,2 m temperature (°C)
+met_d2m,meteorology,ERA5,<= t,2 m dew point (°C)
+met_sp,meteorology,ERA5,<= t,surface pressure (hPa)
+met_precip,meteorology,ERA5,<= t,precipitation in the hour (mm)
+met_ws,meteorology,ERA5,<= t,10 m wind speed (m/s)
+met_blh,meteorology,ERA5,<= t,boundary-layer height (m)
+met_cloud,meteorology,ERA5,<= t,cloud cover (%)
+met_ssrd,meteorology,ERA5,<= t,surface solar radiation (W/m²)
+met_rh,meteorology,ERA5,<= t,relative humidity (%)
+met_u,meteorology,ERA5,<= t,zonal wind (m/s)
+met_v,meteorology,ERA5,<= t,meridional wind (m/s)
+met_vent,meteorology,ERA5,<= t,ventilation index BLH x wind speed (m²/s)
+met_blh_24h_mean,meteorology,ERA5,<= t,mean BLH over 24 h
+met_blh_24h_min,meteorology,ERA5,<= t,minimum BLH over 24 h (night inversion)
+met_vent_24h_mean,meteorology,ERA5,<= t,mean ventilation index over 24 h
+met_ws_24h_mean,meteorology,ERA5,<= t,mean wind speed over 24 h
+met_precip_24h_sum,meteorology,ERA5,<= t,rain over 24 h (mm)
+met_rh_24h_mean,meteorology,ERA5,<= t,mean humidity over 24 h
+met_t2m_24h_range,meteorology,ERA5,<= t,temperature range over 24 h (inversion proxy)
+met_t2m_delta_24h,meteorology,ERA5,<= t,temperature change vs 24 h earlier
+met_sp_delta_24h,meteorology,ERA5,<= t,pressure change vs 24 h earlier (synoptic shift)
+met_stagnation_hours_24h,meteorology,ERA5,<= t,hours in last 24 with ventilation index < 2000 m²/s
+fire_count_100km_24h,fire,NASA FIRMS,"detected + 3 h <= t, last 24 h","fires within 100 km, last 24 h"
+fire_count_300km_24h,fire,NASA FIRMS,"detected + 3 h <= t, last 24 h","fires within 300 km, last 24 h"
+fire_count_300km_72h,fire,NASA FIRMS,"detected + 3 h <= t, last 72 h","fires within 300 km, last 72 h"
+fire_count_300km_168h,fire,NASA FIRMS,"detected + 3 h <= t, last 168 h","fires within 300 km, last 7 days"
+fire_frp_300km_24h,fire,NASA FIRMS,"detected + 3 h <= t, last 24 h","summed fire radiative power within 300 km, 24 h (MW)"
+fire_upwind_300km_24h,fire,NASA FIRMS,"detected + 3 h <= t, last 24 h","fires within 300 km weighted by how upwind they are, 24 h"
+hour_sin,calendar,calendar,t+24h,hour of the target hour (sine)
+hour_cos,calendar,calendar,t+24h,hour of the target hour (cosine)
+dow_sin,calendar,calendar,t+24h,dow of the target hour (sine)
+dow_cos,calendar,calendar,t+24h,dow of the target hour (cosine)
+month_sin,calendar,calendar,t+24h,month of the target hour (sine)
+month_cos,calendar,calendar,t+24h,month of the target hour (cosine)
+doy_sin,calendar,calendar,t+24h,doy of the target hour (sine)
+doy_cos,calendar,calendar,t+24h,doy of the target hour (cosine)
+is_weekend,calendar,calendar,t+24h,target hour on Saturday/Sunday
+is_public_holiday,calendar,calendar,t+24h,target day is a public holiday
+is_diwali,calendar,calendar,t+24h,target day is Diwali
+diwali_window,calendar,calendar,t+24h,target day within ±3 days of Diwali
+days_from_diwali,calendar,calendar,t+24h,days from Diwali (clipped to ±60)
+latitude,station,metadata,static,station latitude
+longitude,station,metadata,static,station longitude

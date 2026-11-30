@@ -1,0 +1,56 @@
+{
+  "usable_rows": 1922563,
+  "sample_rows": 299977,
+  "sampling": "proportional, stratified by station x target year x month",
+  "sampling_fraction": 0.15604,
+  "seed": 42,
+  "candidate_features": 110,
+  "features_by_group": {
+    "calendar": 13,
+    "fire": 6,
+    "meteorology": 22,
+    "missingness": 14,
+    "neighbour": 5,
+    "pollutant_lag": 14,
+    "pollutant_now": 11,
+    "pollutant_rolling": 18,
+    "pollutant_trend": 5,
+    "station": 2
+  },
+  "full_vs_sample": {
+    "full": {
+      "rows": 1922563.0,
+      "stations": 107.0,
+      "poor_rate": 0.275,
+      "pm25_mean": 80.3722,
+      "pm25_p99": 427.0
+    },
+    "sample": {
+      "rows": 299977.0,
+      "stations": 107.0,
+      "poor_rate": 0.2744,
+      "pm25_mean": 80.4231,
+      "pm25_p99": 425.3632
+    }
+  },
+  "max_composition_gap_pp": 0.0044,
+  "non_feature_columns": [
+    "City",
+    "State",
+    "StationId",
+    "abl_tgt_blh",
+    "abl_tgt_precip",
+    "abl_tgt_rh",
+    "abl_tgt_t2m",
+    "abl_tgt_vent",
+    "abl_tgt_ws",
+    "covid_phase",
+    "datetime",
+    "is_lockdown",
+    "split",
+    "station_in_train",
+    "target_datetime",
+    "target_pm25_t24",
+    "target_poor_t24"
+  ]
+}

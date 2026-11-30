@@ -1,0 +1,4 @@
+split,rows,stations,poor_rate,very_poor_rate,severe_rate,median_pm25
+train,844734,74,0.3297,0.2383,0.0665,61.07
+val,681091,96,0.2663,0.181,0.0489,51.0
+test,396738,105,0.1732,0.1021,0.0159,40.0

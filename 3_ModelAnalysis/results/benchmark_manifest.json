@@ -1,0 +1,11 @@
+{
+  "train_rows": 131806,
+  "val_rows": 106271,
+  "test_rows": 61900,
+  "features": 80,
+  "target": "target_pm25_t24",
+  "label": "target_pm25_t24 > 90",
+  "pca": "StandardScaler + PCA(95% variance) fitted on train inside each pipeline",
+  "thresholds": "F1-optimal on validation (2019), applied unchanged to test",
+  "tuning": "regression grid fit on train, scored on val; best setting reused for the classifier and PCA branches"
+}

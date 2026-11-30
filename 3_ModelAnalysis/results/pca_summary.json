@@ -1,0 +1,88 @@
+{
+  "fit_rows": 131806,
+  "fit_split": "train (targets 2015-2018)",
+  "n_features": 80,
+  "standardised": true,
+  "components_for_variance": {
+    "0.8": 21,
+    "0.9": 32,
+    "0.95": 42,
+    "0.99": 59
+  },
+  "n_components_used": 42,
+  "variance_used": 0.9510065913200378,
+  "explained_variance_ratio_first_20": [
+    0.30191001296043396,
+    0.06837999820709229,
+    0.048659998923540115,
+    0.04027000069618225,
+    0.037620000541210175,
+    0.03334999829530716,
+    0.029500000178813934,
+    0.024129999801516533,
+    0.02249000035226345,
+    0.021700000390410423,
+    0.019579999148845673,
+    0.01868000067770481,
+    0.017740000039339066,
+    0.017489999532699585,
+    0.016659999266266823,
+    0.016380000859498978,
+    0.014360000379383564,
+    0.013659999705851078,
+    0.013100000098347664,
+    0.012880000285804272
+  ],
+  "top_loadings": {
+    "PC1": [
+      "pm25_ewm12h",
+      "pm25_roll24h_mean",
+      "pm25_roll72h_mean",
+      "pm25_roll168h_mean",
+      "city_pm25_roll24h",
+      "pm25_roll6h_min",
+      "pm25_lag1h",
+      "pm25_lag2h"
+    ],
+    "PC2": [
+      "met_rh",
+      "met_rh_24h_mean",
+      "met_blh",
+      "met_vent",
+      "met_ssrd",
+      "met_blh_24h_mean",
+      "month_sin",
+      "met_t2m"
+    ],
+    "PC3": [
+      "met_blh_24h_min",
+      "met_ws_24h_mean",
+      "met_stagnation_hours_24h",
+      "met_ws",
+      "met_t2m_24h_range",
+      "met_vent",
+      "met_rh_24h_mean",
+      "met_cloud"
+    ],
+    "PC4": [
+      "fire_count_300km_24h",
+      "fire_count_300km_72h",
+      "fire_count_300km_168h",
+      "fire_upwind_300km_24h",
+      "met_ssrd",
+      "pm25_pm10_ratio",
+      "month_cos",
+      "doy_cos"
+    ],
+    "PC5": [
+      "doy_sin",
+      "month_sin",
+      "met_ssrd",
+      "hour_cos",
+      "met_blh",
+      "met_rh_24h_mean",
+      "fire_count_300km_24h",
+      "met_blh_24h_mean"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "spike_margin": {
+    "pm25": 239.0,
+    "pm10": 383.75,
+    "no": 147.2285919189453,
+    "no2": 91.07499694824219,
+    "nox": 171.47500610351562,
+    "nh3": 81.77310180664062,
+    "co": 12.75,
+    "so2": 42.39500045776367,
+    "o3": 130.6678009033203,
+    "benzene": 15.5600004196167,
+    "toluene": 88.5250015258789
+  },
+  "QC": {
+    "fault_ratio": 5.0,
+    "o3_level_ratio": 2.0,
+    "stuck_hours": 12,
+    "spike_ratio": 4.0,
+    "spike_margin_q": 0.99,
+    "corroborate_ratio": 2.0,
+    "saturation": 999.0,
+    "saturation_context": 150.0
+  }
+}

@@ -1,0 +1,111 @@
+feature,group,source,timing,description,perm_importance_mae,perm_importance_std,importance_rank,abs_spearman_target_train,redundant_with,protected,selected,leakage_verdict
+pm25_t0,pollutant_now,CPCB,t,"PM2.5 at t (µg/m³, causally gap-filled)",7.045163739836897,0.054755186285336814,1.0,0.8092,,True,True,safe
+pm10_t0,pollutant_now,CPCB,t,"PM10 at t (µg/m³, causally gap-filled)",0.05288929092763439,0.010494007943024011,48.0,0.6125,,False,True,safe
+no_t0,pollutant_now,CPCB,t,"NO at t (µg/m³, causally gap-filled)",-0.008600483937216316,0.005789556707445214,98.0,0.3786,,False,False,safe
+no2_t0,pollutant_now,CPCB,t,"NO2 at t (µg/m³, causally gap-filled)",0.027163059731677208,0.0048386229125999365,60.0,0.3808,,False,True,safe
+nox_t0,pollutant_now,CPCB,t,"NOx at t (µg/m³, causally gap-filled)",-0.010938234494286547,0.005604786856315925,102.0,0.4315,,False,False,safe
+nh3_t0,pollutant_now,CPCB,t,"NH3 at t (µg/m³, causally gap-filled)",-0.008734178243315682,0.008030870682708207,99.0,0.3599,,False,False,safe
+co_t0,pollutant_now,CPCB,t,"CO at t (mg/m³, causally gap-filled)",-0.011033137225402593,0.003537578316960809,103.0,0.3432,,False,False,safe
+so2_t0,pollutant_now,CPCB,t,"SO2 at t (µg/m³, causally gap-filled)",-0.0009090723317643304,0.0016372341378938747,87.0,0.3132,,False,False,safe
+o3_t0,pollutant_now,CPCB,t,"O3 at t (µg/m³, causally gap-filled)",0.016626960509906752,0.003502773358260155,68.0,0.0196,,False,True,safe
+benzene_t0,pollutant_now,CPCB,t,"Benzene at t (µg/m³, causally gap-filled)",0.025558239663972415,0.004667444922095603,61.0,0.3659,,False,True,safe
+toluene_t0,pollutant_now,CPCB,t,"Toluene at t (µg/m³, causally gap-filled)",-0.01251843107465452,0.006323674819224261,104.0,0.279,,False,False,safe
+pm25_lag1h,pollutant_lag,CPCB,t-1h,PM2.5 1 h before t,0.5043677520512068,0.004843524911425878,7.0,0.7968,,False,True,safe
+pm25_lag2h,pollutant_lag,CPCB,t-2h,PM2.5 2 h before t,0.3567418930131498,0.017343922818819087,12.0,0.7777,,False,True,safe
+pm25_lag3h,pollutant_lag,CPCB,t-3h,PM2.5 3 h before t,0.048452508189917864,0.004104732365953424,51.0,0.755,,False,True,safe
+pm25_lag6h,pollutant_lag,CPCB,t-6h,PM2.5 6 h before t,0.0518765098181125,0.0015941231105722547,49.0,0.7035,,False,True,safe
+pm25_lag12h,pollutant_lag,CPCB,t-12h,PM2.5 12 h before t,0.185338941063821,0.0013695336195449115,26.0,0.6885,,False,True,safe
+pm25_lag24h,pollutant_lag,CPCB,t-24h,PM2.5 24 h before t,0.7669207403451992,0.011108046083569436,5.0,0.7594,,False,True,safe
+pm25_lag48h,pollutant_lag,CPCB,t-48h,PM2.5 48 h before t,0.12716834924818463,0.014522421620422872,34.0,0.7314,,False,True,safe
+pm25_lag72h,pollutant_lag,CPCB,t-72h,PM2.5 72 h before t,0.0944615445581339,0.009090815809181968,38.0,0.7139,,False,True,safe
+pm25_lag168h,pollutant_lag,CPCB,t-168h,PM2.5 168 h before t,0.3225697419193345,0.020905668129522725,14.0,0.6763,,False,True,safe
+pm10_lag1h,pollutant_lag,CPCB,t-1h,PM10 1 h before t,0.046144276654088635,0.0006425341296227698,52.0,0.6058,,False,True,safe
+pm10_lag24h,pollutant_lag,CPCB,t-24h,PM10 24 h before t,0.025244303620323667,0.004424349196677205,62.0,0.5766,,False,True,safe
+no2_lag24h,pollutant_lag,CPCB,t-24h,NO2 24 h before t,-0.008206284180234983,0.006909453168375265,97.0,0.363,,False,False,safe
+co_lag24h,pollutant_lag,CPCB,t-24h,CO 24 h before t,-0.010580040443661195,0.005109727150728023,101.0,0.3259,,False,False,safe
+o3_lag24h,pollutant_lag,CPCB,t-24h,O3 24 h before t,0.0017151297262986513,0.0032751130894750984,80.0,0.0203,,False,False,safe
+pm25_roll6h_mean,pollutant_rolling,CPCB,"(t-6h, t]",mean of PM2.5 over the 6 h ending at t,,,,0.7993,pm25_ewm12h,False,False,safe
+pm25_roll6h_max,pollutant_rolling,CPCB,"(t-6h, t]",max of PM2.5 over the 6 h ending at t,-0.0019021649531557234,0.007394675334243446,90.0,0.7761,,False,False,safe
+pm25_roll6h_min,pollutant_rolling,CPCB,"(t-6h, t]",min of PM2.5 over the 6 h ending at t,0.2494257028372573,0.011348379805091909,21.0,0.7715,,False,True,safe
+pm25_roll6h_std,pollutant_rolling,CPCB,"(t-6h, t]",std of PM2.5 over the 6 h ending at t,0.00757882977877955,0.009842118353973884,74.0,0.5554,,False,True,safe
+pm25_roll24h_mean,pollutant_rolling,CPCB,"(t-24h, t]",mean of PM2.5 over the 24 h ending at t,0.3866269766343275,0.01616921221184731,9.0,0.7936,,False,True,safe
+pm25_roll24h_max,pollutant_rolling,CPCB,"(t-24h, t]",max of PM2.5 over the 24 h ending at t,0.14495497601368848,0.007288631678032435,31.0,0.7319,,False,True,safe
+pm25_roll24h_min,pollutant_rolling,CPCB,"(t-24h, t]",min of PM2.5 over the 24 h ending at t,0.0396587075301665,0.005848429221262783,55.0,0.7008,,False,True,safe
+pm25_roll24h_std,pollutant_rolling,CPCB,"(t-24h, t]",std of PM2.5 over the 24 h ending at t,0.1924688829016432,0.018497010875618856,23.0,0.6505,,False,True,safe
+pm25_roll72h_mean,pollutant_rolling,CPCB,"(t-72h, t]",mean of PM2.5 over the 72 h ending at t,0.40152825884885246,0.015040217320830017,8.0,0.7874,,False,True,safe
+pm25_roll72h_max,pollutant_rolling,CPCB,"(t-72h, t]",max of PM2.5 over the 72 h ending at t,0.19561469944974164,0.007927603726078081,22.0,0.6828,,False,True,safe
+pm25_roll72h_min,pollutant_rolling,CPCB,"(t-72h, t]",min of PM2.5 over the 72 h ending at t,0.053375517868938495,0.002308091567869893,47.0,0.6432,,False,True,safe
+pm25_roll72h_std,pollutant_rolling,CPCB,"(t-72h, t]",std of PM2.5 over the 72 h ending at t,0.1543189917982263,0.004523267799146601,29.0,0.6555,,False,True,safe
+pm25_roll168h_mean,pollutant_rolling,CPCB,"(t-168h, t]",mean PM2.5 over the week ending at t,1.0887554004629199,0.027643055662012986,4.0,0.7777,,False,True,safe
+pm10_roll24h_mean,pollutant_rolling,CPCB,"(t-24h, t]",mean PM10 over 24 h,0.004692131068489165,0.005536287304933678,77.0,0.6086,,False,True,safe
+pm10_roll72h_mean,pollutant_rolling,CPCB,"(t-72h, t]",mean PM10 over 72 h,0.07413056832264549,0.006787895834033019,43.0,0.6054,,False,True,safe
+no2_roll24h_mean,pollutant_rolling,CPCB,"(t-24h, t]",mean NO2 over 24 h,0.005921314920880623,0.004138664596050727,76.0,0.3821,,False,True,safe
+co_roll24h_mean,pollutant_rolling,CPCB,"(t-24h, t]",mean CO over 24 h,0.01761263232203092,0.001409468317952684,65.0,0.3728,,False,True,safe
+o3_roll24h_max,pollutant_rolling,CPCB,"(t-24h, t]",daily O3 peak (max over 24 h),0.027742240642110023,0.002172946860816473,58.0,0.2491,,False,True,safe
+pm25_delta_1h,pollutant_trend,CPCB,"t, t-1h",PM2.5 change over the last hour,0.011051105047356439,0.0036892071887315637,73.0,0.034,,False,True,safe
+pm25_delta_24h,pollutant_trend,CPCB,"t, t-24h",PM2.5 change vs the same hour yesterday,0.07384088563519715,0.005278289093355487,44.0,0.0877,,False,True,safe
+pm25_ewm12h,pollutant_trend,CPCB,<= t,exponentially weighted PM2.5 (span 12 h),2.1054962543207836,0.03236625676281263,2.0,0.8101,,False,True,safe
+pm25_anomaly_7d,pollutant_trend,CPCB,"(t-168h, t]",PM2.5 now minus its 7-day mean,-0.023997979672015408,0.0045478028167519665,105.0,0.1628,,False,False,safe
+pm25_pm10_ratio,pollutant_trend,CPCB,t,PM2.5/PM10 (combustion vs dust signature),0.021660640140031735,0.0021135106629167934,63.0,0.4714,,False,True,safe
+city_pm25_t0,neighbour,CPCB,t,mean PM2.5 of other same-city stations at t (own value if none),0.18954564219597358,0.006888776209101025,24.0,0.7507,,True,True,safe
+city_pm25_roll24h,neighbour,CPCB,"(t-24h, t]",24 h mean of the same-city signal (own 24 h mean if none),0.2673162291531715,0.03279045838841837,17.0,0.7366,,False,True,safe
+city_n_reporting,neighbour,CPCB,t,number of other same-city stations reporting PM2.5 at t,-0.09122211756069969,0.0068691845342868435,107.0,0.2109,,False,False,safe
+nearest_pm25_t0,neighbour,CPCB,t,PM2.5 at the nearest other station at t (city mean / own value if missing),-0.004152532078696443,0.007257090341113035,94.0,0.7264,,False,False,safe
+nearest_station_km,neighbour,metadata,static,distance to the nearest other station (km),0.040235434863837106,0.020009341061940918,54.0,0.258,,False,True,safe
+is_missing_pm25_t0,missingness,CPCB,t,1 if PM2.5 was not measured at t,0.011878393283602406,0.0020535052872924517,71.0,0.0176,,False,True,safe
+is_missing_pm10_t0,missingness,CPCB,t,1 if PM10 was not measured at t,0.0003232674449075527,0.0006354548093088544,86.0,0.0221,,False,False,safe
+is_missing_no_t0,missingness,CPCB,t,1 if NO was not measured at t,0.003023046420815708,0.0005129689859759107,78.0,0.0125,,False,True,safe
+is_missing_no2_t0,missingness,CPCB,t,1 if NO2 was not measured at t,0.0011439779032116348,0.000431365517299841,84.0,0.0189,,False,False,safe
+is_missing_nox_t0,missingness,CPCB,t,1 if NOx was not measured at t,0.00098226948779138,0.0008229688663228342,85.0,0.0435,,False,False,safe
+is_missing_nh3_t0,missingness,CPCB,t,1 if NH3 was not measured at t,-0.0019278890971747842,0.0017489275308018475,91.0,0.0064,,False,False,safe
+is_missing_co_t0,missingness,CPCB,t,1 if CO was not measured at t,0.0016199654786509161,0.0007738730337449,82.0,0.0455,,False,False,safe
+is_missing_so2_t0,missingness,CPCB,t,1 if SO2 was not measured at t,0.001875715529649824,0.0008095566768439636,79.0,0.0989,,False,False,safe
+is_missing_o3_t0,missingness,CPCB,t,1 if O3 was not measured at t,0.0016443136958853206,0.0006499670904600606,81.0,0.0652,,False,False,safe
+is_missing_benzene_t0,missingness,CPCB,t,1 if Benzene was not measured at t,-0.0022630164057240165,0.0004081287857938165,92.0,0.0614,,False,False,safe
+is_missing_toluene_t0,missingness,CPCB,t,1 if Toluene was not measured at t,0.005998922835278364,0.0005658303988444732,75.0,0.025,,False,True,safe
+pm25_valid_hours_24h,missingness,CPCB,"(t-24h, t]",valid PM2.5 readings in the last 24 h,-0.010316305541014259,0.0018698045462335882,100.0,0.0182,,False,False,safe
+hours_since_pm25,missingness,CPCB,<= t,hours since the last valid PM2.5 reading (cap 720),,,,0.0175,is_missing_pm25_t0,False,False,safe
+pm10_reported_frac_30d,missingness,CPCB,"(t-720h, t]",share of the last 30 days with a PM10 reading (0 = no PM10 sensor),0.0014490096916060697,0.005964453543216642,83.0,0.0208,,False,False,safe
+met_t2m,meteorology,ERA5,<= t,2 m temperature (°C),0.2622734660680119,0.014488713800256778,18.0,0.3865,,True,True,safe (ERA5 at/before t as observation proxy)
+met_d2m,meteorology,ERA5,<= t,2 m dew point (°C),0.06217759625236378,0.008026352170931415,45.0,0.5228,,False,True,safe (ERA5 at/before t as observation proxy)
+met_sp,meteorology,ERA5,<= t,surface pressure (hPa),0.7371494917203982,0.0324421163515279,6.0,0.3395,,False,True,safe (ERA5 at/before t as observation proxy)
+met_precip,meteorology,ERA5,<= t,precipitation in the hour (mm),0.016956199909391973,0.0023848705350312687,66.0,0.2881,,False,True,safe (ERA5 at/before t as observation proxy)
+met_ws,meteorology,ERA5,<= t,10 m wind speed (m/s),0.14550198460107802,0.00939038841825572,30.0,0.2518,,True,True,safe (ERA5 at/before t as observation proxy)
+met_blh,meteorology,ERA5,<= t,boundary-layer height (m),0.3790423916593812,0.014883173206232439,11.0,0.376,,True,True,safe (ERA5 at/before t as observation proxy)
+met_cloud,meteorology,ERA5,<= t,cloud cover (%),0.0821216520338363,0.024142869645265946,40.0,0.514,,False,True,safe (ERA5 at/before t as observation proxy)
+met_ssrd,meteorology,ERA5,<= t,surface solar radiation (W/m²),0.11416738573551655,0.0028116132154439506,35.0,0.1006,,False,True,safe (ERA5 at/before t as observation proxy)
+met_rh,meteorology,ERA5,<= t,relative humidity (%),0.04906284725148188,0.004040842065507242,50.0,0.0965,,True,True,safe (ERA5 at/before t as observation proxy)
+met_u,meteorology,ERA5,<= t,zonal wind (m/s),0.031784078936700176,0.007487613338038872,57.0,0.0002,,False,True,safe (ERA5 at/before t as observation proxy)
+met_v,meteorology,ERA5,<= t,meridional wind (m/s),0.11357727414571646,0.021221433356654832,36.0,0.2183,,False,True,safe (ERA5 at/before t as observation proxy)
+met_vent,meteorology,ERA5,<= t,ventilation index BLH x wind speed (m²/s),0.3791188791503745,0.018950728480238176,10.0,0.4004,,True,True,safe (ERA5 at/before t as observation proxy)
+met_blh_24h_mean,meteorology,ERA5,<= t,mean BLH over 24 h,0.1095166837008404,0.013684330198543046,37.0,0.3636,,False,True,safe (ERA5 at/before t as observation proxy)
+met_blh_24h_min,meteorology,ERA5,<= t,minimum BLH over 24 h (night inversion),0.08668924856696118,0.007759371535612336,39.0,0.4854,,False,True,safe (ERA5 at/before t as observation proxy)
+met_vent_24h_mean,meteorology,ERA5,<= t,mean ventilation index over 24 h,-0.006172105365639169,0.004061112218408954,95.0,0.355,,False,False,safe (ERA5 at/before t as observation proxy)
+met_ws_24h_mean,meteorology,ERA5,<= t,mean wind speed over 24 h,0.15434417502316458,0.023267853550675902,28.0,0.2671,,False,True,safe (ERA5 at/before t as observation proxy)
+met_precip_24h_sum,meteorology,ERA5,<= t,rain over 24 h (mm),0.25442094386090136,0.016783934628445487,20.0,0.4653,,True,True,safe (ERA5 at/before t as observation proxy)
+met_rh_24h_mean,meteorology,ERA5,<= t,mean humidity over 24 h,0.12940176906991616,0.013876797695780698,33.0,0.2521,,False,True,safe (ERA5 at/before t as observation proxy)
+met_t2m_24h_range,meteorology,ERA5,<= t,temperature range over 24 h (inversion proxy),0.3424986255718281,0.03709410928223449,13.0,0.55,,False,True,safe (ERA5 at/before t as observation proxy)
+met_t2m_delta_24h,meteorology,ERA5,<= t,temperature change vs 24 h earlier,0.03665304750399182,0.007748858557469654,56.0,0.0071,,False,True,safe (ERA5 at/before t as observation proxy)
+met_sp_delta_24h,meteorology,ERA5,<= t,pressure change vs 24 h earlier (synoptic shift),0.027557850240238935,0.006221521265382965,59.0,0.0229,,False,True,safe (ERA5 at/before t as observation proxy)
+met_stagnation_hours_24h,meteorology,ERA5,<= t,hours in last 24 with ventilation index < 2000 m²/s,-0.007513690727848872,0.0022028038192839325,96.0,0.337,,True,True,safe (ERA5 at/before t as observation proxy)
+fire_count_100km_24h,fire,NASA FIRMS,"detected + 3 h <= t, last 24 h","fires within 100 km, last 24 h",0.01676559461682577,0.013797030012728076,67.0,0.4859,,False,True,safe
+fire_count_300km_24h,fire,NASA FIRMS,"detected + 3 h <= t, last 24 h","fires within 300 km, last 24 h",0.1872460686280384,0.008739829176381603,25.0,0.504,,True,True,safe
+fire_count_300km_72h,fire,NASA FIRMS,"detected + 3 h <= t, last 72 h","fires within 300 km, last 72 h",0.08165668760165327,0.02913949402843276,42.0,0.5118,,False,True,safe
+fire_count_300km_168h,fire,NASA FIRMS,"detected + 3 h <= t, last 168 h","fires within 300 km, last 7 days",0.3088826289284465,0.011945552452049646,15.0,0.5085,,False,True,safe
+fire_frp_300km_24h,fire,NASA FIRMS,"detected + 3 h <= t, last 24 h","summed fire radiative power within 300 km, 24 h (MW)",,,,0.4838,fire_count_300km_24h,False,False,safe
+fire_upwind_300km_24h,fire,NASA FIRMS,"detected + 3 h <= t, last 24 h","fires within 300 km weighted by how upwind they are, 24 h",0.04376422478345295,0.009812603078990364,53.0,0.5159,,True,True,safe
+hour_sin,calendar,calendar,t+24h,hour of the target hour (sine),0.15516069090558085,0.012077760665682653,27.0,0.0772,,True,True,safe
+hour_cos,calendar,calendar,t+24h,hour of the target hour (cosine),0.012747703367943805,0.006483829618896723,70.0,0.0629,,True,True,safe
+dow_sin,calendar,calendar,t+24h,dow of the target hour (sine),0.011632586212914001,0.00590046635123213,72.0,0.0005,,False,True,safe
+dow_cos,calendar,calendar,t+24h,dow of the target hour (cosine),-0.03074577046668381,0.0028184223393222063,106.0,0.0092,,False,False,safe
+month_sin,calendar,calendar,t+24h,month of the target hour (sine),0.055614193975374114,0.005438750829867144,46.0,0.0762,,True,True,safe
+month_cos,calendar,calendar,t+24h,month of the target hour (cosine),-0.0030827666371872433,0.002678027363717254,93.0,0.4905,,True,True,safe
+doy_sin,calendar,calendar,t+24h,doy of the target hour (sine),0.3070069491530951,0.01779854513128623,16.0,0.0799,,False,True,safe
+doy_cos,calendar,calendar,t+24h,doy of the target hour (cosine),0.25941030845066254,0.01974804600967281,19.0,0.4849,,False,True,safe
+is_weekend,calendar,calendar,t+24h,target hour on Saturday/Sunday,0.020097262240434805,0.004938093562078148,64.0,0.0068,,False,True,safe
+is_public_holiday,calendar,calendar,t+24h,target day is a public holiday,-0.0014520839303457933,0.001311857093101829,88.0,0.0162,,False,False,safe
+is_diwali,calendar,calendar,t+24h,target day is Diwali,-0.0016900456682336085,0.0017592260764542718,89.0,0.0353,,False,False,safe
+diwali_window,calendar,calendar,t+24h,target day within ±3 days of Diwali,0.08195224723788523,0.015088615015236928,41.0,0.0843,,False,True,safe
+days_from_diwali,calendar,calendar,t+24h,days from Diwali (clipped to ±60),0.13258469439875734,0.03708705537402212,32.0,0.3114,,False,True,safe
+latitude,station,metadata,static,station latitude,1.426482351911318,0.018754504939733147,3.0,0.4076,,False,True,safe
+longitude,station,metadata,static,station longitude,0.013604692185441062,0.009842474845331718,69.0,0.1367,,False,True,safe

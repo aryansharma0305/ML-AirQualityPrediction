@@ -1,0 +1,13 @@
+{
+  "reference_model": "LightGBM",
+  "chosen_by": "2019 validation PR-AUC",
+  "val_PR_AUC": {
+    "DecisionTree": 0.8239,
+    "LightGBM": 0.864,
+    "RandomForest": 0.8605,
+    "XGBoost": 0.8622,
+    "CatBoost": 0.8635,
+    "AdaBoost": 0.8527,
+    "GradientBoosting": 0.8598
+  }
+}

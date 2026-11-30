@@ -1,11 +1,71 @@
-# Stage 2: provisional feature selection
+# Stage 2 — Feature engineering, leakage audit and feature selection
 
-Open `02_Feature_Engineering.ipynb` for the explained ranking, visualization, feature-group counts and decisions. The reproducible code is in `scripts/`, the generated selected matrix in `data/`, and scores and manifest in `results/`.
+Stage-1 hourly grid + ERA5 weather + NASA FIRMS fires + calendar → 110 causal candidate features → **80 selected features** in a
+300k-row model-ready dataset. Open **`02_Feature_Engineering.ipynb`** for the full walkthrough.
 
-`scripts/select_features.py` ranks encoded predictors against **PM2.5 at `t+24`** using only a 20,000-row random subset of 2015–18 training rows. It removes zero-variance columns and excludes identifiers, labels, split metadata and the original arbitrary integer category codes. The remaining candidates include one-hot categories, retaining station and spatial information without implying that code 2 lies numerically between codes 1 and 3.
+## Run
 
-Three signals are combined by equal rank: absolute Spearman association, mutual information on 10,000 training rows, and Extra Trees importance on 20,000 training rows. The top **70** of 212 eligible candidates are written to `results/feature_ranking.csv` and `data/provisional_70_feature_matrix.parquet`. The matrix has the same 250,004 rows, eight identifiers/targets and no missing values. Every ranked feature gets its individual scores and a short reason.
+Requires stage 1 outputs. From the repository root (≈ 10 min, ~6 GB RAM peak):
 
-Seventy exceeds the PDF's 50-feature minimum, keeps a broad set of pollutant history, weather, fire, location, calendar and missingness signals, and reduces the 273-column exploratory preprocessing matrix. It is a **working size**, not a proven optimal number. A later chronological validation experiment should compare 50/60/70/80/90 features and the full safe set after the source data is rebuilt. Selection on the current data cannot establish forecasting validity because of the ERA5 publication delay, R5 look-ahead and training-profile issue documented in `../1_preprocesssinng and EDA/REVIEW.md`.
+```bash
+python 2_FeatureEngineering/scripts/run_all.py
+```
 
-From the repository root, run `python '2_FeatureEngineering/scripts/select_features.py'`. The notebook reads the results from within this folder.
+| Script | Does |
+|---|---|
+| `scripts/features.py` | Pure feature functions: ERA5 alignment, FIRMS latency and upwind weighting, pollutant/neighbour/missingness/calendar features |
+| `scripts/01_build_features.py` | Builds all 110 candidates on the full grid (1.92 M usable rows), then draws a proportional stratified sample of 300k rows |
+| `scripts/02_leakage_audit.py` | Truncation test with positive controls, target-proxy check, forbidden-column check, timing check, leakage table |
+| `scripts/03_select_features.py` | Protected set, redundancy pruning, permutation importance on 2019, validated cut-off (≥ 70), train-only scaling |
+| `scripts/04_validation_design.py` | Records the spatial/temporal validation decision; adds `target_year` and `fold_city` (5 grouped leave-city-out folds) |
+| `scripts/build_notebook.py` | Builds and executes the notebook |
+
+## Outputs
+
+| Path | Contents |
+|---|---|
+| `data/final_dataset.parquet` | **Model input for stage 3.** 299,977 rows: ids, `split`, `target_year`, `station_in_train`, `fold_city`, targets, lockdown context, `abl_tgt_*` ablation columns, 80 features (unscaled) |
+| `data/final_dataset_scaled.parquet` | Same rows, features standardised with training statistics (for PCA) |
+| `data/features_full.parquet` | All 1,922,563 usable rows × 110 candidates |
+| `results/feature_dictionary.csv` | Every candidate: group, source, timing, description, importance, redundancy, selected flag, leakage verdict |
+| `results/selection_manifest.json` | Ordered list of the 80 selected features, plus the validation numbers |
+| `results/leakage_audit.csv`, `leakage_checks.json`, `leakage_truncation.csv` | Leakage audit table and the automated checks |
+| `results/scaler.json` | Training means and standard deviations |
+| `results/validation_design.json`, `city_folds.csv` | Validation scenarios and the cities in each fold |
+| `results/figures/*.png` | Importance, selection curve, feature families |
+
+The `data/*.parquet` files are git-ignored; regenerate them with the run command above.
+
+## Feature groups (candidates → selected)
+
+Pollutant history 48 → 36 · Meteorology 22 → 21 · Calendar (target hour) 13 → 10 · Fires 6 → 5 · Neighbour stations 5 → 3 · Missingness 14 → 3 ·
+Station location 2 → 2.
+
+None of these are features: station/city/state IDs (kept as keys), `AQI`/`AQI_Bucket` (target leakage), weather at the target hour
+(`abl_tgt_*`, used only for ablation), and lockdown/COVID phase (constant in training).
+
+## Leakage guarantees
+
+* **Truncation test.** The entire pipeline (stage-1 QC and imputation plus all features) was re-run on raw data cut at 2019-11-10 23:00. All 110
+  features are identical on 1.42 M rows, including the last 24 h. Deliberately leaky controls (next-hour value, centred window) are detected.
+* No feature has |Spearman| ≥ 0.98 with the target. The maximum is 0.81, for current and smoothed PM2.5.
+* ERA5 is used **at or before** the issue time, as a stand-in for observed weather. Fires count only after detection plus a 3 h delivery latency.
+
+## Selection
+
+There is a protected set of 15 physical drivers (wind, humidity, boundary layer, ventilation, temperature, rain, stagnation, hour/month cycles,
+fires, current and neighbour PM2.5). On top of that: redundancy removal at |ρ| ≥ 0.98, then LightGBM permutation importance measured on 2019
+validation rows. The cut-off is the smallest k ≥ 70 within 0.5% of the best validation MAE, which gives **k = 80**. Validation MAE is 28.2 µg/m³,
+against 32.2 for persistence. The test set is never used.
+
+## Validation design (fixed before any model is trained)
+
+The primary scenario is **known stations, chronological** (fit 2015–18, tune 2019, test Jan–Jun 2020). Three further views:
+* **New stations:** test rows with `station_in_train == False` (33 stations), reported separately.
+* **New cities:** `fold_city`. For fold *k*, fit on train-period rows of the other folds and evaluate on 2019 rows of fold *k*. Delhi is its own fold.
+* **Walk-forward:** `target_year`. Fit ≤ 2017 → 2018, then fit ≤ 2018 → 2019. This covers the Oct–Dec season that the 2020 test lacks.
+
+`split`, `target_year`, `fold_city`, ids, `target_*`, `abl_tgt_*`, `is_lockdown` and `covid_phase` are never model inputs.
+
+Why ERA5 and FIRMS over the alternatives (Sentinel-5P, MODIS, MERRA-2, NASA POWER, OpenAQ, IMD), and the licence and quality caveats of
+every source, are in notebook §2.1–§2.2.

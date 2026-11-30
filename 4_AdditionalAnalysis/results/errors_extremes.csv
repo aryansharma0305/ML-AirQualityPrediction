@@ -1,0 +1,17 @@
+split,model,rows,MAE_top1pct,bias_top1pct,share_forecast_below_half_of_truth
+val,Persistence,1063,223.558,-193.878,0.296
+val,DecisionTree,1063,264.773,-263.156,0.41
+val,RandomForest,1063,261.969,-261.917,0.378
+val,AdaBoost,1063,265.749,-265.726,0.403
+val,GradientBoosting,1063,271.184,-270.604,0.426
+val,XGBoost,1063,271.075,-270.698,0.429
+val,LightGBM,1063,271.719,-271.11,0.438
+val,CatBoost,1063,276.629,-276.349,0.449
+test,Persistence,619,162.332,-111.674,0.318
+test,DecisionTree,619,174.402,-166.921,0.365
+test,RandomForest,619,162.654,-158.136,0.273
+test,AdaBoost,619,163.635,-159.318,0.258
+test,GradientBoosting,619,164.678,-158.677,0.26
+test,XGBoost,619,161.972,-154.908,0.273
+test,LightGBM,619,168.911,-164.884,0.286
+test,CatBoost,619,170.109,-165.841,0.278

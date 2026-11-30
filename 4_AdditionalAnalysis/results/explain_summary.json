@@ -1,0 +1,86 @@
+{
+  "family_importance_mean": {
+    "Pollutant history": 36.56,
+    "Meteorology": 2.59,
+    "Calendar": 1.03,
+    "Station location": 0.96,
+    "Fires": 0.53,
+    "Neighbour stations": 0.28,
+    "Missingness": 0.01
+  },
+  "physics_consistent_share": 0.875,
+  "physics_inconsistent": [
+    [
+      "met_stagnation_hours_24h",
+      "DecisionTree"
+    ],
+    [
+      "met_stagnation_hours_24h",
+      "RandomForest"
+    ],
+    [
+      "met_stagnation_hours_24h",
+      "AdaBoost"
+    ],
+    [
+      "met_stagnation_hours_24h",
+      "GradientBoosting"
+    ],
+    [
+      "met_stagnation_hours_24h",
+      "XGBoost"
+    ],
+    [
+      "met_stagnation_hours_24h",
+      "LightGBM"
+    ],
+    [
+      "met_stagnation_hours_24h",
+      "CatBoost"
+    ]
+  ],
+  "shap_top5": {
+    "DecisionTree": [
+      "pm25_t0",
+      "pm25_ewm12h",
+      "pm25_roll168h_mean",
+      "pm25_roll72h_mean",
+      "pm25_lag72h"
+    ],
+    "RandomForest": [
+      "pm25_t0",
+      "pm25_lag1h",
+      "pm25_ewm12h",
+      "pm25_roll168h_mean",
+      "pm25_roll72h_mean"
+    ],
+    "GradientBoosting": [
+      "pm25_t0",
+      "pm25_ewm12h",
+      "pm25_roll168h_mean",
+      "pm25_lag24h",
+      "pm25_lag1h"
+    ],
+    "XGBoost": [
+      "pm25_t0",
+      "pm25_ewm12h",
+      "pm25_lag1h",
+      "pm25_roll168h_mean",
+      "pm25_lag24h"
+    ],
+    "LightGBM": [
+      "pm25_t0",
+      "pm25_ewm12h",
+      "pm25_roll168h_mean",
+      "pm25_lag24h",
+      "pm25_lag1h"
+    ],
+    "CatBoost": [
+      "pm25_t0",
+      "pm25_roll168h_mean",
+      "pm25_lag24h",
+      "pm25_lag1h",
+      "met_t2m"
+    ]
+  }
+}
