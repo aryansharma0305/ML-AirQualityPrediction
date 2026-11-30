@@ -1,0 +1,81 @@
+feature,family,roc_auc,separation,direction
+pm25_ewm12h,Pollutant history,0.9152,0.9152,higher in Poor
+pm25_t0,Pollutant history,0.9149,0.9149,higher in Poor
+pm25_lag1h,Pollutant history,0.9089,0.9089,higher in Poor
+pm25_roll24h_mean,Pollutant history,0.9072,0.9072,higher in Poor
+pm25_roll72h_mean,Pollutant history,0.906,0.906,higher in Poor
+pm25_roll168h_mean,Pollutant history,0.9054,0.9054,higher in Poor
+pm25_lag2h,Pollutant history,0.8983,0.8983,higher in Poor
+city_pm25_t0,Neighbour stations,0.8937,0.8937,higher in Poor
+pm25_lag24h,Pollutant history,0.8907,0.8907,higher in Poor
+pm25_roll6h_min,Pollutant history,0.8893,0.8893,higher in Poor
+pm25_lag3h,Pollutant history,0.8863,0.8863,higher in Poor
+pm25_roll24h_max,Pollutant history,0.8858,0.8858,higher in Poor
+city_pm25_roll24h,Neighbour stations,0.8846,0.8846,higher in Poor
+pm25_lag48h,Pollutant history,0.8768,0.8768,higher in Poor
+pm25_lag72h,Pollutant history,0.8706,0.8706,higher in Poor
+pm25_roll72h_max,Pollutant history,0.8652,0.8652,higher in Poor
+pm25_roll72h_std,Pollutant history,0.8591,0.8591,higher in Poor
+pm25_lag6h,Pollutant history,0.8589,0.8589,higher in Poor
+pm25_lag168h,Pollutant history,0.8583,0.8583,higher in Poor
+pm25_roll24h_std,Pollutant history,0.8562,0.8562,higher in Poor
+pm25_lag12h,Pollutant history,0.8487,0.8487,higher in Poor
+pm25_roll24h_min,Pollutant history,0.8466,0.8466,higher in Poor
+pm25_roll72h_min,Pollutant history,0.8155,0.8155,higher in Poor
+pm10_t0,Pollutant history,0.8125,0.8125,higher in Poor
+pm10_roll24h_mean,Pollutant history,0.8095,0.8095,higher in Poor
+pm10_lag1h,Pollutant history,0.8094,0.8094,higher in Poor
+pm10_roll72h_mean,Pollutant history,0.8094,0.8094,higher in Poor
+pm25_roll6h_std,Pollutant history,0.8038,0.8038,higher in Poor
+pm10_lag24h,Pollutant history,0.7946,0.7946,higher in Poor
+met_d2m,Meteorology,0.2185,0.7815,lower in Poor
+met_t2m_24h_range,Meteorology,0.7799,0.7799,higher in Poor
+fire_count_300km_72h,Fires,0.7617,0.7617,higher in Poor
+fire_count_300km_168h,Fires,0.761,0.761,higher in Poor
+fire_upwind_300km_24h,Fires,0.76,0.76,higher in Poor
+fire_count_300km_24h,Fires,0.7566,0.7566,higher in Poor
+met_cloud,Meteorology,0.2495,0.7505,lower in Poor
+pm25_pm10_ratio,Pollutant history,0.7483,0.7483,higher in Poor
+doy_cos,Calendar,0.7466,0.7466,higher in Poor
+met_t2m,Meteorology,0.2535,0.7465,lower in Poor
+fire_count_100km_24h,Fires,0.7462,0.7462,higher in Poor
+met_blh_24h_min,Meteorology,0.2556,0.7444,lower in Poor
+month_cos,Calendar,0.7393,0.7393,higher in Poor
+met_blh_24h_mean,Meteorology,0.2814,0.7186,lower in Poor
+co_roll24h_mean,Pollutant history,0.7148,0.7148,higher in Poor
+latitude,Station location,0.7135,0.7135,higher in Poor
+met_vent,Meteorology,0.2888,0.7112,lower in Poor
+met_blh,Meteorology,0.2965,0.7035,lower in Poor
+benzene_t0,Pollutant history,0.6954,0.6954,higher in Poor
+met_sp,Meteorology,0.6932,0.6932,higher in Poor
+met_precip_24h_sum,Meteorology,0.3081,0.6919,lower in Poor
+no2_roll24h_mean,Pollutant history,0.6908,0.6908,higher in Poor
+no2_t0,Pollutant history,0.69,0.69,higher in Poor
+met_stagnation_hours_24h,Meteorology,0.6826,0.6826,higher in Poor
+days_from_diwali,Calendar,0.6508,0.6508,higher in Poor
+nearest_station_km,Neighbour stations,0.3515,0.6485,lower in Poor
+met_ws_24h_mean,Meteorology,0.3722,0.6278,lower in Poor
+met_v,Meteorology,0.3786,0.6214,lower in Poor
+met_ws,Meteorology,0.3796,0.6204,lower in Poor
+o3_roll24h_max,Pollutant history,0.5998,0.5998,higher in Poor
+met_rh_24h_mean,Meteorology,0.4207,0.5793,lower in Poor
+longitude,Station location,0.4287,0.5713,lower in Poor
+met_precip,Meteorology,0.4325,0.5675,lower in Poor
+month_sin,Calendar,0.4408,0.5592,lower in Poor
+hour_sin,Calendar,0.5584,0.5584,higher in Poor
+met_ssrd,Meteorology,0.4425,0.5575,lower in Poor
+met_u,Meteorology,0.5544,0.5544,higher in Poor
+pm25_delta_24h,Pollutant history,0.5466,0.5466,higher in Poor
+o3_t0,Pollutant history,0.4574,0.5426,lower in Poor
+hour_cos,Calendar,0.5279,0.5279,higher in Poor
+pm25_delta_1h,Pollutant history,0.5182,0.5182,higher in Poor
+doy_sin,Calendar,0.517,0.517,higher in Poor
+met_sp_delta_24h,Meteorology,0.4831,0.5169,lower in Poor
+diwali_window,Calendar,0.513,0.513,higher in Poor
+met_rh,Meteorology,0.4947,0.5053,lower in Poor
+is_missing_pm25_t0,Missingness,0.498,0.502,lower in Poor
+dow_sin,Calendar,0.4982,0.5018,lower in Poor
+is_weekend,Calendar,0.4985,0.5015,lower in Poor
+met_t2m_delta_24h,Meteorology,0.5013,0.5013,higher in Poor
+is_missing_no_t0,Missingness,0.501,0.501,higher in Poor
+is_missing_toluene_t0,Missingness,0.5,0.5,higher in Poor

@@ -1,0 +1,101 @@
+{
+  "ensemble_top3_PR_AUC": {
+    "val": 0.8650540287855586,
+    "test": 0.7825207455914086
+  },
+  "lightgbm_PR_AUC": {
+    "val": 0.8639592981396869,
+    "test": 0.7802289141854071
+  },
+  "episode_station": "DL001",
+  "episode_accuracy": {
+    "RandomForest": 0.8870967741935484,
+    "LightGBM": 0.8951612903225806,
+    "AdaBoost": 0.8924731182795699
+  },
+  "miss_rate_by_season_2019": {
+    "Monsoon": {
+      "AdaBoost": 0.711,
+      "CatBoost": 0.742,
+      "DecisionTree": 0.713,
+      "GradientBoosting": 0.727,
+      "LightGBM": 0.72,
+      "Persistence": 0.658,
+      "RandomForest": 0.756,
+      "XGBoost": 0.723
+    },
+    "Post-monsoon": {
+      "AdaBoost": 0.116,
+      "CatBoost": 0.11,
+      "DecisionTree": 0.133,
+      "GradientBoosting": 0.12,
+      "LightGBM": 0.104,
+      "Persistence": 0.172,
+      "RandomForest": 0.123,
+      "XGBoost": 0.114
+    },
+    "Pre-monsoon": {
+      "AdaBoost": 0.26,
+      "CatBoost": 0.299,
+      "DecisionTree": 0.318,
+      "GradientBoosting": 0.301,
+      "LightGBM": 0.28,
+      "Persistence": 0.37,
+      "RandomForest": 0.297,
+      "XGBoost": 0.284
+    },
+    "Winter": {
+      "AdaBoost": 0.094,
+      "CatBoost": 0.096,
+      "DecisionTree": 0.1,
+      "GradientBoosting": 0.105,
+      "LightGBM": 0.091,
+      "Persistence": 0.159,
+      "RandomForest": 0.094,
+      "XGBoost": 0.094
+    }
+  },
+  "false_alarm_by_season_2019": {
+    "Monsoon": {
+      "AdaBoost": 0.019,
+      "CatBoost": 0.014,
+      "DecisionTree": 0.024,
+      "GradientBoosting": 0.016,
+      "LightGBM": 0.016,
+      "Persistence": 0.037,
+      "RandomForest": 0.014,
+      "XGBoost": 0.016
+    },
+    "Post-monsoon": {
+      "AdaBoost": 0.145,
+      "CatBoost": 0.15,
+      "DecisionTree": 0.159,
+      "GradientBoosting": 0.145,
+      "LightGBM": 0.156,
+      "Persistence": 0.123,
+      "RandomForest": 0.138,
+      "XGBoost": 0.152
+    },
+    "Pre-monsoon": {
+      "AdaBoost": 0.163,
+      "CatBoost": 0.145,
+      "DecisionTree": 0.151,
+      "GradientBoosting": 0.141,
+      "LightGBM": 0.152,
+      "Persistence": 0.134,
+      "RandomForest": 0.137,
+      "XGBoost": 0.153
+    },
+    "Winter": {
+      "AdaBoost": 0.235,
+      "CatBoost": 0.215,
+      "DecisionTree": 0.257,
+      "GradientBoosting": 0.215,
+      "LightGBM": 0.227,
+      "Persistence": 0.194,
+      "RandomForest": 0.225,
+      "XGBoost": 0.222
+    }
+  },
+  "mistake_corr_tree_models_min": 0.7025758371816776
+}
