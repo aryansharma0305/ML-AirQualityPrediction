@@ -2,7 +2,7 @@
 
 **Team RSI** · Vedant (BT2024268) · Aryan (BT2024212) · Shreyas (IMT2024045) · Heer (IMT2024031)
 
-A **classification** task, built for Topic 6 ([problem statement](Topic6_Air_Quality_Prediction.pdf)). For a CPCB monitoring station and an
+A **classification** task, built for Topic 6 ([problem statement](archive/Topic6_Air_Quality_Prediction.pdf)). For a CPCB monitoring station and an
 issue hour *t*, predict for the hour **t + 24 h**:
 
 1. **the early warning**: will it be **"Poor" or worse** (PM2.5 > 90 µg/m³)?
@@ -17,10 +17,11 @@ issue hour *t*, predict for the hour **t + 24 h**:
 | File | What it is |
 |---|---|
 | **[`Air_Quality_Presentation_Report.pdf`](Air_Quality_Presentation_Report.pdf)** | 13-page summary for the presentation: methodology with the reason for each design choice, ablation study, visualisations, final results |
-| **[`Air_Quality_Project_Report.pdf`](Air_Quality_Project_Report.pdf)** | Full technical report (38 pages): all EDA, cleaning, feature EDA and selection, leakage audit, every classification table and figure, analyses A, E, F and C |
+| **[`archive/Air_Quality_Project_Report.pdf`](archive/Air_Quality_Project_Report.pdf)** | Full technical report (38 pages): all EDA, cleaning, feature EDA and selection, leakage audit, every classification table and figure, analyses A, E, F and C |
 
 Both are generated from the stage result files: `python 5/scripts/build_latex_report.py` and `python 5/scripts/build_presentation_report.py`,
 then compile the `.tex` files (e.g. `tectonic -X compile Air_Quality_Presentation_Report.tex`, or `./5/scripts/compile_report.sh`).
+The generators write the `.tex` files to the repository root; the committed sources of the full report are kept in `archive/`.
 
 ## The pipeline — one folder per stage
 
@@ -82,6 +83,5 @@ is a minority class (17 % of test hours).
 
 ## Other files
 
-* `dataset/`: raw sources and metadata (see `DATASET_CREATION.md` and `dataset/README.md`).
-* `archive/`: the earlier pipeline, kept read-only for reference.
-* `HANDOFF.md`: project status notes.
+* `dataset/`: raw sources and metadata (see `dataset/README.md`).
+* `archive/`: the earlier pipeline (read-only), the full report with its LaTeX sources, and the problem statement.
