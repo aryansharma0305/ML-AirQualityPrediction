@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.common import BASELINES, FOLDS, ROOT, evaluate, load, make_split  # noqa: E402
+from archive.src.common import BASELINES, FOLDS, ROOT, evaluate, load, make_split  # noqa: E402
 
 OUT = ROOT / "reports"
 OUT.mkdir(exist_ok=True)

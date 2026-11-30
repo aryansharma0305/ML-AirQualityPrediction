@@ -42,7 +42,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from qc import POLS as ALL_POLS, SAFE as ALL_SAFE, load_clean_grid
+from archive.scripts.data.qc import POLS as ALL_POLS, SAFE as ALL_SAFE, load_clean_grid
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW, META = ROOT / "dataset" / "raw", ROOT / "dataset" / "metadata"

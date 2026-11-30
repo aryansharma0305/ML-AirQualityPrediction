@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from qc import load_clean_grid
+from archive.scripts.data.qc import load_clean_grid
 
 ROOT = Path(__file__).resolve().parents[2]
 META = ROOT / "dataset" / "metadata"

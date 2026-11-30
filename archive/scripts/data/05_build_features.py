@@ -30,7 +30,7 @@ INTERIM, PROC = ROOT / "dataset" / "interim", ROOT / "dataset" / "processed"
 INTERIM.mkdir(parents=True, exist_ok=True)
 PROC.mkdir(parents=True, exist_ok=True)
 
-from qc import POLS as ALL_POLS, SAFE as ALL_SAFE, load_clean_grid
+from archive.scripts.data.qc import POLS as ALL_POLS, SAFE as ALL_SAFE, load_clean_grid
 
 POLS = [p for p in ALL_POLS if p != "Xylene"]                  # Xylene dropped (78% missing)
 SAFE = {p: ALL_SAFE[p] for p in POLS}                          # PM2.5 -> pm25

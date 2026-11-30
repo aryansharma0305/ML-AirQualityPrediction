@@ -60,7 +60,7 @@ def norm(s: str) -> str:
 
 def main():
     kag = pd.read_csv(RAW / "cpcb_kaggle" / "stations.csv", encoding="utf-8-sig")
-    from qc import raw_csv
+    from archive.scripts.data.qc import raw_csv
     used = pd.read_csv(raw_csv(RAW / "cpcb_kaggle" / "station_hour.csv"), usecols=["StationId"]).StationId.unique()
     kag = kag[kag.StationId.isin(used)].copy()
 
