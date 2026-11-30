@@ -1,9 +1,0 @@
-{
-  "training_rows": 109889,
-  "test_rows_checked": 51578,
-  "raw_transform_rows_checked": 200,
-  "max_prediction_difference": 0.0,
-  "test_MAE": 22.039508819580078,
-  "source_sha256": "4430233638b1dd0e2389a0b79320fddfca5e15e7911011ea69e858ab5919d827",
-  "model_sha256": "0ac1e4421b8e6d01ebf852bb17fbf4f8d52e179675a3df1066b3e539bce9fb75"
-}

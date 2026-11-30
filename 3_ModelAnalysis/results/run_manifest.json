@@ -1,9 +1,0 @@
-{
-  "train_rows": 109889,
-  "val_rows": 88537,
-  "test_rows": 51578,
-  "tune_rows": 8000,
-  "tune_iterations": 2,
-  "cv": "rolling 2017/2018 target years; 24 clock-hour embargo",
-  "important_limit": "Retrospective exploratory scores only; source-time leakage documented in stage 1."
-}
